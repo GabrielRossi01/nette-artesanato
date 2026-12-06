@@ -41,6 +41,7 @@ export const nav = {
     { href: "#faq", label: "Perguntas" },
   ],
   cta: "Encomendar",
+  themeLabel: { dark: "Ativar tema escuro", light: "Ativar tema claro", toggle: "Alternar tema claro/escuro" },
 } as const;
 
 export type SeasonKey = "natal" | "pascoa" | "junina" | "maes" | "voce";

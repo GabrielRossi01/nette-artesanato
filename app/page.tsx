@@ -2,6 +2,7 @@ import { About } from "@/components/About";
 import { BackstageGallery } from "@/components/BackstageGallery";
 import { Care } from "@/components/Care";
 import { Collections } from "@/components/Collections";
+import { CustomCursor } from "@/components/CustomCursor";
 import { DeadlinesCalendar } from "@/components/DeadlinesCalendar";
 import { Faq } from "@/components/Faq";
 import { Featured } from "@/components/Featured";
@@ -17,6 +18,7 @@ import { Payment } from "@/components/Payment";
 import { Plans } from "@/components/Plans";
 import { Process } from "@/components/Process";
 import { RevealObserver } from "@/components/RevealObserver";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { Subscription } from "@/components/Subscription";
 import { Ticker } from "@/components/Ticker";
 import { Vases } from "@/components/Vases";
@@ -49,6 +51,8 @@ export default function Home() {
       <Footer />
       <OrderDialogMount />
       <RevealObserver />
+      <SmoothScroll />
+      <CustomCursor />
     </>
   );
 }

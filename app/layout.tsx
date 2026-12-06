@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { OrderProvider } from "@/components/OrderContext";
 import { site } from "@/content/site";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 /*
@@ -60,7 +61,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${outfit.variable} ${instrumentSerif.variable} ${manrope.variable}`}>
+    // suppressHydrationWarning: o script do tema define data-theme antes da hidratação
+    <html lang="pt-BR" className={`${outfit.variable} ${instrumentSerif.variable} ${manrope.variable}`} suppressHydrationWarning>
+      <head>
+        {/* define o tema antes da primeira pintura (escolha salva ou sistema), sem piscar */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <OrderProvider>{children}</OrderProvider>
       </body>

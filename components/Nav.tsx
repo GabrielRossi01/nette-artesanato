@@ -5,6 +5,7 @@ import { nav } from "@/content/site";
 import { LogoMark } from "./Logo";
 import { OrderButton } from "./OrderContext";
 import { ArrowRight } from "./icons";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,8 +34,8 @@ export function Nav() {
           </span>
           nette
         </a>
-        <nav aria-label="Seções">
-          <ul className="m-0 flex list-none gap-6 p-0 text-[15px] font-medium text-ink-2 max-[980px]:hidden">
+        <nav aria-label="Seções" className="max-[980px]:hidden">
+          <ul className="m-0 flex list-none gap-6 p-0 text-[15px] font-medium text-ink-2">
             {nav.links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="no-underline transition-colors duration-160 ease-[ease] hover-fine:text-ink">
@@ -44,9 +45,12 @@ export function Nav() {
             ))}
           </ul>
         </nav>
-        <OrderButton>
-          {nav.cta} <ArrowRight />
-        </OrderButton>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <OrderButton>
+            {nav.cta} <ArrowRight />
+          </OrderButton>
+        </div>
       </div>
     </header>
   );

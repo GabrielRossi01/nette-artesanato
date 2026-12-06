@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 /*
   Tokens do protótipo (prototipo/index.html).
@@ -360,4 +361,104 @@
 [data-reveal].pending {
   opacity: 0;
   transform: translateY(14px);
+}
+
+/* seleção de texto no azul da marca */
+::selection {
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+/* sem smooth scroll para quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* botão sol/lua: os dois ícones no mesmo lugar; troca com giro + escala (só transform e opacity) */
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  transition:
+    transform 320ms var(--ease-out),
+    opacity 200ms ease;
+}
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+  cursor personalizado (components/CustomCursor.tsx): ponto preciso + anel que segue suavizado.
+  Só com mouse; o cursor nativo some, exceto em campos de texto.
+*/
+/* externo: só translate (JS, a cada quadro); interno: escala no hover/clique (CSS) */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  will-change: transform;
+  /* inverte o que está embaixo: sempre contrasta (claro no escuro, escuro no claro, sobre fotos e botões) */
+  mix-blend-mode: difference;
+}
+.cursor-on .cursor-dot,
+.cursor-on .cursor-ring {
+  opacity: 1;
+}
+.cursor-dot > i,
+.cursor-ring > i {
+  position: absolute;
+  border-radius: 50%;
+  transition: transform 260ms var(--ease-out);
+}
+.cursor-dot > i {
+  width: 6px;
+  height: 6px;
+  left: -3px;
+  top: -3px;
+  background: #fff;
+}
+.cursor-ring > i {
+  width: 34px;
+  height: 34px;
+  left: -17px;
+  top: -17px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+/* sobre algo clicável: anel cresce e fica mais visível, ponto encolhe */
+.cursor-hover .cursor-ring > i {
+  transform: scale(1.55);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.cursor-hover .cursor-dot > i {
+  transform: scale(0.6);
+}
+.cursor-down .cursor-ring > i {
+  transform: scale(0.85);
+}
+.cursor-hover.cursor-down .cursor-ring > i {
+  transform: scale(1.35);
+}
+/* em campos de texto, volta o cursor nativo */
+.cursor-text .cursor-dot,
+.cursor-text .cursor-ring {
+  opacity: 0 !important;
+}
+:root.has-cursor,
+:root.has-cursor * {
+  cursor: none !important;
+}
+:root.has-cursor input:not([type="date"]):not([type="number"]),
+:root.has-cursor textarea {
+  cursor: text !important;
 }

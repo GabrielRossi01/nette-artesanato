@@ -135,6 +135,7 @@ export function OrderDialog() {
         >
           <motion.div
             role="dialog"
+            data-lenis-prevent
             aria-modal="true"
             aria-labelledby="dlgTitle"
             className="max-h-[calc(100dvh-32px)] w-[min(560px,100%)] overflow-auto rounded-[28px] bg-bg p-7 text-ink shadow-[0_30px_80px_rgba(0,0,0,.25)] max-[480px]:p-[22px]"

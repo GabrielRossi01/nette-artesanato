@@ -27,7 +27,7 @@ export function BackstageGallery() {
             <Reveal
               key={s.cap}
               i={i}
-              className={`relative min-h-[200px] overflow-hidden rounded-[18px] text-on-blue max-[760px]:col-span-1! max-[760px]:aspect-square! ${slot[s.slot]} ${
+              className={`relative min-h-[200px] overflow-hidden rounded-[18px] text-on-blue max-[760px]:col-span-1! max-[760px]:aspect-square! max-[760px]:min-h-0 ${slot[s.slot]} ${
                 "tone" in s ? toneBg[s.tone] : "bg-blue"
               }`}
             >
