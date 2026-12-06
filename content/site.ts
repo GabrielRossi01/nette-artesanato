@@ -1,0 +1,714 @@
+/**
+ * Conteúdo do site: único lugar para editar textos, planos, prazos e contatos.
+ * Extraído de prototipo/index.html. Não alterar valores (R$ 350/380/420, taxas R$ 150/200, 50% + 50%)
+ * sem confirmação da cliente. Placeholders entre colchetes ([ano], [nº], [X]) aguardam conteúdo.
+ *
+ * Títulos com uma palavra em itálico usam o formato "antes *itálico* depois" (ver components/Rich.tsx).
+ */
+
+export const contact = {
+  whatsappNumber: "5511984018083",
+  whatsappDisplay: "(11) 98401-8083",
+  whatsappUrl: "https://wa.me/5511984018083",
+  instagramHandle: "@nette_artesanato",
+  instagramUrl: "https://instagram.com/nette_artesanato",
+  instagramDmUrl: "https://ig.me/m/nette_artesanato",
+  email: "josinete2903@gmail.com",
+  location: "São Paulo, SP – Zona Oeste",
+} as const;
+
+export const site = {
+  name: "Nette Artesanato",
+  shortName: "nette",
+  owner: "Josinete Oliveira Rossi",
+  ownerRole: "designer e artista floral",
+  url: "https://netteartesanato.com.br",
+  title: "Nette Artesanato",
+  description:
+    "Nette Artesanato: peças feitas à mão para cada época do ano. Natal, Páscoa, Festa Junina e datas especiais. Encomendas pelo direct.",
+  motto: "Personalizando os seus sonhos.",
+} as const;
+
+export const nav = {
+  brandLabel: "Nette Artesanato, início",
+  links: [
+    { href: "#colecoes", label: "Coleções" },
+    { href: "#assinatura", label: "Assinatura floral" },
+    { href: "#calendario", label: "Prazos" },
+    { href: "#galeria", label: "Galeria" },
+    { href: "#conservacao", label: "Cuidados" },
+    { href: "#sobre", label: "Sobre" },
+    { href: "#faq", label: "Perguntas" },
+  ],
+  cta: "Encomendar",
+} as const;
+
+export type SeasonKey = "natal" | "pascoa" | "junina" | "maes" | "voce";
+export type WreathShape = "dot" | "ring" | "needle" | "flake" | "egg" | "flag" | "petal" | "cone" | "bow";
+
+export const hero = {
+  eyebrow: "Artesanato feito à mão · São Paulo",
+  /** cada item é uma linha do h1; a palavra entre * fica em itálico */
+  lines: ["Uma peça feita", "à mão para *cada*", "época do ano"],
+  lead: "Guirlandas, decoração e presentes personalizados para cada data do ano, e assinaturas de flores frescas para a sua casa ou empresa. Tudo criado à mão pela Nette, em São Paulo.",
+  ctaPrimary: "Encomendar pelo direct",
+  ctaSecondary: { label: "Ver coleções", href: "#colecoes" },
+  meta: [
+    { strong: "100%", text: "feito à mão" },
+    { strong: "Flores", text: "por assinatura" },
+    { strong: "Zona Oeste", text: "frete grátis nas flores" },
+  ],
+  figureLabel: "Guirlanda interativa que muda conforme a época do ano",
+  seasonsLabel: "Escolha a época",
+  tagPrefix: "Coleção de",
+  hint: "Mova o mouse",
+  /** ordem do ciclo automático e dos botões */
+  order: ["natal", "pascoa", "junina", "maes", "voce"] as SeasonKey[],
+  seasons: {
+    natal: {
+      button: "Natal",
+      name: "Natal",
+      bg: "#CBDCEC",
+      cols: ["#C23B3B", "#D94C4C", "#2F5B3F", "#4E7A5A", "#F6F3EE", "#E9C46A"],
+      shapes: ["dot", "dot", "needle", "needle", "flake", "dot"],
+    },
+    pascoa: {
+      button: "Páscoa",
+      name: "Páscoa",
+      bg: "#F2C4BA",
+      cols: ["#F8E1A8", "#BFD8C8", "#F6B8C6", "#CBDCEC", "#FFF6EC", "#E7D3F0"],
+      shapes: ["egg", "egg", "egg", "dot", "dot", "egg"],
+    },
+    junina: {
+      button: "Festa Junina",
+      name: "Festa Junina",
+      bg: "#F3D9A4",
+      cols: ["#D9534F", "#2A7F62", "#F2A541", "#3B6BB5", "#F6F3EE", "#8E3B3B"],
+      shapes: ["flag", "flag", "flag", "dot", "flag", "flag"],
+    },
+    maes: {
+      button: "Dia das Mães",
+      name: "Dia das Mães",
+      bg: "#C9D3C1",
+      cols: ["#E8A0B4", "#F2C4BA", "#FFF1F3", "#9E4E55", "#F6F3EE", "#D97B91"],
+      shapes: ["petal", "petal", "dot", "petal", "petal", "dot"],
+    },
+    voce: {
+      button: "Do seu jeito",
+      name: "personalizados",
+      bg: "#CBDCEC",
+      cols: ["#2B2626", "#9FB8D0", "#FFFFFF", "#3C5368", "#EFB8AC", "#2B2626"],
+      shapes: ["dot", "ring", "dot", "ring", "dot", "ring"],
+    },
+  } satisfies Record<SeasonKey, { button: string; name: string; bg: string; cols: string[]; shapes: WreathShape[] }>,
+} as const;
+
+export const ticker = [
+  "Natal",
+  "Páscoa",
+  "Festa Junina",
+  "Dia das Mães",
+  "Aniversários",
+  "Casamentos",
+  "Chá de bebê",
+  "Personalizados",
+] as const;
+
+export type Tone = "blue" | "rose" | "sage" | "sand";
+
+export const collections = {
+  eyebrow: "Coleções",
+  title: "O ano inteiro tem *motivo* para decorar.",
+  lead: "Cada época ganha uma coleção nova. Escolha a sua ou peça algo feito só para você.",
+  prevLabel: "Coleção anterior",
+  nextLabel: "Próxima coleção",
+  items: [
+    {
+      href: "#destaque",
+      title: "Natal",
+      month: "Dez",
+      text: "Guirlandas, enfeites de porta e mesa posta.",
+      image: { src: "/img/natal-card.jpg", alt: "Guirlanda de Natal da Nette", width: 1000, height: 1000 },
+      pill: "Disponível",
+      tone: "blue",
+    },
+    {
+      href: "#calendario",
+      title: "Páscoa",
+      month: "Abr",
+      text: "Cestas, coelhos e lembrancinhas personalizadas.",
+      soon: "Fotos em breve",
+      icon: "egg",
+      tone: "rose",
+    },
+    {
+      href: "#calendario",
+      title: "Festa Junina",
+      month: "Jun",
+      text: "Bandeirinhas, enfeites de mesa e kits para a festa.",
+      soon: "Fotos em breve",
+      icon: "basket",
+      tone: "sage",
+    },
+    {
+      href: "#contato",
+      title: "Personalizados",
+      month: "Sempre",
+      text: "Aniversários, casamentos, chá de bebê e o que você imaginar.",
+      soon: "Sob encomenda",
+      icon: "gift",
+      tone: "sand",
+    },
+  ],
+} as const;
+
+export const featured = {
+  eyebrow: "Em destaque · Natal 2026",
+  title: "Guirlanda de Natal *feita à mão*",
+  lead: "Laço xadrez com fio dourado, frutinhas vermelhas e galhos com efeito neve. Montada uma a uma, pronta para receber na porta de casa.",
+  images: {
+    big: { src: "/img/guirlanda-1.jpg", alt: "Guirlanda de Natal completa", width: 1200, height: 2133 },
+    small: [
+      { src: "/img/detalhe-laco.jpg", alt: "Detalhe do laço xadrez com fio dourado", width: 900, height: 900 },
+      { src: "/img/detalhe-frutas.jpg", alt: "Detalhe das frutinhas vermelhas e galhos nevados", width: 900, height: 900 },
+    ],
+  },
+  specs: [
+    { k: "Largura", v: "43 cm" },
+    { k: "Comprimento", v: "50 cm" },
+    { k: "Acabamento", v: "Laço xadrez, frutinhas, neve" },
+    { k: "Personalização", v: "Cores do laço sob consulta" },
+  ],
+  priceNote: "Valores e disponibilidade pelo direct. Respondemos no mesmo dia.",
+  ctaPrimary: { label: "Quero a minha", preset: "Natal|Guirlanda" },
+  ctaSecondary: { label: "Assinatura floral", href: "#assinatura" },
+} as const;
+
+export const subscription = {
+  eyebrow: "Assinatura floral",
+  title: "Flores frescas, com *hora marcada*.",
+  lead: "Arranjos exclusivos com flores e folhas da época, entregues em casa, na empresa ou na recepção, na frequência que você escolher. Vasos de vidro em comodato e frete grátis na Zona Oeste de São Paulo.",
+  illustrative: "Imagem ilustrativa",
+  image: { src: "/img/arranjo-eucalipto.png", alt: "Arranjo com eucalipto e estrelícias em vaso de vidro verde", width: 540, height: 960 },
+  mini: [
+    { label: "Semanal", price: "R$ 350", from: "a partir de", text: "4 vasos · flores de corte" },
+    { label: "Quinzenal", price: "R$ 380", from: "a partir de", text: "2 vasos · flores de corte" },
+    { label: "Mensal", price: "R$ 420", from: "a partir de", text: "1 vaso · longa duração" },
+  ],
+  ctaPrimary: { label: "Quero assinar", preset: "Assinatura floral|" },
+  ctaSecondary: { label: "Ver planos e condições", href: "#planos" },
+} as const;
+
+export const plans = {
+  eyebrow: "Tipos de assinatura",
+  title: "Três ritmos, *um* cuidado.",
+  toggleLabel: "Tamanho do vaso",
+  toggle: { M: "Vaso M", G: "Vaso G", gTag: "sob consulta" },
+  fromM: "vaso M ·",
+  fromG: "vaso G · valor sob consulta ·",
+  illustrative: "Imagem ilustrativa",
+  items: [
+    {
+      name: "Semanal",
+      sub: "flores novas toda semana",
+      price: "R$ 350",
+      cents: ",00",
+      priceFrom: "a partir de",
+      cycle: "4 vasos no ciclo",
+      image: { src: "/img/plano-semanal.png", alt: "Arranjo com crisântemos amarelos e flores roxas", width: 384, height: 512 },
+      gradient: ["#DCE6EF", "#CBDCEC"],
+      features: [
+        "Flores e folhas de corte da época",
+        "4 vasos de vidro em comodato",
+        "Frete grátis na Zona Oeste de São Paulo",
+        "Escolha do tamanho do vaso: M ou G",
+      ],
+      soft: "Composição validada com você antes de cada entrega",
+      cta: { label: "Assinar o semanal", preset: "Assinatura floral|Plano semanal" },
+      highlight: false,
+    },
+    {
+      name: "Quinzenal",
+      sub: "o meio-termo",
+      price: "R$ 380",
+      cents: ",00",
+      priceFrom: "a partir de",
+      cycle: "2 vasos no ciclo",
+      image: { src: "/img/plano-quinzenal.png", alt: "Arranjo baixo com frésias coloridas", width: 472, height: 421 },
+      gradient: ["#EADFD3", "#F2C4BA"],
+      features: [
+        "Flores e folhas de corte da época",
+        "2 vasos de vidro em comodato",
+        "Frete grátis na Zona Oeste de São Paulo",
+        "Escolha do tamanho do vaso: M ou G",
+      ],
+      soft: "Composição validada com você antes de cada entrega",
+      cta: { label: "Assinar o quinzenal", preset: "Assinatura floral|Plano quinzenal" },
+      highlight: false,
+    },
+    {
+      name: "Mensal",
+      tag: "Longa duração",
+      sub: "flores estruturadas que duram",
+      price: "R$ 420",
+      cents: ",00",
+      priceFrom: "a partir de",
+      cycle: "1 vaso no ciclo",
+      image: { src: "/img/plano-mensal.png", alt: "Orquídea roxa em vaso azul", width: 270, height: 480 },
+      gradient: ["#D9E1D3", "#C9D3C1"],
+      features: [
+        "Flores e folhas estruturadas de longa duração",
+        "1 vaso de vidro em comodato",
+        "Frete grátis na Zona Oeste de São Paulo",
+        "Escolha do tamanho do vaso: M ou G",
+      ],
+      soft: "Menos trocas, mais praticidade",
+      cta: { label: "Assinar o mensal", preset: "Assinatura floral|Plano mensal" },
+      highlight: true,
+    },
+  ],
+  fine: "Os valores são a faixa inicial de cada plano. Cada arranjo é desenvolvido de forma personalizada, considerando sazonalidade, disponibilidade e escolha das espécies, por isso o valor final pode variar conforme a composição. Flores sob consulta mediante sazonalidade; os vasos têm variação de preço, tamanho e estoque.",
+} as const;
+
+export const vases = {
+  eyebrow: "Vasos e combinados",
+  title: "Como funciona o *comodato*.",
+  lead: "Regras simples para que a assinatura funcione bem para os dois lados.",
+  loan: {
+    title: "Vasos de vidro, tamanhos M e G",
+    text: "Os vasos são emprestados durante a assinatura (comodato): ficam com você e voltam para a Nette no fim do contrato, em data combinada para a retirada. A conservação dos vasos no período é responsabilidade do assinante.",
+  },
+  fee: {
+    title: "Taxa de reposição",
+    text: "Em caso de quebra, avaria ou impossibilidade de devolução, é cobrada uma taxa previamente informada e autorizada:",
+    items: [
+      { value: "R$ 150", label: "vaso tamanho M" },
+      { value: "R$ 200", label: "vaso tamanho G" },
+    ],
+  },
+  unique: {
+    title: "Cada arranjo é único",
+    text: "A quantidade de flores e folhagens varia conforme a proposta da composição, a sazonalidade das espécies e a personalização escolhida, por isso não há uma contagem fixa de hastes por vaso. Todo o desenvolvimento é acompanhado e validado entre você e a designer responsável.",
+  },
+  delivery: {
+    title: "Entregas com hora marcada",
+    text: "Todas as entregas têm data e horário alinhados previamente, para garantir organização e alguém disponível para receber os arranjos. Frete grátis na Zona Oeste de São Paulo; outras regiões sob consulta.",
+  },
+} as const;
+
+export const payment = {
+  eyebrow: "Formas de pagamento",
+  title: "Metade para *começar*, metade na primeira entrega.",
+  lead: "O pagamento antecipado reserva as flores, cobre a compra dos materiais e permite começar a confecção dos arranjos, garantindo que cada composição seja feita com exclusividade e dentro da proposta escolhida.",
+  methods: ["Transferência bancária", "Pix"],
+  split: [
+    { value: "50%", label: "na confirmação do pedido" },
+    { value: "50%", label: "na primeira entrega" },
+  ],
+  note: "A mesma condição vale para as peças sob encomenda: 50% na confirmação, 50% na entrega.",
+  illustrative: "Imagem ilustrativa",
+  imageGradient: ["#F6D9D2", "#CBDCEC"],
+  image: { src: "/img/arranjo-gloriosa.png", alt: "Arranjo de glorioas vermelhas em vaso de vidro alto", width: 450, height: 800 },
+  tiles: [
+    {
+      title: "Para quem é",
+      text: "Casas, empresas, recepções, consultórios, eventos e qualquer espaço que mereça estar sempre vivo e cheio de personalidade.",
+    },
+    {
+      title: "Como começa",
+      text: "Você escolhe o plano e o vaso, a Nette propõe a primeira composição, vocês validam juntas e a primeira entrega é agendada.",
+    },
+  ],
+  careTile: {
+    title: "Para durar mais",
+    before: "As flores de corte pedem cuidados simples no dia a dia. Reunimos todos em ",
+    link: { label: "Cuidados com as flores", href: "#conservacao" },
+    after: ".",
+  },
+} as const;
+
+export type CalEventKind = "open" | "last" | "ship" | "date";
+export type CalKey = "natal" | "pascoa" | "maes" | "junina";
+
+export const deadlines = {
+  eyebrow: "Prazos de encomenda",
+  title: "Cada época tem o seu *último dia*.",
+  lead: "Peça feita à mão leva tempo. Veja até quando dá para encomendar e quando as entregas saem.",
+  tabsLabel: "Época",
+  legend: [
+    { kind: "open", label: "Encomendas abertas" },
+    { kind: "last", label: "Último dia para pedir" },
+    { kind: "ship", label: "Entregas e retiradas" },
+    { kind: "date", label: "A data" },
+  ] as { kind: CalEventKind; label: string }[],
+  weekdays: ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"],
+  note: "Datas de exemplo, a confirmar com a Nette. Pedidos depois do último dia entram em lista de espera.",
+  /** datas de exemplo; m é 0-based (0 = janeiro) */
+  calendars: [
+    {
+      key: "natal",
+      tab: "Natal · Dez 2026",
+      y: 2026,
+      m: 11,
+      title: "Dezembro 2026",
+      ev: [
+        { a: 1, b: 14, c: "open", t: "Encomendas de Natal abertas" },
+        { a: 15, b: 15, c: "last", t: "Último dia para pedir" },
+        { a: 16, b: 23, c: "ship", t: "Entregas e retiradas" },
+        { a: 25, b: 25, c: "date", t: "Natal" },
+      ],
+    },
+    {
+      key: "pascoa",
+      tab: "Páscoa · Mar 2027",
+      y: 2027,
+      m: 2,
+      title: "Março 2027",
+      ev: [
+        { a: 1, b: 17, c: "open", t: "Encomendas de Páscoa abertas" },
+        { a: 18, b: 18, c: "last", t: "Último dia para pedir" },
+        { a: 19, b: 26, c: "ship", t: "Entregas e retiradas" },
+        { a: 28, b: 28, c: "date", t: "Páscoa" },
+      ],
+    },
+    {
+      key: "maes",
+      tab: "Dia das Mães · Mai 2027",
+      y: 2027,
+      m: 4,
+      title: "Maio 2027",
+      ev: [
+        { a: 1, b: 1, c: "open", t: "Encomendas abertas" },
+        { a: 2, b: 2, c: "last", t: "Último dia para pedir" },
+        { a: 3, b: 8, c: "ship", t: "Entregas e retiradas" },
+        { a: 9, b: 9, c: "date", t: "Dia das Mães" },
+      ],
+    },
+    {
+      key: "junina",
+      tab: "Festa Junina · Jun 2027",
+      y: 2027,
+      m: 5,
+      title: "Junho 2027",
+      ev: [
+        { a: 1, b: 10, c: "open", t: "Encomendas juninas abertas" },
+        { a: 11, b: 11, c: "last", t: "Último dia para pedir" },
+        { a: 12, b: 22, c: "ship", t: "Entregas e retiradas" },
+        { a: 24, b: 24, c: "date", t: "São João" },
+      ],
+    },
+  ] as { key: CalKey; tab: string; y: number; m: number; title: string; ev: { a: number; b: number; c: CalEventKind; t: string }[] }[],
+} as const;
+
+export const howItWorks = {
+  eyebrow: "Como funciona",
+  title: "Do direct até a *sua porta*.",
+  lead: "Sem catálogo engessado. Você conta a ideia, a Nette cria.",
+  steps: [
+    {
+      n: "01",
+      title: "Conversa",
+      text: "Você chama no direct com a data, a ideia e as cores que gosta. Enviamos referências e combinamos valor e prazo.",
+      highlight: false,
+    },
+    {
+      n: "02",
+      title: "Criação",
+      text: "A peça é montada à mão, uma a uma. Você acompanha fotos do processo antes de finalizar.",
+      highlight: true,
+    },
+    {
+      n: "03",
+      title: "Entrega",
+      text: "Retirada em São Paulo ou envio para todo o Brasil, com embalagem pensada para chegar inteira.",
+      highlight: false,
+    },
+  ],
+} as const;
+
+export const backstage = {
+  eyebrow: "Bastidores",
+  title: "Feito à mão não é *frase de efeito*.",
+  lead: "Um pouco da mesa de trabalho da Nette: fitas, frutinhas, cola quente e muita paciência.",
+  /** layout: a 5 col 4/5 · b 4 col 1/1 · c 3 col 3/4 · d 3 col 1/1 · e 4 col 4/3 · f 5 col 16/10 */
+  shots: [
+    { slot: "a", image: { src: "/img/guirlanda-3-45.jpg", alt: "Guirlanda pronta sobre a almofada", width: 900, height: 1125 }, cap: "Peça pronta" },
+    { slot: "b", image: { src: "/img/detalhe-laco.jpg", alt: "Laço xadrez em detalhe", width: 900, height: 900 }, cap: "O laço, dobra a dobra" },
+    { slot: "c", tone: "rose", soon: "Foto em breve", cap: "Mesa de trabalho" },
+    { slot: "d", tone: "sand", soon: "Foto em breve", cap: "Fitas e materiais" },
+    { slot: "e", image: { src: "/img/detalhe-frutas.jpg", alt: "Frutinhas e galhos nevados", width: 900, height: 900 }, cap: "Frutinha por frutinha" },
+    { slot: "f", tone: "sage", soon: "Vídeo em breve", cap: "Montagem em vídeo" },
+  ],
+  quote: "\"Cada peça sai daqui com um pedacinho de quem fez.\"",
+  quoteBy: "Nette, artesã",
+} as const;
+
+export const gallery = {
+  eyebrow: "Galeria",
+  title: "Peças que já foram para *casas*.",
+  filtersLabel: "Filtrar por época",
+  filters: [
+    { key: "all", label: "Todas" },
+    { key: "natal", label: "Natal" },
+    { key: "pascoa", label: "Páscoa" },
+    { key: "junina", label: "Festa Junina" },
+    { key: "pers", label: "Personalizados" },
+  ],
+  items: [
+    { s: "natal", image: { src: "/img/guirlanda-2-45.jpg", alt: "Guirlanda de Natal com laço xadrez", width: 900, height: 1125 }, label: "Natal 2026" },
+    { s: "natal", image: { src: "/img/detalhe-laco.jpg", alt: "Detalhe do laço", width: 900, height: 900 }, label: "Natal 2026" },
+    { s: "pascoa", tone: "rose", soon: "Foto em breve", label: "Páscoa" },
+    { s: "junina", tone: "sage", soon: "Foto em breve", label: "Festa Junina" },
+    { s: "pers", tone: "sand", soon: "Foto em breve", label: "Personalizado" },
+    { s: "natal", image: { src: "/img/detalhe-frutas.jpg", alt: "Detalhe das frutinhas", width: 900, height: 900 }, label: "Natal 2026" },
+    { s: "pascoa", tone: "rose", soon: "Foto em breve", label: "Páscoa" },
+    { s: "pers", tone: "sand", soon: "Foto em breve", label: "Personalizado" },
+  ],
+} as const;
+
+export const care = {
+  eyebrow: "Conservação",
+  title: "Flores duram mais com *pequenos* hábitos.",
+  lead: "As flores naturais são delicadas. Com alguns cuidados simples no dia a dia, os arranjos ficam elegantes e frescos por mais tempo.",
+  items: [
+    {
+      k: "01",
+      title: "O lugar faz diferença",
+      text: "O ideal é manter as flores em ambientes secos, cobertos, frescos e naturalmente arejados. Evite a exposição direta ao sol e também locais abafados ou com pouca circulação de ar.",
+      image: { src: "/img/care-local.jpg", alt: "Arranjo de flores brancas em uma sala clara", width: 600, height: 600 },
+    },
+    {
+      k: "02",
+      title: "Longe do ar-condicionado",
+      text: "O ar-condicionado reduz a umidade do ambiente e acelera a desidratação das flores. Sempre que possível, evite posicionar os arranjos sob o fluxo direto do ar-condicionado, de ventiladores ou de correntes de vento intensas.",
+      image: { src: "/img/care-corte.jpg", alt: "Controle de ar-condicionado", width: 600, height: 600 },
+    },
+    {
+      k: "03",
+      title: "Corte os caules a cada dois dias",
+      text: "Para ajudar na absorção da água, corte cerca de 1 cm da ponta dos caules a cada dois dias, sempre na diagonal. É um gesto simples que mantém as flores hidratadas e com aparência fresca por mais tempo.",
+      image: { src: "/img/care-ar.jpg", alt: "Cortando a ponta dos caules", width: 600, height: 600 },
+      tip: "1 cm · na diagonal · a cada 2 dias",
+    },
+    {
+      k: "04",
+      title: "Água limpa, vaso limpo",
+      text: "As flores são sensíveis a bactérias e microrganismos. Use sempre água limpa, troque assim que ela ficar turva e higienize o vaso na troca para preservar a durabilidade das flores.",
+      image: { src: "/img/care-agua.jpg", alt: "Enchendo um vaso com água limpa", width: 600, height: 600 },
+    },
+    {
+      k: "05",
+      title: "Retire o que já passou",
+      text: "Quando necessário, retire flores ou pétalas que já perderam a beleza, preservando apenas as mais frescas e saudáveis. Assim o arranjo continua harmonioso e bonito por muito mais tempo.",
+      image: { src: "/img/care-petalas.jpg", alt: "Retirando flores murchas de um arranjo", width: 600, height: 600 },
+    },
+  ],
+  crafts: {
+    eyebrow: "E as peças artesanais?",
+    title: "Guirlandas e enfeites também *agradecem*.",
+    tiles: [
+      { title: "Longe do sol", text: "Fitas e frutinhas desbotam com sol direto. Prefira paredes e portas sombreadas ou internas." },
+      {
+        title: "Guarde na caixa",
+        text: "Fora da época, guarde a peça na caixa em que foi entregue, em local seco. Uma guirlanda bem guardada dura vários Natais.",
+      },
+      {
+        title: "Pó e umidade",
+        text: "Tire o pó com um pincel macio ou soprador frio. Evite água e produtos de limpeza sobre fitas e flores artificiais.",
+      },
+    ],
+  },
+  ctaPrimary: { label: "Ver planos da assinatura", href: "#planos" },
+  ctaSecondary: "Tirar uma dúvida",
+} as const;
+
+export const about = {
+  eyebrow: "Sobre a Nette",
+  title: "Quem faz, *assina*.",
+  portraitSoon: ["Foto da Nette", "em breve"],
+  byline: "Josinete Oliveira Rossi, designer e artista floral.",
+  paragraphs: [
+    "A Nette começou fazendo enfeites para a própria casa e para a família. Os pedidos de amigas viraram encomendas, e as encomendas viraram a Nette Artesanato: peças pensadas para cada época do ano, feitas à mão, uma a uma, em São Paulo.",
+    "Hoje ela cria guirlandas, decoração de mesa, lembrancinhas, presentes personalizados e assinaturas florais para casas e empresas, a partir do ateliê na Zona Oeste de São Paulo. O lema continua o mesmo do primeiro dia: personalizando os seus sonhos.",
+  ],
+  facts: [
+    { strong: "[ano]", text: "primeira encomenda" },
+    { strong: "[nº]", text: "peças entregues" },
+    { strong: "Zona Oeste", text: "ateliê em São Paulo" },
+  ],
+} as const;
+
+export const faq = {
+  eyebrow: "Perguntas",
+  title: "O que costumam *perguntar*.",
+  items: [
+    {
+      q: "Quanto custa?",
+      a: "Depende do tamanho, dos materiais e da personalização. Chame no direct com a sua ideia e enviamos o valor no mesmo dia, sem compromisso.",
+    },
+    {
+      q: "Em quanto tempo fica pronta?",
+      a: "Em média [X] dias úteis, porque cada peça é montada à mão. Perto das datas grandes o prazo aumenta, por isso o calendário de prazos acima.",
+    },
+    {
+      q: "Vocês entregam fora de São Paulo?",
+      a: "Sim. Retirada combinada em São Paulo ou envio para todo o Brasil pelos Correios, com embalagem reforçada. O frete é calculado pelo CEP.",
+    },
+    {
+      q: "Posso escolher cores e tamanho?",
+      a: "Pode. Cores do laço, enfeites e tamanho são combinados na conversa, e você vê fotos antes de finalizar.",
+    },
+    {
+      q: "Como faço o pagamento?",
+      a: "Pix ou transferência bancária: 50% na confirmação do pedido e 50% na entrega (na primeira entrega, no caso das assinaturas). O sinal reserva as flores e os materiais e garante a exclusividade da peça.",
+    },
+    {
+      q: "Fazem peças para empresas e eventos?",
+      a: "Sim, em quantidade e com identidade da empresa, como lembrancinhas e decoração de evento. Vale pedir com mais antecedência.",
+    },
+    {
+      q: "Como cuidar da peça para durar?",
+      a: "Guarde em local seco, longe do sol direto, de preferência na caixa em que foi entregue. Uma guirlanda bem guardada dura vários Natais.",
+    },
+    {
+      q: "Como funciona a assinatura floral?",
+      a: "Você escolhe a frequência (semanal, quinzenal ou mensal) e o tamanho do vaso. A Nette monta cada arranjo com flores da época, valida a proposta com você e entrega em dia e horário combinados. Os detalhes estão na ",
+      link: { label: "página da assinatura", href: "#assinatura" },
+      after: ".",
+    },
+    {
+      q: "Os vasos da assinatura são meus?",
+      a: "Não, ficam em comodato: você usa durante a assinatura e devolve no fim, em data combinada. Em caso de quebra ou não devolução há uma taxa de reposição de R$ 150 (vaso M) ou R$ 200 (vaso G), sempre informada antes.",
+    },
+    {
+      q: "Dá para pedir algo que não está no site?",
+      a: "Quase tudo aqui começou como um pedido diferente. Mande referências e a Nette diz o que é possível.",
+    },
+  ] as { q: string; a: string; link?: { label: string; href: string }; after?: string }[],
+} as const;
+
+export const finalCta = {
+  eyebrow: "Encomendas abertas",
+  title: "Vamos criar a *sua* peça?",
+  text: `Encomendas por ordem de chegada. Conte a sua ideia em três passos e a mensagem chega pronta no WhatsApp ou no direct. E-mail: ${contact.email}`,
+  order: { label: "Montar meu pedido", small: "3 passos · 1 minuto" },
+  whatsapp: { label: "WhatsApp", small: contact.whatsappDisplay },
+  instagram: { label: "Instagram", small: `${contact.instagramHandle} · direct` },
+} as const;
+
+export const instagram = {
+  label: "Últimos posts no Instagram",
+  eyebrow: "No Instagram",
+  follow: `Seguir ${contact.instagramHandle}`,
+  /** grade estática até a fase 2 (/api/instagram) */
+  posts: [
+    { image: { src: "/img/natal-card.jpg", alt: "Post: guirlanda de Natal", width: 1000, height: 1000 } },
+    { image: { src: "/img/detalhe-laco.jpg", alt: "Post: detalhe do laço", width: 900, height: 900 } },
+    { tone: "rose", soon: "Post" },
+    { image: { src: "/img/detalhe-frutas.jpg", alt: "Post: frutinhas", width: 900, height: 900 } },
+    { tone: "sage", soon: "Post" },
+    { tone: "sand", soon: "Post" },
+  ],
+} as const;
+
+export const footer = {
+  brandLabel: "Nette Artesanato",
+  about:
+    "Nette Artesanato. Peças feitas à mão para cada época do ano e assinaturas de flores frescas, criadas por Josinete Oliveira Rossi, designer e artista floral, no ateliê da Zona Oeste de São Paulo.",
+  motto: "Personalizando os seus sonhos.",
+  navTitle: "Navegar",
+  navLinks: [
+    { href: "#colecoes", label: "Coleções" },
+    { href: "#destaque", label: "Em destaque" },
+    { href: "#assinatura", label: "Assinatura floral" },
+    { href: "#planos", label: "Planos e condições" },
+    { href: "#calendario", label: "Prazos de encomenda" },
+    { href: "#galeria", label: "Galeria" },
+    { href: "#conservacao", label: "Cuidados" },
+    { href: "#sobre", label: "Sobre a Nette" },
+    { href: "#faq", label: "Perguntas" },
+  ],
+  contactTitle: "Contato",
+  workshop: { title: "Ateliê", lines: ["São Paulo, SP · Zona Oeste", "Retirada combinada ou entrega"] },
+  hours: { title: "Atendimento", lines: ["Pelo direct e WhatsApp,", "resposta no mesmo dia"] },
+  ordersTitle: "Encomendas e pagamento",
+  orders: {
+    payment: { title: "Pix ou transferência", text: "50% na confirmação, 50% na entrega" },
+    delivery: {
+      title: "Entrega",
+      text: "Frete grátis na Zona Oeste para assinaturas; demais regiões e envio pelos Correios sob consulta",
+    },
+    deadlines: { title: "Prazos", before: "Peças por encomenda, por ordem de chegada; veja o ", link: { label: "calendário", href: "#calendario" } },
+    vases: { title: "Vasos da assinatura", text: "Em comodato, tamanhos M e G; devolução no fim do contrato" },
+  },
+  copyright: "© 2026 Nette Artesanato · ",
+  owner: "Josinete Oliveira Rossi",
+  madeIn: "Feito à mão em São Paulo · Imagens dos arranjos são ilustrativas",
+  backToTop: "Voltar ao topo ↑",
+} as const;
+
+/** diálogo de pedido em 3 passos (+ revisão) */
+export const order = {
+  titles: {
+    1: ["Para qual ocasião?", "Passo 1 de 3"],
+    2: ["O que você tem em mente?", "Passo 2 de 3"],
+    3: ["Para quando e para quem?", "Passo 3 de 3"],
+    4: ["Tudo pronto.", "Revise, copie ou abra o direct com o texto."],
+  } as Record<1 | 2 | 3 | 4, [string, string]>,
+  initialTitle: "Para qual época?",
+  subscriptionStep2Title: "Qual plano e qual vaso?",
+  subscriptionValue: "Assinatura floral",
+  occasions: [
+    { v: "Natal", small: "guirlandas, porta e mesa" },
+    { v: "Páscoa", small: "cestas e lembrancinhas" },
+    { v: "Festa Junina", small: "bandeirinhas e kits" },
+    { v: "Dia das Mães", small: "presentes e flores" },
+    { v: "Aniversário ou festa", small: "decoração e lembranças" },
+    { v: "Assinatura floral", small: "flores frescas por assinatura" },
+    { v: "Outra data", small: "conto na mensagem" },
+  ],
+  pieces: [
+    { v: "Guirlanda" },
+    { v: "Enfeite de porta" },
+    { v: "Decoração de mesa" },
+    { v: "Lembrancinhas" },
+    { v: "Presente personalizado" },
+    { v: "Ainda não sei", small: "quero sugestões" },
+  ],
+  plans: [
+    { v: "Plano semanal", small: "4 vasos · a partir de R$ 350" },
+    { v: "Plano quinzenal", small: "2 vasos · a partir de R$ 380" },
+    { v: "Plano mensal", small: "1 vaso · longa duração · a partir de R$ 420" },
+    { v: "Ainda não sei qual plano", label: "Ainda não sei", small: "quero orientação" },
+  ],
+  vases: [{ v: "Vaso M" }, { v: "Vaso G" }],
+  labels: {
+    qty: "Quantidade (opcional)",
+    qtyPlaceholder: "1",
+    date: "Para quando você precisa?",
+    name: "Seu nome (opcional)",
+    namePlaceholder: "Como podemos te chamar",
+    idea: "Alguma ideia, cor ou referência? (opcional)",
+    ideaPlaceholder: "Ex.: laço azul, tons neutros, tema floresta",
+    message: "Sua mensagem, pronta para enviar",
+  },
+  buttons: {
+    close: "Fechar",
+    back: "Voltar",
+    next: "Continuar",
+    copy: "Copiar texto",
+    instagram: "Abrir o direct",
+    whatsapp: "Abrir no WhatsApp",
+  },
+  feedback: {
+    copied: "Copiado. Cole no direct do @nette_artesanato.",
+    copyFallback: "Selecione o texto e copie com Ctrl+C.",
+    instagram: "Texto copiado. No direct, é só colar e enviar.",
+    whatsapp: "O WhatsApp abre com a mensagem pronta. É só enviar.",
+  },
+} as const;
+
+/** "antes *itálico* depois" → partes para renderizar com <em> */
+export function splitEm(text: string): { text: string; em: boolean }[] {
+  return text.split("*").map((t, i) => ({ text: t, em: i % 2 === 1 })).filter((p) => p.text !== "");
+}

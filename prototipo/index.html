@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nette Artesanato</title>
+<meta name="description" content="Nette Artesanato: peças feitas à mão para cada época do ano. Natal, Páscoa, Festa Junina e datas especiais. Encomendas pelo direct.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* Plano: off-white (ou grafite no escuro), texto grafite, o azul da logo como única cor de marca. Outfit nos títulos, Instrument Serif itálico em uma palavra por título, Manrope no corpo. Coluna de 1280px, uma entrada orquestrada no hero, revelações discretas no scroll. */
+:root{--bg:#FAF8F6;--ink:#2B2626;--ink-2:#6E6464;--ink-3:#9A908E;--line:#E6E0DC;--card:#FFFFFF;--blue:#CBDCEC;--blue-deep:#9FB8D0;--blue-ink:#3C5368;--on-blue:#2B2626;--box:#2B2626;--box-ink:#FFFFFF;--box-muted:#CFC8C4;--box-line:rgba(255,255,255,.1);--box-fill:rgba(255,255,255,.06);--rose:#F2C4BA;--sage:#C9D3C1;--sand:#EADFD3;
+--display:'Outfit',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--body:'Manrope',system-ui,sans-serif;
+--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141212;--ink:#F3EEEB;--ink-2:#B7ADA9;--ink-3:#7E7572;--line:#2A2525;--card:#1C1919;--blue-ink:#CBDCEC;--box:#1C2733;--box-ink:#F3EEEB;--box-muted:#B7C3CF;--box-line:rgba(255,255,255,.1);--box-fill:rgba(255,255,255,.06);--rose:#B98A82;--sage:#8E9B86;--sand:#A89C8E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141212;--ink:#F3EEEB;--ink-2:#B7ADA9;--ink-3:#7E7572;--line:#2A2525;--card:#1C1919;--blue-ink:#CBDCEC;--box:#1C2733;--box-ink:#F3EEEB;--box-muted:#B7C3CF;--box-line:rgba(255,255,255,.1);--box-fill:rgba(255,255,255,.06);--rose:#B98A82;--sage:#8E9B86;--sand:#A89C8E;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-0.025em;line-height:1.02;margin:0;text-wrap:balance}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-0.01em}
+a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .pending{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color 200ms ease}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-0.04em}
+.brand .mark{width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;color:var(--ink-2)}
+.nav ul a{text-decoration:none;transition:color 160ms ease}.nav ul a[aria-current="page"]{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.nav ul a:hover{color:var(--ink)}}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-family:var(--display);font-weight:500;font-size:15px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;transition:transform 160ms var(--ease-out),background 160ms ease,box-shadow 160ms ease;white-space:nowrap}
+.btn:active{transform:scale(0.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:color-mix(in srgb,var(--ink) 85%,var(--blue-deep))}}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink-3)}}
+.btn.blue{background:var(--blue);color:var(--on-blue)}
+@media (hover:hover) and (pointer:fine){.btn.blue:hover{background:var(--blue-deep)}}
+@media (max-width:980px){.nav ul{display:none}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Nette Artesanato, início">
+      <span class="mark"><svg aria-hidden="true" width="22" height="22" viewBox="10.5 -1.5 200 200"><path d="M62 150V98a38 38 0 0 1 76 0V150" fill="none" stroke="#2B2626" stroke-width="28" stroke-linecap="round"/><circle cx="156" cy="50" r="17" fill="#fff"/></svg></span>
+      nette
+    </a>
+    <nav aria-label="Seções"><ul>
+      <li><a href="#colecoes">Coleções</a></li>
+      <li><a href="#assinatura">Assinatura floral</a></li>
+      <li><a href="#calendario">Prazos</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#conservacao">Cuidados</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#faq">Perguntas</a></li>
+    </ul></nav>
+    <button class="btn" type="button" data-open-order>Encomendar <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</header>
+
+<style>
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue-deep)}
+.hero h1{font-size:clamp(44px,6.2vw,88px);margin-top:28px}
+.hero h1 .dot{display:inline-block;width:0.17em;height:0.17em;border-radius:50%;background:var(--blue-deep);margin-left:0.06em;vertical-align:0.02em}
+.hero p{font-size:19px;color:var(--ink-2);max-width:48ch;margin:28px 0 0}
+.hero .cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:28px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.hero .meta strong{display:block;font-family:var(--display);font-size:22px;color:var(--ink);font-weight:500;letter-spacing:-0.02em}
+.figure{position:relative;aspect-ratio:4/5;border-radius:28px;background:var(--blue);overflow:hidden;transition:background 900ms var(--ease-in-out);color:var(--on-blue)}
+.figure canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.figure .tag{position:absolute;left:20px;bottom:20px;background:rgba(250,248,246,.88);color:#2B2626;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:10px 16px 10px 12px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;pointer-events:none}
+.figure .tag span{width:26px;height:26px;border-radius:50%;background:#CBDCEC;display:grid;place-items:center}
+.figure .tag b{font-weight:600;margin-left:4px}
+.seasons{position:absolute;top:18px;left:18px;right:18px;display:flex;gap:6px;flex-wrap:wrap}
+.seasons button{font-family:var(--display);font-weight:500;font-size:13px;padding:8px 13px;border-radius:999px;border:0;cursor:pointer;background:rgba(250,248,246,.7);color:#2B2626;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform 160ms var(--ease-out),background 200ms ease,color 200ms ease}
+.seasons button:active{transform:scale(0.96)}
+.seasons button[aria-pressed="true"]{background:#2B2626;color:#fff}
+.figure .hint{position:absolute;right:20px;bottom:24px;font-size:12px;color:#5A4F4C;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;pointer-events:none;transition:opacity 400ms ease}
+.figure.touched .hint{opacity:0}
+.js .hero .line{display:block;clip-path:inset(0 0 -0.2em 0)}
+.js .hero .line>span{display:inline-block;animation:rise 900ms var(--ease-out) both}
+.js .hero .line:nth-child(2)>span{animation-delay:90ms}
+.js .hero .line:nth-child(3)>span{animation-delay:160ms}
+.js .hero .eyebrow{animation:fade 600ms var(--ease-out) both}
+.js .hero p{animation:riseSoft 800ms var(--ease-out) 260ms both}
+.js .hero .cta{animation:riseSoft 800ms var(--ease-out) 340ms both}
+.js .hero .meta{animation:fade 700ms var(--ease-out) 460ms both}
+.js .figure{animation:settle 1100ms var(--ease-out) 80ms both}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes riseSoft{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes settle{from{opacity:0;transform:scale(0.975)}to{opacity:1;transform:none}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding-top:40px}.figure{aspect-ratio:4/4.6}}
+</style>
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Artesanato feito à mão · São Paulo</span>
+      <h1>
+        <span class="line"><span>Uma peça feita</span></span>
+        <span class="line"><span>à mão para <em>cada</em></span></span>
+        <span class="line"><span>época do ano<i class="dot" aria-hidden="true"></i></span></span>
+      </h1>
+      <p>Guirlandas, decoração e presentes personalizados para cada data do ano, e assinaturas de flores frescas para a sua casa ou empresa. Tudo criado à mão pela Nette, em São Paulo.</p>
+      <div class="cta">
+        <button class="btn" type="button" data-open-order>Encomendar pelo direct</button>
+        <a class="btn ghost" href="#colecoes">Ver coleções</a>
+      </div>
+      <div class="meta">
+        <div><strong>100%</strong>feito à mão</div>
+        <div><strong>Flores</strong>por assinatura</div>
+        <div><strong>Zona Oeste</strong>frete grátis nas flores</div>
+      </div>
+    </div>
+    <figure class="figure" id="fig" style="margin:0" aria-label="Guirlanda interativa que muda conforme a época do ano">
+      <canvas id="wreath" aria-hidden="true"></canvas>
+      <div class="seasons" role="group" aria-label="Escolha a época">
+        <button type="button" data-season="natal" aria-pressed="true">Natal</button>
+        <button type="button" data-season="pascoa" aria-pressed="false">Páscoa</button>
+        <button type="button" data-season="junina" aria-pressed="false">Festa Junina</button>
+        <button type="button" data-season="maes" aria-pressed="false">Dia das Mães</button>
+        <button type="button" data-season="voce" aria-pressed="false">Do seu jeito</button>
+      </div>
+      <figcaption class="tag"><span><svg aria-hidden="true" width="14" height="14" viewBox="10.5 -1.5 200 200"><path d="M62 150V98a38 38 0 0 1 76 0V150" fill="none" stroke="#2B2626" stroke-width="30" stroke-linecap="round"/><circle cx="156" cy="50" r="19" fill="#fff"/></svg></span>Coleção de <b id="seasonName">Natal</b></figcaption>
+      <span class="hint">Mova o mouse</span>
+    </figure>
+  </div>
+</section>
+
+<style>
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .track{display:inline-flex;animation:ticker 38s linear infinite}
+.ticker span{font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:0.02em;color:var(--ink-2);padding:0 28px;display:inline-flex;align-items:center;gap:28px}
+.ticker span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-deep)}
+@keyframes ticker{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Natal</span><span>Páscoa</span><span>Festa Junina</span><span>Dia das Mães</span><span>Aniversários</span><span>Casamentos</span><span>Chá de bebê</span><span>Personalizados</span>
+    <span>Natal</span><span>Páscoa</span><span>Festa Junina</span><span>Dia das Mães</span><span>Aniversários</span><span>Casamentos</span><span>Chá de bebê</span><span>Personalizados</span>
+  </div>
+</div>
+
+<style>
+.sec{padding:112px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(34px,4.4vw,60px);max-width:14ch;margin-top:16px}
+.sec-head p{margin:0;max-width:40ch;color:var(--ink-2)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none;margin-inline:calc((100% - min(1280px,100% - 48px))/-2);padding-inline:calc((100% - min(1280px,100% - 48px))/2)}
+.rail::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;min-width:0;text-decoration:none;color:inherit;display:block}
+.card .ph{aspect-ratio:4/5;border-radius:22px;overflow:hidden;position:relative;background:var(--blue);display:grid;place-items:center;color:var(--on-blue)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.card:hover .ph img{transform:scale(1.03)}}
+.card .ph .soon{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#2B2626;opacity:.75}
+.card .ph.rose{background:var(--rose)}.card .ph.sage{background:var(--sage)}.card .ph.sand{background:var(--sand)}
+.card .ph .pill{position:absolute;top:14px;left:14px;background:#2B2626;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;letter-spacing:0.04em}
+.card h3{font-size:22px;margin-top:18px;display:flex;justify-content:space-between;align-items:baseline}
+.card h3 small{font-family:var(--body);font-size:13px;color:var(--ink-3);font-weight:500;letter-spacing:0.06em;text-transform:uppercase}
+.card p{margin:6px 0 0;color:var(--ink-2);font-size:15px}
+.rail-nav{display:flex;gap:8px}
+.rail-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--ease-out),border-color 160ms ease}
+.rail-nav button:active{transform:scale(0.95)}
+@media (hover:hover) and (pointer:fine){.rail-nav button:hover{border-color:var(--ink)}}
+@media (max-width:760px){.sec{padding:80px 0}.sec-head{flex-direction:column;align-items:start}.rail{grid-auto-columns:78%}}
+</style>
+<section class="sec" id="colecoes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Coleções</span><h2>O ano inteiro tem <em>motivo</em> para decorar.</h2></div>
+      <div style="display:flex;flex-direction:column;gap:20px;align-items:end">
+        <p>Cada época ganha uma coleção nova. Escolha a sua ou peça algo feito só para você.</p>
+        <div class="rail-nav"><button type="button" id="prev" aria-label="Coleção anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><button type="button" id="next" aria-label="Próxima coleção"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      </div>
+    </div>
+    <div class="rail" id="rail">
+      <a class="card reveal" href="#destaque">
+        <div class="ph"><img src="img/natal-card.jpg" alt="Guirlanda de Natal da Nette" loading="lazy" width="1000" height="1000"><span class="pill">Disponível</span></div>
+        <h3>Natal <small>Dez</small></h3><p>Guirlandas, enfeites de porta e mesa posta.</p>
+      </a>
+      <a class="card reveal" href="#calendario">
+        <div class="ph rose"><div class="soon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3c-3.5 0-6 4-6 9a6 6 0 0 0 12 0c0-5-2.5-9-6-9z"/><path d="M6.5 11h11M7.5 15h9"/></svg>Fotos em breve</div></div>
+        <h3>Páscoa <small>Abr</small></h3><p>Cestas, coelhos e lembrancinhas personalizadas.</p>
+      </a>
+      <a class="card reveal" href="#calendario">
+        <div class="ph sage"><div class="soon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18l-2 4H5zM5 10l2 10h10l2-10"/><path d="M9 14h6"/></svg>Fotos em breve</div></div>
+        <h3>Festa Junina <small>Jun</small></h3><p>Bandeirinhas, enfeites de mesa e kits para a festa.</p>
+      </a>
+      <a class="card reveal" href="#contato">
+        <div class="ph sand"><div class="soon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 7v13"/><path d="M12 7c-2-3-6-3-6 0 0 2 6 0 6 0zm0 0c2-3 6-3 6 0 0 2-6 0-6 0z"/></svg>Sob encomenda</div></div>
+        <h3>Personalizados <small>Sempre</small></h3><p>Aniversários, casamentos, chá de bebê e o que você imaginar.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.feat{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.mosaic img{border-radius:18px;width:100%;height:100%;object-fit:cover}
+.mosaic .big{grid-row:1/3;aspect-ratio:3/4}.mosaic .sm{aspect-ratio:1}
+.feat h2{font-size:clamp(34px,4.2vw,56px);margin-top:16px}
+.feat .lead{font-size:18px;color:var(--ink-2);margin:20px 0 0;max-width:46ch}
+.specs{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.specs li{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.specs li span:first-child{color:var(--ink-2)}.specs li span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.price-note{display:flex;align-items:center;gap:14px;margin-top:28px;padding:16px 18px;border-radius:16px;background:var(--blue);color:var(--on-blue);font-size:15px}
+.price-note svg{flex-shrink:0}
+@media (max-width:900px){.feat .wrap{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="sec feat" id="destaque">
+  <div class="wrap">
+    <div class="mosaic reveal">
+      <img class="big" src="img/guirlanda-1.jpg" alt="Guirlanda de Natal completa" loading="lazy" width="1200" height="2133">
+      <img class="sm" src="img/detalhe-laco.jpg" alt="Detalhe do laço xadrez com fio dourado" loading="lazy" width="900" height="900">
+      <img class="sm" src="img/detalhe-frutas.jpg" alt="Detalhe das frutinhas vermelhas e galhos nevados" loading="lazy" width="900" height="900">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Em destaque · Natal 2026</span>
+      <h2>Guirlanda de Natal <em>feita à mão</em></h2>
+      <p class="lead">Laço xadrez com fio dourado, frutinhas vermelhas e galhos com efeito neve. Montada uma a uma, pronta para receber na porta de casa.</p>
+      <ul class="specs">
+        <li><span>Largura</span><span>43 cm</span></li>
+        <li><span>Comprimento</span><span>50 cm</span></li>
+        <li><span>Acabamento</span><span>Laço xadrez, frutinhas, neve</span></li>
+        <li><span>Personalização</span><span>Cores do laço sob consulta</span></li>
+      </ul>
+      <div class="price-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>Valores e disponibilidade pelo direct. Respondemos no mesmo dia.</div>
+      <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+        <button class="btn" type="button" data-open-order data-preset="natal|Guirlanda">Quero a minha</button>
+        <a class="btn ghost" href="#assinatura">Assinatura floral</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* liquid glass: cartão translúcido com brilho no topo e borda clara; a imagem PNG flutua dentro. */
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 45%,rgba(255,255,255,.28));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.2),0 24px 50px rgba(43,38,38,.12)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.55),transparent 60%);pointer-events:none}
+.glass::after{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);pointer-events:none}
+.gwrap{position:relative;border-radius:28px;padding:1px}
+.gwrap>.bg{position:absolute;inset:-40px;border-radius:50%;filter:blur(40px);opacity:.9;z-index:0}
+.plan .pic{position:relative;height:240px;border-radius:22px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;margin-bottom:22px;background:var(--blue)}
+.plan .pic img{height:88%;width:auto;max-width:90%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 18px 22px rgba(0,0,0,.2))}
+.plan .pic .ill{position:absolute;left:14px;top:12px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#2B2626;opacity:.6;z-index:1}
+.flor .art img,.plan .pic img{transition:transform 900ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.flor .art:hover img{transform:translateY(-6px)}.plan:hover .pic img{transform:translateY(-6px) scale(1.02)}}
+
+.flor{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.flor .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.flor .art{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,var(--sage),var(--blue) 60%,var(--rose));position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.flor .art.glass{background:linear-gradient(160deg,color-mix(in srgb,var(--sage) 70%,#fff),color-mix(in srgb,var(--blue) 75%,#fff) 60%,color-mix(in srgb,var(--rose) 60%,#fff))}
+.flor .art img{height:88%;width:auto;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.18));position:relative;z-index:1}
+.flor .art .ill{position:absolute;left:16px;top:16px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#2B2626;opacity:.6}
+.flor h2{font-size:clamp(34px,4.2vw,56px);margin-top:16px}
+.flor .lead{color:var(--ink-2);margin:18px 0 0;max-width:48ch}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.mini a{text-decoration:none;padding:18px 16px;border-radius:16px;border:1px solid var(--line);display:block;transition:transform 160ms var(--ease-out),border-color 160ms ease}
+.mini a:active{transform:scale(0.98)}
+@media (hover:hover) and (pointer:fine){.mini a:hover{border-color:var(--ink)}}
+.mini small{display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.mini strong{display:block;font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-0.02em;margin-top:6px}
+.mini strong i{font-style:normal;font-size:13px;color:var(--ink-3);font-family:var(--body);letter-spacing:0;margin-left:4px}
+.mini span{font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.flor .wrap{grid-template-columns:1fr;gap:36px}.mini{grid-template-columns:1fr}}
+</style>
+<section class="sec flor" id="assinatura">
+  <div class="wrap">
+    <div class="art reveal glass"><span class="ill">Imagem ilustrativa</span><img src="img/arranjo-eucalipto.png" alt="Arranjo com eucalipto e estrelícias em vaso de vidro verde" loading="lazy"></div>
+    <div class="reveal">
+      <span class="eyebrow">Assinatura floral</span>
+      <h2>Flores frescas, com <em>hora marcada</em>.</h2>
+      <p class="lead">Arranjos exclusivos com flores e folhas da época, entregues em casa, na empresa ou na recepção, na frequência que você escolher. Vasos de vidro em comodato e frete grátis na Zona Oeste de São Paulo.</p>
+      <div class="mini">
+        <a href="#planos"><small>Semanal</small><strong>R$ 350<i>a partir de</i></strong><span>4 vasos · flores de corte</span></a>
+        <a href="#planos"><small>Quinzenal</small><strong>R$ 380<i>a partir de</i></strong><span>2 vasos · flores de corte</span></a>
+        <a href="#planos"><small>Mensal</small><strong>R$ 420<i>a partir de</i></strong><span>1 vaso · longa duração</span></a>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+        <button class="btn" type="button" data-open-order data-preset="Assinatura floral|">Quero assinar</button>
+        <a class="btn ghost" href="#planos">Ver planos e condições</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PÁGINA: ASSINATURA FLORAL ===================== -->
+<style>
+.phead{padding:64px 0 24px}
+.phead .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:56px;align-items:center}
+.phead h1{font-size:clamp(42px,5.6vw,80px);margin-top:20px}
+.phead .lead{font-size:19px;color:var(--ink-2);max-width:50ch;margin:24px 0 0}
+.phead .art{aspect-ratio:4/5;border-radius:28px;background:var(--blue);position:relative;overflow:hidden;display:grid;place-items:end center}
+.phead .art img{height:86%;width:auto;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.18))}
+.phead .art .ill{position:absolute;left:16px;top:16px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#2B2626;opacity:.6}
+.crumb{font-size:14px;color:var(--ink-2)}.crumb a{text-decoration:none}.crumb span{margin:0 8px;color:var(--ink-3)}
+/* planos: réguas finas no topo, nome, preço grande com centavos pequenos, lista com check. */
+.toggle{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--line);background:var(--card);gap:4px;margin:0 auto}
+.toggle button{padding:10px 20px;border-radius:999px;border:0;background:transparent;cursor:pointer;font-family:var(--display);font-weight:500;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.toggle button:active{transform:scale(0.97)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.toggle .tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--blue);color:#2B2626}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.plan{padding-top:22px;border-top:1.5px solid var(--line);display:flex;flex-direction:column}
+.plan.hi{border-top-color:var(--blue-deep)}
+.plan .nm{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan .nm h3{font-size:20px;font-weight:600}
+.plan .nm .tag{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--blue);color:#2B2626;white-space:nowrap}
+.plan .sub{font-size:14px;color:var(--ink-2);margin:4px 0 0}
+.plan .price{margin-top:26px;font-family:var(--display);font-weight:500;letter-spacing:-0.03em;line-height:1;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.plan .price b{font-size:52px;font-weight:500}.plan .price small{font-size:22px;color:var(--ink-2);font-weight:500}.plan .price span{font-family:var(--body);font-size:14px;color:var(--ink-2);margin-left:6px;letter-spacing:0}
+.plan .from{font-size:13px;color:var(--ink-3);margin-top:6px;min-height:1.4em}
+.plan ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.plan li{display:flex;gap:12px;align-items:flex-start}
+.plan li svg{flex-shrink:0;margin-top:3px}
+.plan li.soft{color:var(--ink-2)}
+.plan .act{margin-top:auto;padding-top:28px}
+.fine{margin-top:40px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);font-size:14px;color:var(--ink-2);max-width:80ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.tile{padding:32px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.tile.blue{background:var(--blue);color:var(--on-blue);border-color:transparent}
+.tile h3{font-size:24px}.tile p{margin:12px 0 0;color:var(--ink-2);font-size:15px}.tile.blue p{color:#3C5368}
+.tile ul{margin:14px 0 0;padding-left:18px;color:var(--ink-2);font-size:15px}.tile.blue ul{color:#3C5368}
+.vases{display:flex;gap:18px;align-items:flex-end;margin-top:22px}
+.vase{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.vase i{display:block;border:2px solid var(--ink-3);border-top:0;border-radius:0 0 14px 14px;background:color-mix(in srgb,var(--blue) 40%,transparent)}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.pay div{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);font-weight:600}
+.pay svg{flex-shrink:0}
+.split{display:flex;gap:10px;margin-top:18px}
+.split div{flex:1;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);text-align:center}
+.split strong{display:block;font-family:var(--display);font-size:28px;font-weight:500;letter-spacing:-0.02em}
+.split span{font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.phead .wrap{grid-template-columns:1fr;gap:32px}.plans{grid-template-columns:1fr;gap:28px}.two{grid-template-columns:1fr}}
+</style>
+
+
+  <section class="sec" id="planos" style="padding-top:0">
+    <div class="wrap">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px">
+        <div><span class="eyebrow">Tipos de assinatura</span><h2 style="font-size:clamp(34px,4.4vw,60px);margin-top:16px">Três ritmos, <em>um</em> cuidado.</h2></div>
+        <div class="toggle" role="group" aria-label="Tamanho do vaso"><button type="button" data-vaso="M" aria-pressed="true">Vaso M</button><button type="button" data-vaso="G" aria-pressed="false">Vaso G <span class="tag">sob consulta</span></button></div>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <div class="pic glass" style="background:linear-gradient(160deg,#DCE6EF,#CBDCEC)"><span class="ill">Imagem ilustrativa</span><img src="img/plano-semanal.png" alt="Arranjo com crisântemos amarelos e flores roxas" loading="lazy"></div>
+          <div class="nm"><h3>Semanal</h3></div><p class="sub">flores novas toda semana</p>
+          <div class="price"><b>R$ 350</b><small>,00</small><span>a partir de</span></div>
+          <p class="from" data-from>vaso M · 4 vasos no ciclo</p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Flores e folhas de corte da época</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>4 vasos de vidro em comodato</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Frete grátis na Zona Oeste de São Paulo</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Escolha do tamanho do vaso: M ou G</li>
+            <li class="soft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>Composição validada com você antes de cada entrega</li>
+          </ul>
+          <div class="act"><button class="btn ghost" type="button" data-open-order data-preset="Assinatura floral|Plano semanal" style="width:100%;justify-content:center">Assinar o semanal</button></div>
+        </div>
+        <div class="plan reveal">
+          <div class="pic glass" style="background:linear-gradient(160deg,#EADFD3,#F2C4BA)"><span class="ill">Imagem ilustrativa</span><img src="img/plano-quinzenal.png" alt="Arranjo baixo com frésias coloridas" loading="lazy"></div>
+          <div class="nm"><h3>Quinzenal</h3></div><p class="sub">o meio-termo</p>
+          <div class="price"><b>R$ 380</b><small>,00</small><span>a partir de</span></div>
+          <p class="from" data-from>vaso M · 2 vasos no ciclo</p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Flores e folhas de corte da época</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>2 vasos de vidro em comodato</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Frete grátis na Zona Oeste de São Paulo</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Escolha do tamanho do vaso: M ou G</li>
+            <li class="soft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>Composição validada com você antes de cada entrega</li>
+          </ul>
+          <div class="act"><button class="btn ghost" type="button" data-open-order data-preset="Assinatura floral|Plano quinzenal" style="width:100%;justify-content:center">Assinar o quinzenal</button></div>
+        </div>
+        <div class="plan hi reveal">
+          <div class="pic glass" style="background:linear-gradient(160deg,#D9E1D3,#C9D3C1)"><span class="ill">Imagem ilustrativa</span><img src="img/plano-mensal.png" alt="Orquídea roxa em vaso azul" loading="lazy"></div>
+          <div class="nm"><h3>Mensal</h3><span class="tag">Longa duração</span></div><p class="sub">flores estruturadas que duram</p>
+          <div class="price"><b>R$ 420</b><small>,00</small><span>a partir de</span></div>
+          <p class="from" data-from>vaso M · 1 vaso no ciclo</p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Flores e folhas estruturadas de longa duração</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>1 vaso de vidro em comodato</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Frete grátis na Zona Oeste de São Paulo</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue-deep)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Escolha do tamanho do vaso: M ou G</li>
+            <li class="soft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>Menos trocas, mais praticidade</li>
+          </ul>
+          <div class="act"><button class="btn" type="button" data-open-order data-preset="Assinatura floral|Plano mensal" style="width:100%;justify-content:center">Assinar o mensal</button></div>
+        </div>
+      </div>
+      <p class="fine">Os valores são a faixa inicial de cada plano. Cada arranjo é desenvolvido de forma personalizada, considerando sazonalidade, disponibilidade e escolha das espécies, por isso o valor final pode variar conforme a composição. Flores sob consulta mediante sazonalidade; os vasos têm variação de preço, tamanho e estoque.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="vasos">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><span class="eyebrow">Vasos e combinados</span><h2>Como funciona o <em>comodato</em>.</h2></div><p>Regras simples para que a assinatura funcione bem para os dois lados.</p></div>
+      <div class="two">
+        <div class="tile reveal">
+          <h3>Vasos de vidro, tamanhos M e G</h3>
+          <p>Os vasos são emprestados durante a assinatura (comodato): ficam com você e voltam para a Nette no fim do contrato, em data combinada para a retirada. A conservação dos vasos no período é responsabilidade do assinante.</p>
+          <div class="vases"><div class="vase"><i style="width:56px;height:70px"></i>M</div><div class="vase"><i style="width:70px;height:96px"></i>G</div></div>
+        </div>
+        <div class="tile reveal blue">
+          <h3>Taxa de reposição</h3>
+          <p>Em caso de quebra, avaria ou impossibilidade de devolução, é cobrada uma taxa previamente informada e autorizada:</p>
+          <div class="split"><div><strong>R$ 150</strong><span>vaso tamanho M</span></div><div><strong>R$ 200</strong><span>vaso tamanho G</span></div></div>
+        </div>
+        <div class="tile reveal">
+          <h3>Cada arranjo é único</h3>
+          <p>A quantidade de flores e folhagens varia conforme a proposta da composição, a sazonalidade das espécies e a personalização escolhida, por isso não há uma contagem fixa de hastes por vaso. Todo o desenvolvimento é acompanhado e validado entre você e a designer responsável.</p>
+        </div>
+        <div class="tile reveal">
+          <h3>Entregas com hora marcada</h3>
+          <p>Todas as entregas têm data e horário alinhados previamente, para garantir organização e alguém disponível para receber os arranjos. Frete grátis na Zona Oeste de São Paulo; outras regiões sob consulta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec feat" id="pagamento">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Formas de pagamento</span>
+        <h2>Metade para <em>começar</em>, metade na primeira entrega.</h2>
+        <p class="lead">O pagamento antecipado reserva as flores, cobre a compra dos materiais e permite começar a confecção dos arranjos, garantindo que cada composição seja feita com exclusividade e dentro da proposta escolhida.</p>
+        <div class="pay">
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5H3zM5 9v8M10 9v8M14 9v8M19 9v8M3 20h18"/></svg>Transferência bancária</div>
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l4 4-4 4-4-4zM12 13l4 4-4 4-4-4zM3 12l4-4 4 4-4 4zM13 12l4-4 4 4-4 4z"/></svg>Pix</div>
+        </div>
+        <div class="split"><div><strong>50%</strong><span>na confirmação do pedido</span></div><div><strong>50%</strong><span>na primeira entrega</span></div></div>
+        <p style="font-size:14px;color:var(--ink-3);margin-top:16px">A mesma condição vale para as peças sob encomenda: 50% na confirmação, 50% na entrega.</p>
+      </div>
+      <div class="reveal" style="display:grid;gap:14px">
+        <div class="plan-art glass" style="position:relative;border-radius:22px;height:260px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(160deg,#F6D9D2,#CBDCEC)"><span class="ill" style="position:absolute;left:14px;top:12px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#2B2626;opacity:.6;z-index:1">Imagem ilustrativa</span><img src="img/arranjo-gloriosa.png" alt="Arranjo de glorioas vermelhas em vaso de vidro alto" loading="lazy" style="height:92%;width:auto;position:relative;z-index:1;filter:drop-shadow(0 18px 22px rgba(0,0,0,.2))"></div>
+        <div class="tile"><h3 style="font-size:20px">Para quem é</h3><p>Casas, empresas, recepções, consultórios, eventos e qualquer espaço que mereça estar sempre vivo e cheio de personalidade.</p></div>
+        <div class="tile"><h3 style="font-size:20px">Como começa</h3><p>Você escolhe o plano e o vaso, a Nette propõe a primeira composição, vocês validam juntas e a primeira entrega é agendada.</p></div>
+        <div class="tile"><h3 style="font-size:20px">Para durar mais</h3><p>As flores de corte pedem cuidados simples no dia a dia. Reunimos todos em <a href="#conservacao">Cuidados com as flores</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+/* calendário de prazos: grade mensal, uma aba por época; as faixas são eventos coloridos como numa agenda. */
+.cal-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.cal-tabs button{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-family:var(--display);font-weight:500;font-size:14px;transition:transform 160ms var(--ease-out),background 160ms ease,border-color 160ms ease}
+.cal-tabs button:active{transform:scale(0.96)}
+.cal-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.cal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+.cal-head h3{font-size:22px}
+.cal-head .legend{display:flex;gap:16px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
+.cal-head .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-grid .dow{padding:10px 0;text-align:center;font-size:12px;font-weight:600;letter-spacing:0.1em;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.cal-grid .day{min-height:78px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px;font-size:13px;color:var(--ink-2);position:relative;font-variant-numeric:tabular-nums}
+.cal-grid .day:nth-child(7n){border-right:0}
+.cal-grid .day.off{color:var(--ink-3);background:color-mix(in srgb,var(--line) 30%,transparent)}
+.cal-grid .day.today>b{background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 7px;margin:-1px -7px}
+.cal-grid .ev{position:absolute;left:0;right:0;height:26px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#2B2626;white-space:nowrap;overflow:visible;z-index:1}
+.cal-grid .ev.start{z-index:2}
+.cal-grid .ev.start{left:6px;border-radius:8px 0 0 8px}.cal-grid .ev.end{right:6px;border-radius:0 8px 8px 0}.cal-grid .ev.start.end{border-radius:8px}
+.cal-grid .ev.open{background:var(--blue)}.cal-grid .ev.last{background:#F2A541}.cal-grid .ev.ship{background:var(--sage)}.cal-grid .ev.date{background:var(--rose)}
+.cal-grid .ev.cont{color:transparent}
+.cal-note{padding:14px 22px;font-size:13px;color:var(--ink-3);border-top:1px solid var(--line)}
+@media (max-width:760px){.cal-grid .day{min-height:64px;padding:6px 4px;font-size:11px}.cal-grid .ev{height:18px;font-size:10px;padding:0 4px}}
+</style>
+<section class="sec" id="calendario">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Prazos de encomenda</span><h2>Cada época tem o seu <em>último dia</em>.</h2></div>
+      <p>Peça feita à mão leva tempo. Veja até quando dá para encomendar e quando as entregas saem.</p>
+    </div>
+    <div class="reveal">
+      <div class="cal-tabs" role="tablist" aria-label="Época">
+        <button role="tab" aria-selected="true" data-cal="natal">Natal · Dez 2026</button>
+        <button role="tab" aria-selected="false" data-cal="pascoa">Páscoa · Mar 2027</button>
+        <button role="tab" aria-selected="false" data-cal="maes">Dia das Mães · Mai 2027</button>
+        <button role="tab" aria-selected="false" data-cal="junina">Festa Junina · Jun 2027</button>
+      </div>
+      <div class="cal" id="cal">
+        <div class="cal-head"><h3 id="calTitle">Dezembro 2026</h3><div class="legend"><span><i style="background:var(--blue)"></i>Encomendas abertas</span><span><i style="background:#F2A541"></i>Último dia para pedir</span><span><i style="background:var(--sage)"></i>Entregas e retiradas</span><span><i style="background:var(--rose)"></i>A data</span></div></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-note">Datas de exemplo, a confirmar com a Nette. Pedidos depois do último dia entram em lista de espera.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.step{padding:32px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.step .n{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;color:var(--blue-ink)}
+.step h3{font-size:24px}.step p{margin:10px 0 0;color:var(--ink-2);font-size:15px}
+.step.hi{background:var(--blue);border-color:transparent;color:var(--on-blue)}.step.hi p,.step.hi .n{color:#3C5368}
+@media (max-width:900px){.steps{grid-template-columns:1fr}.step{min-height:0}}
+</style>
+<section class="sec" id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Como funciona</span><h2>Do direct até a <em>sua porta</em>.</h2></div>
+      <p>Sem catálogo engessado. Você conta a ideia, a Nette cria.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><div><h3>Conversa</h3><p>Você chama no direct com a data, a ideia e as cores que gosta. Enviamos referências e combinamos valor e prazo.</p></div></div>
+      <div class="step reveal hi"><span class="n">02</span><div><h3>Criação</h3><p>A peça é montada à mão, uma a uma. Você acompanha fotos do processo antes de finalizar.</p></div></div>
+      <div class="step reveal"><span class="n">03</span><div><h3>Entrega</h3><p>Retirada em São Paulo ou envio para todo o Brasil, com embalagem pensada para chegar inteira.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* bastidores: faixa de fotos em proporções diferentes, como uma mesa de trabalho. */
+.back{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:48px}
+.shot{border-radius:18px;overflow:hidden;position:relative;background:var(--blue);min-height:200px;color:var(--on-blue)}
+.shot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.shot .cap{position:absolute;left:14px;bottom:14px;background:rgba(250,248,246,.88);color:#2B2626;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px}
+.shot .soon{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#2B2626;opacity:.7}
+.shot.a{grid-column:span 5;aspect-ratio:4/5}.shot.b{grid-column:span 4;aspect-ratio:1}.shot.c{grid-column:span 3;aspect-ratio:3/4}.shot.d{grid-column:span 3;aspect-ratio:1}.shot.e{grid-column:span 4;aspect-ratio:4/3}.shot.f{grid-column:span 5;aspect-ratio:16/10}
+.shot.rose{background:var(--rose)}.shot.sand{background:var(--sand)}.shot.sage{background:var(--sage)}
+.quote{margin:56px auto 0;max-width:34ch;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,38px);line-height:1.2;color:var(--ink)}
+.quote small{display:block;margin-top:16px;font-family:var(--body);font-style:normal;font-size:14px;color:var(--ink-3);letter-spacing:0.08em;text-transform:uppercase}
+@media (max-width:760px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{grid-column:span 1!important;aspect-ratio:1!important}}
+</style>
+<section class="sec back" id="bastidores">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Bastidores</span><h2>Feito à mão não é <em>frase de efeito</em>.</h2></div>
+      <p>Um pouco da mesa de trabalho da Nette: fitas, frutinhas, cola quente e muita paciência.</p>
+    </div>
+    <div class="shots">
+      <div class="shot a reveal"><img src="img/guirlanda-3-45.jpg" alt="Guirlanda pronta sobre a almofada" loading="lazy"><span class="cap">Peça pronta</span></div>
+      <div class="shot b reveal"><img src="img/detalhe-laco.jpg" alt="Laço xadrez em detalhe" loading="lazy"><span class="cap">O laço, dobra a dobra</span></div>
+      <div class="shot c reveal rose"><span class="soon">Foto em breve</span><span class="cap">Mesa de trabalho</span></div>
+      <div class="shot d reveal sand"><span class="soon">Foto em breve</span><span class="cap">Fitas e materiais</span></div>
+      <div class="shot e reveal"><img src="img/detalhe-frutas.jpg" alt="Frutinhas e galhos nevados" loading="lazy"><span class="cap">Frutinha por frutinha</span></div>
+      <div class="shot f reveal sage"><span class="soon">Vídeo em breve</span><span class="cap">Montagem em vídeo</span></div>
+    </div>
+    <p class="quote reveal">"Cada peça sai daqui com um pedacinho de quem fez."<small>Nette, artesã</small></p>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-family:var(--display);font-weight:500;font-size:14px;transition:transform 160ms var(--ease-out),background 160ms ease,border-color 160ms ease}
+.filters button:active{transform:scale(0.96)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.g{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--blue);color:var(--on-blue);transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out)}
+.g img{width:100%;height:100%;object-fit:cover}
+.g .lbl{position:absolute;left:12px;top:12px;background:rgba(250,248,246,.88);color:#2B2626;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px}
+.g .soon{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#2B2626;opacity:.7}
+.g.rose{background:var(--rose)}.g.sage{background:var(--sage)}.g.sand{background:var(--sand)}
+.g.hide{display:none}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec" id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Galeria</span><h2>Peças que já foram para <em>casas</em>.</h2></div>
+      <div class="filters" role="group" aria-label="Filtrar por época">
+        <button type="button" data-f="all" aria-pressed="true">Todas</button>
+        <button type="button" data-f="natal" aria-pressed="false">Natal</button>
+        <button type="button" data-f="pascoa" aria-pressed="false">Páscoa</button>
+        <button type="button" data-f="junina" aria-pressed="false">Festa Junina</button>
+        <button type="button" data-f="pers" aria-pressed="false">Personalizados</button>
+      </div>
+    </div>
+    <div class="gallery reveal" id="gallery">
+      <div class="g" data-s="natal"><img src="img/guirlanda-2-45.jpg" alt="Guirlanda de Natal com laço xadrez" loading="lazy"><span class="lbl">Natal 2026</span></div>
+      <div class="g" data-s="natal"><img src="img/detalhe-laco.jpg" alt="Detalhe do laço" loading="lazy"><span class="lbl">Natal 2026</span></div>
+      <div class="g rose" data-s="pascoa"><span class="soon">Foto em breve</span><span class="lbl">Páscoa</span></div>
+      <div class="g sage" data-s="junina"><span class="soon">Foto em breve</span><span class="lbl">Festa Junina</span></div>
+      <div class="g sand" data-s="pers"><span class="soon">Foto em breve</span><span class="lbl">Personalizado</span></div>
+      <div class="g" data-s="natal"><img src="img/detalhe-frutas.jpg" alt="Detalhe das frutinhas" loading="lazy"><span class="lbl">Natal 2026</span></div>
+      <div class="g rose" data-s="pascoa"><span class="soon">Foto em breve</span><span class="lbl">Páscoa</span></div>
+      <div class="g sand" data-s="pers"><span class="soon">Foto em breve</span><span class="lbl">Personalizado</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== PÁGINA: CONSERVAÇÃO ===================== -->
+<style>
+.care{display:flex;flex-direction:column;gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.care article{display:grid;grid-template-columns:120px minmax(0,1fr);gap:32px;align-items:center;padding:32px 0;border-bottom:1px solid var(--line)}
+.care img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.care .k{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--blue-ink);display:block;margin-bottom:6px}
+.care h3{font-size:24px}
+.care p{margin:10px 0 0;color:var(--ink-2);max-width:62ch}
+.care .tip{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--blue);color:#2B2626}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.cgrid .tile h3{font-size:20px}
+@media (max-width:760px){.care article{grid-template-columns:1fr;gap:16px}.care img{width:88px;height:88px}.cgrid{grid-template-columns:1fr}}
+</style>
+
+  <section class="sec feat" id="conservacao">
+    <div class="wrap" style="display:block">
+      <div class="sec-head reveal"><div><span class="eyebrow">Conservação</span><h2>Flores duram mais com <em>pequenos</em> hábitos.</h2></div><p>As flores naturais são delicadas. Com alguns cuidados simples no dia a dia, os arranjos ficam elegantes e frescos por mais tempo.</p></div>
+      <div class="care">
+        <article class="reveal"><img src="img/care-local.jpg" alt="Arranjo de flores brancas em uma sala clara" loading="lazy"><div><span class="k">01</span><h3>O lugar faz diferença</h3><p>O ideal é manter as flores em ambientes secos, cobertos, frescos e naturalmente arejados. Evite a exposição direta ao sol e também locais abafados ou com pouca circulação de ar.</p></div></article>
+        <article class="reveal"><img src="img/care-corte.jpg" alt="Controle de ar-condicionado" loading="lazy"><div><span class="k">02</span><h3>Longe do ar-condicionado</h3><p>O ar-condicionado reduz a umidade do ambiente e acelera a desidratação das flores. Sempre que possível, evite posicionar os arranjos sob o fluxo direto do ar-condicionado, de ventiladores ou de correntes de vento intensas.</p></div></article>
+        <article class="reveal"><img src="img/care-ar.jpg" alt="Cortando a ponta dos caules" loading="lazy"><div><span class="k">03</span><h3>Corte os caules a cada dois dias</h3><p>Para ajudar na absorção da água, corte cerca de 1 cm da ponta dos caules a cada dois dias, sempre na diagonal. É um gesto simples que mantém as flores hidratadas e com aparência fresca por mais tempo.</p><span class="tip">1 cm · na diagonal · a cada 2 dias</span></div></article>
+        <article class="reveal"><img src="img/care-agua.jpg" alt="Enchendo um vaso com água limpa" loading="lazy"><div><span class="k">04</span><h3>Água limpa, vaso limpo</h3><p>As flores são sensíveis a bactérias e microrganismos. Use sempre água limpa, troque assim que ela ficar turva e higienize o vaso na troca para preservar a durabilidade das flores.</p></div></article>
+        <article class="reveal"><img src="img/care-petalas.jpg" alt="Retirando flores murchas de um arranjo" loading="lazy"><div><span class="k">05</span><h3>Retire o que já passou</h3><p>Quando necessário, retire flores ou pétalas que já perderam a beleza, preservando apenas as mais frescas e saudáveis. Assim o arranjo continua harmonioso e bonito por muito mais tempo.</p></div></article>
+      </div>
+      <div class="sec-head reveal" style="margin-top:96px"><div><span class="eyebrow">E as peças artesanais?</span><h2>Guirlandas e enfeites também <em>agradecem</em>.</h2></div></div>
+      <div class="cgrid">
+        <div class="tile reveal"><h3>Longe do sol</h3><p>Fitas e frutinhas desbotam com sol direto. Prefira paredes e portas sombreadas ou internas.</p></div>
+        <div class="tile reveal"><h3>Guarde na caixa</h3><p>Fora da época, guarde a peça na caixa em que foi entregue, em local seco. Uma guirlanda bem guardada dura vários Natais.</p></div>
+        <div class="tile reveal"><h3>Pó e umidade</h3><p>Tire o pó com um pincel macio ou soprador frio. Evite água e produtos de limpeza sobre fitas e flores artificiais.</p></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:40px;flex-wrap:wrap">
+        <a class="btn" href="#planos">Ver planos da assinatura</a>
+        <button class="btn ghost" type="button" data-open-order>Tirar uma dúvida</button>
+      </div>
+    </div>
+  </section>
+
+<style>
+.about{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:28px;background:var(--blue);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--on-blue)}
+.portrait .soon{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#2B2626;opacity:.7;text-align:center;line-height:1.8}
+.portrait .n{position:absolute;right:-30px;bottom:-50px;width:240px;height:240px;opacity:.18}
+.about h2{font-size:clamp(34px,4.2vw,56px);margin-top:16px}
+.about p{color:var(--ink-2);margin:18px 0 0;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.facts div{padding:18px;border-radius:16px;border:1px solid var(--line)}
+.facts strong{display:block;font-family:var(--display);font-size:26px;font-weight:500;letter-spacing:-0.02em}
+.facts span{font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.about .wrap{grid-template-columns:1fr;gap:36px}.facts{grid-template-columns:1fr}}
+</style>
+<section class="sec about" id="sobre">
+  <div class="wrap">
+    <div class="portrait reveal">
+      <span class="soon">Foto da Nette<br>em breve</span>
+      <svg class="n" viewBox="10.5 -1.5 200 200" aria-hidden="true"><path d="M62 150V98a38 38 0 0 1 76 0V150" fill="none" stroke="#2B2626" stroke-width="28" stroke-linecap="round"/><circle cx="156" cy="50" r="17" fill="#fff"/></svg>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Sobre a Nette</span>
+      <h2>Quem faz, <em>assina</em>.</h2>
+      <p style="margin-top:14px;font-weight:600;color:var(--ink)">Josinete Oliveira Rossi, designer e artista floral.</p>
+      <p>A Nette começou fazendo enfeites para a própria casa e para a família. Os pedidos de amigas viraram encomendas, e as encomendas viraram a Nette Artesanato: peças pensadas para cada época do ano, feitas à mão, uma a uma, em São Paulo.</p>
+      <p>Hoje ela cria guirlandas, decoração de mesa, lembrancinhas, presentes personalizados e assinaturas florais para casas e empresas, a partir do ateliê na Zona Oeste de São Paulo. O lema continua o mesmo do primeiro dia: personalizando os seus sonhos.</p>
+      <div class="facts">
+        <div><strong>[ano]</strong><span>primeira encomenda</span></div>
+        <div><strong>[nº]</strong><span>peças entregues</span></div>
+        <div><strong>Zona Oeste</strong><span>ateliê em São Paulo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* perguntas: lista com linha fina e sinal de mais que vira x; a resposta abre com transição de altura via grid. */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.faq h2{font-size:clamp(40px,5vw,68px);margin-top:16px;position:sticky;top:110px}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-0.01em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .pm{width:28px;height:28px;flex-shrink:0;position:relative}
+.qa summary .pm::before,.qa summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.6px;background:currentColor;transform:translate(-50%,-50%);transition:transform 260ms var(--ease-out)}
+.qa summary .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa details[open] summary .pm::after{transform:translate(-50%,-50%) rotate(0deg)}
+.qa details[open] summary .pm::before{transform:translate(-50%,-50%) rotate(180deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows 320ms var(--ease-out)}
+.qa details[open] .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{margin:0 0 24px;color:var(--ink-2);max-width:60ch;font-size:16px}
+@media (max-width:900px){.faq .wrap{grid-template-columns:1fr;gap:28px}.faq h2{position:static}}
+</style>
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Perguntas</span><h2>O que costumam <em>perguntar</em>.</h2></div>
+    <div class="qa reveal" id="qa">
+      <details><summary>Quanto custa?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Depende do tamanho, dos materiais e da personalização. Chame no direct com a sua ideia e enviamos o valor no mesmo dia, sem compromisso.</p></div></div></details>
+      <details><summary>Em quanto tempo fica pronta?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Em média [X] dias úteis, porque cada peça é montada à mão. Perto das datas grandes o prazo aumenta, por isso o calendário de prazos acima.</p></div></div></details>
+      <details><summary>Vocês entregam fora de São Paulo?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Sim. Retirada combinada em São Paulo ou envio para todo o Brasil pelos Correios, com embalagem reforçada. O frete é calculado pelo CEP.</p></div></div></details>
+      <details><summary>Posso escolher cores e tamanho?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Pode. Cores do laço, enfeites e tamanho são combinados na conversa, e você vê fotos antes de finalizar.</p></div></div></details>
+      <details><summary>Como faço o pagamento?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Pix ou transferência bancária: 50% na confirmação do pedido e 50% na entrega (na primeira entrega, no caso das assinaturas). O sinal reserva as flores e os materiais e garante a exclusividade da peça.</p></div></div></details>
+      <details><summary>Fazem peças para empresas e eventos?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Sim, em quantidade e com identidade da empresa, como lembrancinhas e decoração de evento. Vale pedir com mais antecedência.</p></div></div></details>
+      <details><summary>Como cuidar da peça para durar?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Guarde em local seco, longe do sol direto, de preferência na caixa em que foi entregue. Uma guirlanda bem guardada dura vários Natais.</p></div></div></details>
+      <details><summary>Como funciona a assinatura floral?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Você escolhe a frequência (semanal, quinzenal ou mensal) e o tamanho do vaso. A Nette monta cada arranjo com flores da época, valida a proposta com você e entrega em dia e horário combinados. Os detalhes estão na <a href="#assinatura">página da assinatura</a>.</p></div></div></details>
+      <details><summary>Os vasos da assinatura são meus?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Não, ficam em comodato: você usa durante a assinatura e devolve no fim, em data combinada. Em caso de quebra ou não devolução há uma taxa de reposição de R$ 150 (vaso M) ou R$ 200 (vaso G), sempre informada antes.</p></div></div></details>
+      <details><summary>Dá para pedir algo que não está no site?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><div><p>Quase tudo aqui começou como um pedido diferente. Mande referências e a Nette diz o que é possível.</p></div></div></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.cta-final{padding:40px 0 64px}
+.cta-final .box{position:relative;overflow:hidden;background:var(--box);color:var(--box-ink);border-radius:32px;padding:clamp(48px,7vw,96px) clamp(28px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:40px;align-items:center}
+.cta-final h2{font-size:clamp(40px,5.6vw,76px);color:var(--box-ink)}
+.cta-final h2 em{color:var(--blue)}
+.cta-final p{color:var(--box-muted);max-width:40ch;margin:20px 0 0;font-size:17px}
+.cta-final .big-n{position:absolute;right:-40px;bottom:-80px;width:360px;height:360px;opacity:.14;pointer-events:none}
+.cta-final .links{display:flex;flex-direction:column;gap:12px;position:relative}
+.cta-final .links a,.cta-final .links button{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-radius:18px;background:var(--box-fill);border:1px solid var(--box-line);text-decoration:none;color:var(--box-ink);font-family:var(--display);font-weight:500;font-size:17px;text-align:left;cursor:pointer;transition:transform 160ms var(--ease-out),background 160ms ease;width:100%}
+.cta-final .links a:active,.cta-final .links button:active{transform:scale(0.98)}
+@media (hover:hover) and (pointer:fine){.cta-final .links a:hover,.cta-final .links button:hover{background:color-mix(in srgb,var(--box-fill) 100%,#fff 6%)}}
+.cta-final .links small{display:block;font-family:var(--body);font-weight:400;color:var(--box-muted);font-size:13px;margin-top:2px}
+@media (max-width:900px){.cta-final .box{grid-template-columns:1fr}}
+</style>
+<section class="cta-final" id="contato">
+  <div class="wrap">
+    <div class="box reveal">
+      <svg class="big-n" viewBox="10.5 -1.5 200 200" aria-hidden="true"><path d="M62 150V98a38 38 0 0 1 76 0V150" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round"/><circle cx="156" cy="50" r="17" fill="#CBDCEC"/></svg>
+      <div>
+        <span class="eyebrow" style="color:var(--box-muted)">Encomendas abertas</span>
+        <h2 style="margin-top:16px">Vamos criar a <em>sua</em> peça?</h2>
+        <p>Encomendas por ordem de chegada. Conte a sua ideia em três passos e a mensagem chega pronta no WhatsApp ou no direct. E-mail: josinete2903@gmail.com</p>
+      </div>
+      <div class="links">
+        <button type="button" data-open-order><span>Montar meu pedido<small>3 passos · 1 minuto</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a href="https://wa.me/5511984018083" target="_blank" rel="noopener"><span>WhatsApp<small>(11) 98401-8083</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener"><span>Instagram<small>@nette_artesanato · direct</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* instagram: grade dos últimos posts. Na prévia são fotos fixas; no site final entram pela API do Instagram. */
+.ig{padding:24px 0 96px}
+.ig .head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px;flex-wrap:wrap}
+.ig .head a{text-decoration:none;font-family:var(--display);font-weight:500;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.ig .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ig .grid a{aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;display:block;background:var(--blue)}
+.ig .grid img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.ig .grid a:hover img{transform:scale(1.04)}}
+.ig .grid .soon{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#2B2626;opacity:.7}
+.ig .grid .rose{background:var(--rose)}.ig .grid .sage{background:var(--sage)}.ig .grid .sand{background:var(--sand)}
+@media (max-width:760px){.ig .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="ig" aria-label="Últimos posts no Instagram">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">No Instagram</span><a href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener">Seguir @nette_artesanato <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+    <div class="grid">
+      <a href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener"><img src="img/natal-card.jpg" alt="Post: guirlanda de Natal" loading="lazy"></a>
+      <a href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener"><img src="img/detalhe-laco.jpg" alt="Post: detalhe do laço" loading="lazy"></a>
+      <a class="rose" href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener"><span class="soon">Post</span></a>
+      <a href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener"><img src="img/detalhe-frutas.jpg" alt="Post: frutinhas" loading="lazy"></a>
+      <a class="sage" href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener"><span class="soon">Post</span></a>
+      <a class="sand" href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener"><span class="soon">Post</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:72px 0 36px;font-size:14px;color:var(--ink-2)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+.fgrid h4{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 16px}
+.fgrid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fgrid a{text-decoration:none;transition:color 160ms ease}
+@media (hover:hover) and (pointer:fine){.fgrid a:hover{color:var(--ink)}}
+.fgrid .brand{font-size:22px}.fgrid .brand .mark{width:36px;height:36px}
+.fgrid .about-f{margin:16px 0 0;max-width:34ch;line-height:1.6}
+.fgrid .ig-f{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.fgrid .li{display:flex;gap:10px;align-items:flex-start}.fgrid .li svg{flex-shrink:0;margin-top:3px;color:var(--ink-3)}
+.fgrid .li b{display:block;color:var(--ink);font-weight:600}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+.fbot span b{color:var(--ink-2);font-weight:600}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}}
+</style>
+<footer id="rodape">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top" aria-label="Nette Artesanato"><span class="mark"><svg aria-hidden="true" width="20" height="20" viewBox="10.5 -1.5 200 200"><path d="M62 150V98a38 38 0 0 1 76 0V150" fill="none" stroke="#2B2626" stroke-width="30" stroke-linecap="round"/><circle cx="156" cy="50" r="19" fill="#fff"/></svg></span>nette</a>
+        <p class="about-f">Nette Artesanato. Peças feitas à mão para cada época do ano e assinaturas de flores frescas, criadas por Josinete Oliveira Rossi, designer e artista floral, no ateliê da Zona Oeste de São Paulo.</p>
+        <p class="about-f" style="margin-top:10px;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ink)">Personalizando os seus sonhos.</p>
+        <a class="ig-f" href="https://instagram.com/nette_artesanato" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@nette_artesanato</a>
+      </div>
+      <div>
+        <h4>Navegar</h4>
+        <ul><li><a href="#colecoes">Coleções</a></li><li><a href="#destaque">Em destaque</a></li><li><a href="#assinatura">Assinatura floral</a></li><li><a href="#planos">Planos e condições</a></li><li><a href="#calendario">Prazos de encomenda</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#conservacao">Cuidados</a></li><li><a href="#sobre">Sobre a Nette</a></li><li><a href="#faq">Perguntas</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span><b>WhatsApp</b><a href="https://wa.me/5511984018083" target="_blank" rel="noopener">(11) 98401-8083</a></span></li>
+          <li class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg><span><b>E-mail</b><a href="mailto:josinete2903@gmail.com">josinete2903@gmail.com</a></span></li>
+          <li class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Ateliê</b>São Paulo, SP · Zona Oeste<br>Retirada combinada ou entrega</span></li>
+          <li class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Atendimento</b>Pelo direct e WhatsApp,<br>resposta no mesmo dia</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Encomendas e pagamento</h4>
+        <ul>
+          <li class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Pix ou transferência</b>50% na confirmação, 50% na entrega</span></li>
+          <li class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h4l1 3v4h-5z"/><circle cx="7" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg><span><b>Entrega</b>Frete grátis na Zona Oeste para assinaturas; demais regiões e envio pelos Correios sob consulta</span></li>
+          <li class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Prazos</b>Peças por encomenda, por ordem de chegada; veja o <a href="#calendario">calendário</a></span></li>
+          <li class="li"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M5 3h14v6a7 7 0 0 1-14 0z"/></svg><span><b>Vasos da assinatura</b>Em comodato, tamanhos M e G; devolução no fim do contrato</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Nette Artesanato · <b>Josinete Oliveira Rossi</b></span>
+      <span>Feito à mão em São Paulo · Imagens dos arranjos são ilustrativas</span>
+      <span><a href="#top" style="text-decoration:none">Voltar ao topo ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* pedido em 3 passos: caixa centralizada, entra com escala 0.96 e opacidade, ease-out 240ms; sai mais rápido. */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,18,18,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity 200ms ease}
+.ov.open{opacity:1;pointer-events:auto}
+.dlg{width:min(560px,100%);background:var(--bg);color:var(--ink);border-radius:28px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:scale(0.96);opacity:0;transition:transform 240ms var(--ease-out),opacity 240ms var(--ease-out);max-height:calc(100dvh - 32px);overflow:auto}
+.ov.open .dlg{transform:none;opacity:1}
+.dlg .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dlg .prog{display:flex;gap:6px}.dlg .prog i{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background 200ms ease}.dlg .prog i.on{background:var(--ink)}
+.dlg .x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--ease-out)}
+.dlg .x:active{transform:scale(0.95)}
+.dlg h3{font-size:30px;margin-top:22px}
+.dlg .sub{color:var(--ink-2);margin:8px 0 0;font-size:15px}
+.dlg .pane{display:none;margin-top:22px}.dlg .pane.on{display:block;animation:paneIn 260ms var(--ease-out)}
+@keyframes paneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dlg .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dlg .choices button{padding:16px;border-radius:16px;border:1.5px solid var(--line);background:transparent;text-align:left;cursor:pointer;font-family:var(--display);font-weight:500;font-size:16px;transition:transform 160ms var(--ease-out),border-color 160ms ease,background 160ms ease}
+.dlg .choices button small{display:block;font-family:var(--body);font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px}
+.dlg .choices button:active{transform:scale(0.97)}
+.dlg .choices button[aria-pressed="true"]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dlg label{display:block;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2);margin:16px 0 8px}
+.dlg input,.dlg textarea{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.dlg textarea{min-height:150px;resize:vertical;font-size:15px;line-height:1.5}
+.dlg .foot{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.dlg .foot .r{display:flex;gap:10px;flex-wrap:wrap}
+.dlg .ok{font-size:13px;color:var(--ink-2);min-height:1.2em;margin-top:10px}
+@media (max-width:480px){.dlg .choices{grid-template-columns:1fr}.dlg{padding:22px}}
+</style>
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="top"><div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div><button class="x" type="button" id="closeDlg" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h3 id="dlgTitle">Para qual época?</h3>
+    <p class="sub" id="dlgSub">Passo 1 de 3</p>
+
+    <div class="pane on" data-pane="1">
+      <div class="choices" id="pEpoca">
+        <button type="button" data-v="Natal" aria-pressed="false">Natal<small>guirlandas, porta e mesa</small></button>
+        <button type="button" data-v="Páscoa" aria-pressed="false">Páscoa<small>cestas e lembrancinhas</small></button>
+        <button type="button" data-v="Festa Junina" aria-pressed="false">Festa Junina<small>bandeirinhas e kits</small></button>
+        <button type="button" data-v="Dia das Mães" aria-pressed="false">Dia das Mães<small>presentes e flores</small></button>
+        <button type="button" data-v="Aniversário ou festa" aria-pressed="false">Aniversário ou festa<small>decoração e lembranças</small></button>
+        <button type="button" data-v="Assinatura floral" aria-pressed="false">Assinatura floral<small>flores frescas por assinatura</small></button>
+        <button type="button" data-v="Outra data" aria-pressed="false">Outra data<small>conto na mensagem</small></button>
+      </div>
+    </div>
+    <div class="pane" data-pane="2">
+      <div class="choices" id="pTipo">
+        <button type="button" data-v="Guirlanda" aria-pressed="false">Guirlanda</button>
+        <button type="button" data-v="Enfeite de porta" aria-pressed="false">Enfeite de porta</button>
+        <button type="button" data-v="Decoração de mesa" aria-pressed="false">Decoração de mesa</button>
+        <button type="button" data-v="Lembrancinhas" aria-pressed="false">Lembrancinhas</button>
+        <button type="button" data-v="Presente personalizado" aria-pressed="false">Presente personalizado</button>
+        <button type="button" data-v="Ainda não sei" aria-pressed="false">Ainda não sei<small>quero sugestões</small></button>
+      </div>
+      <div class="choices" id="pPlano" hidden>
+        <button type="button" data-v="Plano semanal" aria-pressed="false">Plano semanal<small>4 vasos · a partir de R$ 350</small></button>
+        <button type="button" data-v="Plano quinzenal" aria-pressed="false">Plano quinzenal<small>2 vasos · a partir de R$ 380</small></button>
+        <button type="button" data-v="Plano mensal" aria-pressed="false">Plano mensal<small>1 vaso · longa duração · a partir de R$ 420</small></button>
+        <button type="button" data-v="Ainda não sei qual plano" aria-pressed="false">Ainda não sei<small>quero orientação</small></button>
+      </div>
+      <div class="choices" id="pVaso" hidden style="margin-top:10px">
+        <button type="button" data-v="Vaso M" aria-pressed="false">Vaso M</button>
+        <button type="button" data-v="Vaso G" aria-pressed="false">Vaso G</button>
+      </div>
+      <label for="fQtd">Quantidade (opcional)</label>
+      <input id="fQtd" type="number" min="1" placeholder="1">
+    </div>
+    <div class="pane" data-pane="3">
+      <label for="fData">Para quando você precisa?</label>
+      <input id="fData" type="date">
+      <label for="fNome">Seu nome (opcional)</label>
+      <input id="fNome" type="text" placeholder="Como podemos te chamar">
+      <label for="fObs">Alguma ideia, cor ou referência? (opcional)</label>
+      <input id="fObs" type="text" placeholder="Ex.: laço azul, tons neutros, tema floresta">
+    </div>
+    <div class="pane" data-pane="4">
+      <label for="fMsg">Sua mensagem, pronta para enviar</label>
+      <textarea id="fMsg"></textarea>
+      <p class="ok" id="okMsg"></p>
+    </div>
+
+    <div class="foot">
+      <button class="btn ghost" type="button" id="backBtn" style="visibility:hidden">Voltar</button>
+      <div class="r">
+        <button class="btn" type="button" id="nextBtn" disabled>Continuar</button>
+        <button class="btn ghost" type="button" id="copyBtn" hidden>Copiar texto</button>
+        <a class="btn ghost" id="igBtn" hidden href="https://ig.me/m/nette_artesanato" target="_blank" rel="noopener">Abrir o direct</a>
+        <a class="btn" id="waBtn" hidden href="https://wa.me/5511984018083" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.js .reveal.pending{opacity:0;transform:translateY(14px)}
+.js .reveal{transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out);transition-delay:var(--d,0ms)}
+</style>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav=document.getElementById('nav');
+  var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8)};
+  onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+  /* trilho de coleções */
+  var rail=document.getElementById('rail');
+  var step=function(){var c=rail.querySelector('.card');return c?c.getBoundingClientRect().width+20:320};
+  document.getElementById('prev').addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:'smooth'})});
+  document.getElementById('next').addEventListener('click',function(){rail.scrollBy({left:step(),behavior:'smooth'})});
+  rail.tabIndex=0;rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight')rail.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')rail.scrollBy({left:-step(),behavior:'smooth'})});
+
+  /* revelação no scroll: só o que está fora da primeira tela */
+  var io=null;
+  if(!reduce&&'IntersectionObserver' in window){
+    var vh0=innerHeight;
+    io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;
+      var sib=[].slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('pending')});var i=sib.indexOf(el);
+      el.style.setProperty('--d',(i<0?0:Math.min(i,3)*(90-i*15))+'ms');requestAnimationFrame(function(){el.classList.remove('pending')});io.unobserve(el)})},{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    [].slice.call(document.querySelectorAll('.reveal')).forEach(function(el){if(el.getBoundingClientRect().top>vh0*0.92){el.classList.add('pending');io.observe(el)}});
+  }
+
+  /* ===== motor da guirlanda (usado no hero e no configurador) ===== */
+  function Wreath(cv,host,opts){
+    var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),N=opts.n||132,P=[],t0=performance.now(),px=0,py=0,sx=0,sy=0,hover=false,swapAt=0,bg='#CBDCEC',self=this;
+    function rnd(a,b){return a+Math.random()*(b-a)}
+    for(var i=0;i<N;i++){var ring=i%3,a=(i/N)*Math.PI*2*3+ring*0.7;P.push({a:a,ring:ring,r0:rnd(0.3,0.37)+ring*0.035,sz:rnd(0.7,1.35),ph:rnd(0,6.28),sp:rnd(0.4,1),col:'#fff',ncol:'#fff',shape:'dot',nshape:'dot',mix:1,depth:rnd(0.5,1.4),rot:rnd(0,6.28),delay:0})}
+    this.scale=1;
+    this.set=function(cols,shapes,newBg,first){P.forEach(function(p,i){p.col=first?cols[i%cols.length]:p.ncol;p.shape=first?shapes[i%shapes.length]:p.nshape;p.ncol=cols[(i+p.ring)%cols.length];p.nshape=shapes[(i*5+p.ring)%shapes.length];p.mix=first||reduce?1:0;p.delay=i/N*520});swapAt=performance.now();bg=newBg;host.style.background=newBg};
+    function resize(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+    resize();addEventListener('resize',resize);
+    function lerpC(a,b,k){var A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);var r=((A>>16)+((B>>16)-(A>>16))*k)|0,g=((A>>8&255)+((B>>8&255)-(A>>8&255))*k)|0,bb=((A&255)+((B&255)-(A&255))*k)|0;return 'rgb('+r+','+g+','+bb+')'}
+    function eo(x){return 1-Math.pow(1-x,4)}
+    function draw(x,y,s,shape,col,rot){ctx.fillStyle=col;ctx.strokeStyle=col;ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+      if(shape==='dot'){ctx.beginPath();ctx.arc(0,0,s,0,6.283);ctx.fill()}
+      else if(shape==='ring'){ctx.lineWidth=s*0.5;ctx.beginPath();ctx.arc(0,0,s*0.9,0,6.283);ctx.stroke()}
+      else if(shape==='needle'){ctx.lineWidth=s*0.5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-s*1.6,0);ctx.lineTo(s*1.6,0);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-s*1.1);ctx.lineTo(0,s*1.1);ctx.stroke()}
+      else if(shape==='flake'){ctx.lineWidth=s*0.3;ctx.lineCap='round';for(var k=0;k<3;k++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(-s*1.4,0);ctx.lineTo(s*1.4,0);ctx.stroke()}}
+      else if(shape==='egg'){ctx.beginPath();ctx.ellipse(0,0,s*0.85,s*1.15,0,0,6.283);ctx.fill()}
+      else if(shape==='flag'){ctx.beginPath();ctx.moveTo(-s,-s*1.1);ctx.lineTo(s,-s*1.1);ctx.lineTo(0,s*1.2);ctx.closePath();ctx.fill()}
+      else if(shape==='petal'){ctx.beginPath();for(var j=0;j<5;j++){ctx.rotate(1.2566);ctx.ellipse(0,-s*0.75,s*0.45,s*0.8,0,0,6.283)}ctx.fill()}
+      else if(shape==='cone'){ctx.beginPath();ctx.ellipse(0,0,s*0.8,s*1.2,0,0,6.283);ctx.fill();ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=s*0.18;ctx.beginPath();ctx.moveTo(-s*0.5,-s*0.4);ctx.lineTo(s*0.5,-s*0.4);ctx.moveTo(-s*0.6,s*0.2);ctx.lineTo(s*0.6,s*0.2);ctx.stroke()}
+      else if(shape==='bow'){ctx.lineWidth=s*0.7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-s*1.5,-s*0.8);ctx.lineTo(0,0);ctx.lineTo(-s*1.5,s*0.8);ctx.moveTo(s*1.5,-s*0.8);ctx.lineTo(0,0);ctx.lineTo(s*1.5,s*0.8);ctx.stroke()}
+      ctx.restore()}
+    function frame(now){var t=(now-t0)/1000;var cx=W/2,cy=H*0.5,R=Math.min(W,H)*self.scale;
+      sx+=(px-sx)*0.07;sy+=(py-sy)*0.07;ctx.clearRect(0,0,W,H);var idle=hover?0:1;
+      for(var i=0;i<N;i++){var p=P[i];var k=Math.min(1,Math.max(0,(now-swapAt-p.delay)/900));if(p.mix<1)p.mix=eo(k);
+        var breathe=1+Math.sin(t*p.sp+p.ph)*0.02*idle,a=p.a+t*0.03*(p.ring===1?-1:1),rr=R*p.r0*breathe,tilt=1-0.22*Math.abs(sy)*p.depth;
+        var x=cx+Math.cos(a)*rr*(1+0.08*sx*p.depth)+sx*18*p.depth,y=cy+Math.sin(a)*rr*tilt+sy*14*p.depth,s=R*0.012*p.sz*(0.85+0.15*p.depth);
+        var col=p.mix>=1?p.ncol:lerpC(p.col,p.ncol,p.mix),shape=p.mix<0.5?p.shape:p.nshape,pop=p.mix<1?(p.mix<0.5?1-p.mix*2:(p.mix-0.5)*2):1;
+        draw(x,y,s*(0.6+0.4*pop),shape,col,p.rot+a*0.3)}
+      if(opts.bow){var bs=R*0.07;draw(cx+sx*8,cy-R*0.33+sy*6,bs,'bow',opts.bow(),0)}
+      var m=R*0.075;ctx.save();ctx.translate(cx+sx*6,cy+sy*5);ctx.fillStyle='rgba(255,255,255,0.85)';ctx.beginPath();ctx.arc(0,0,m*1.55,0,6.283);ctx.fill();
+      ctx.strokeStyle='#2B2626';ctx.lineWidth=m*0.28;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-m*0.5,m*0.62);ctx.lineTo(-m*0.5,-m*0.05);ctx.arc(0,-m*0.05,m*0.5,Math.PI,0);ctx.lineTo(m*0.5,m*0.62);ctx.stroke();
+      ctx.fillStyle=bg;ctx.beginPath();ctx.arc(m*0.78,-m*0.72,m*0.22,0,6.283);ctx.fill();ctx.restore();
+      if(!reduce)requestAnimationFrame(frame)}
+    host.addEventListener('pointermove',function(e){var r=host.getBoundingClientRect();px=((e.clientX-r.left)/r.width-0.5)*2;py=((e.clientY-r.top)/r.height-0.5)*2;hover=true;host.classList.add('touched')});
+    host.addEventListener('pointerleave',function(){px=0;py=0;hover=false});
+    this.redraw=function(){requestAnimationFrame(frame)};
+    requestAnimationFrame(frame);
+  }
+
+  /* hero */
+  var fig=document.getElementById('fig');
+  if(fig){
+    var SEASONS={natal:{bg:'#CBDCEC',name:'Natal',cols:['#C23B3B','#D94C4C','#2F5B3F','#4E7A5A','#F6F3EE','#E9C46A'],shapes:['dot','dot','needle','needle','flake','dot']},
+      pascoa:{bg:'#F2C4BA',name:'Páscoa',cols:['#F8E1A8','#BFD8C8','#F6B8C6','#CBDCEC','#FFF6EC','#E7D3F0'],shapes:['egg','egg','egg','dot','dot','egg']},
+      junina:{bg:'#F3D9A4',name:'Festa Junina',cols:['#D9534F','#2A7F62','#F2A541','#3B6BB5','#F6F3EE','#8E3B3B'],shapes:['flag','flag','flag','dot','flag','flag']},
+      maes:{bg:'#C9D3C1',name:'Dia das Mães',cols:['#E8A0B4','#F2C4BA','#FFF1F3','#9E4E55','#F6F3EE','#D97B91'],shapes:['petal','petal','dot','petal','petal','dot']},
+      voce:{bg:'#CBDCEC',name:'personalizados',cols:['#2B2626','#9FB8D0','#FFFFFF','#3C5368','#EFB8AC','#2B2626'],shapes:['dot','ring','dot','ring','dot','ring']}};
+    var hero=new Wreath(document.getElementById('wreath'),fig,{}),cur='natal',userTouched=false;
+    var btns=[].slice.call(fig.querySelectorAll('.seasons button')),order=['natal','pascoa','junina','maes','voce'];
+    function setSeason(k,first){var S=SEASONS[k];hero.set(S.cols,S.shapes,S.bg,first);cur=k;document.getElementById('seasonName').textContent=S.name;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.season===k))});if(reduce)hero.redraw()}
+    setSeason('natal',true);
+    btns.forEach(function(b){b.addEventListener('click',function(){userTouched=true;setSeason(b.dataset.season)})});
+    if(!reduce)setTimeout(function tick(){if(userTouched)return;setSeason(order[(order.indexOf(cur)+1)%order.length]);setTimeout(tick,4500)},4000);
+  }
+
+  /* calendário */
+  var CAL={
+    natal:{y:2026,m:11,title:'Dezembro 2026',ev:[{a:1,b:14,c:'open',t:'Encomendas de Natal abertas'},{a:15,b:15,c:'last',t:'Último dia para pedir'},{a:16,b:23,c:'ship',t:'Entregas e retiradas'},{a:25,b:25,c:'date',t:'Natal'}]},
+    pascoa:{y:2027,m:2,title:'Março 2027',ev:[{a:1,b:17,c:'open',t:'Encomendas de Páscoa abertas'},{a:18,b:18,c:'last',t:'Último dia para pedir'},{a:19,b:26,c:'ship',t:'Entregas e retiradas'},{a:28,b:28,c:'date',t:'Páscoa'}]},
+    maes:{y:2027,m:4,title:'Maio 2027',ev:[{a:1,b:1,c:'open',t:'Encomendas abertas'},{a:2,b:2,c:'last',t:'Último dia para pedir'},{a:3,b:8,c:'ship',t:'Entregas e retiradas'},{a:9,b:9,c:'date',t:'Dia das Mães'}]},
+    junina:{y:2027,m:5,title:'Junho 2027',ev:[{a:1,b:10,c:'open',t:'Encomendas juninas abertas'},{a:11,b:11,c:'last',t:'Último dia para pedir'},{a:12,b:22,c:'ship',t:'Entregas e retiradas'},{a:24,b:24,c:'date',t:'São João'}]}};
+  var grid=document.getElementById('calGrid'),today=new Date();
+  function renderCal(key){var C=CAL[key];document.getElementById('calTitle').textContent=C.title;var first=new Date(C.y,C.m,1),dow=(first.getDay()+6)%7,days=new Date(C.y,C.m+1,0).getDate(),prevDays=new Date(C.y,C.m,0).getDate();
+    var h='';['SEG','TER','QUA','QUI','SEX','SÁB','DOM'].forEach(function(d){h+='<div class="dow">'+d+'</div>'});
+    var cells=Math.ceil((dow+days)/7)*7;
+    for(var i=0;i<cells;i++){var d=i-dow+1,off=d<1||d>days,label=off?(d<1?prevDays+d:d-days):d;
+      var isToday=!off&&today.getFullYear()===C.y&&today.getMonth()===C.m&&today.getDate()===d;
+      h+='<div class="day'+(off?' off':'')+(isToday?' today':'')+'"><b>'+label+'</b>';
+      if(!off){C.ev.forEach(function(e,ei){if(d>=e.a&&d<=e.b){var col=i%7,isStart=d===e.a||col===0,isEnd=d===e.b||col===6,showText=d===e.a||col===0;
+        h+='<span class="ev '+e.c+(isStart?' start':'')+(isEnd?' end':'')+(showText?'':' cont')+'" style="top:34px" title="'+e.t+'">'+e.t+'</span>'}})}
+      h+='</div>'}
+    grid.innerHTML=h}
+  renderCal('natal');
+  [].slice.call(document.querySelectorAll('.cal-tabs button')).forEach(function(b,i,all){b.addEventListener('click',function(){all.forEach(function(x){x.setAttribute('aria-selected',String(x===b))});renderCal(b.dataset.cal)})});
+
+  /* galeria */
+  var gal=document.getElementById('gallery');
+  [].slice.call(document.querySelectorAll('.filters button')).forEach(function(b,i,all){b.addEventListener('click',function(){all.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});var f=b.dataset.f;
+    [].slice.call(gal.children).forEach(function(g){g.classList.toggle('hide',f!=='all'&&g.dataset.s!==f)})})});
+
+  /* perguntas: fecha a anterior ao abrir outra */
+  var qa=document.getElementById('qa');qa.addEventListener('toggle',function(e){if(e.target.open)[].slice.call(qa.querySelectorAll('details[open]')).forEach(function(d){if(d!==e.target)d.open=false})},true);
+
+  /* pedido em 3 passos */
+  var ov=document.getElementById('ov'),stepN=1,ans={epoca:'',tipo:'',vaso:'',qtd:'',data:'',nome:'',obs:''},lastFocus=null;
+  var titles={1:['Para qual ocasião?','Passo 1 de 3'],2:['O que você tem em mente?','Passo 2 de 3'],3:['Para quando e para quem?','Passo 3 de 3'],4:['Tudo pronto.','Revise, copie ou abra o direct com o texto.']};
+  function openOrder(preset,combo){lastFocus=document.activeElement;ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+    if(preset){var p=preset.split('|');pick('pEpoca',p[0]);pick('pTipo',p[1])}if(combo)document.getElementById('fObs').value=combo;go(1);setTimeout(function(){document.getElementById('closeDlg').focus()},50)}
+  function closeOrder(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+  function pick(id,v){var box=document.getElementById(id);[].slice.call(box.querySelectorAll('button')).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v))});if(id==='pEpoca'){ans.epoca=v;var fl=v==='Assinatura floral';document.getElementById('pTipo').hidden=fl;document.getElementById('pPlano').hidden=!fl;document.getElementById('pVaso').hidden=!fl;document.getElementById('fQtd').parentElement&&(document.querySelector('label[for=fQtd]').hidden=fl,document.getElementById('fQtd').hidden=fl)}else if(id==='pVaso')ans.vaso=v;else ans.tipo=v}
+  function go(n){stepN=n;[].slice.call(ov.querySelectorAll('.pane')).forEach(function(p){p.classList.toggle('on',+p.dataset.pane===n)});
+    [].slice.call(ov.querySelectorAll('.prog i')).forEach(function(i,k){i.classList.toggle('on',k<n)});
+    document.getElementById('dlgTitle').textContent=titles[n][0];document.getElementById('dlgSub').textContent=titles[n][1];
+    document.getElementById('backBtn').style.visibility=n>1?'visible':'hidden';
+    var nxt=document.getElementById('nextBtn');nxt.hidden=n===4;document.getElementById('copyBtn').hidden=n!==4;document.getElementById('igBtn').hidden=n!==4;document.getElementById('waBtn').hidden=n!==4;
+    validate();if(n===4){var msg=buildMsg();document.getElementById('fMsg').value=msg;document.getElementById('waBtn').href='https://wa.me/5511984018083?text='+encodeURIComponent(msg)}}
+  function validate(){var ok=stepN===1?!!ans.epoca:stepN===2?!!ans.tipo:true;document.getElementById('dlgTitle').textContent=stepN===2&&ans.epoca==='Assinatura floral'?'Qual plano e qual vaso?':titles[stepN][0];document.getElementById('nextBtn').disabled=!ok}
+  function fmt(d){if(!d)return '';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+  function buildMsg(){ans.qtd=document.getElementById('fQtd').value;ans.data=document.getElementById('fData').value;ans.nome=document.getElementById('fNome').value.trim();ans.obs=document.getElementById('fObs').value.trim();
+    var fl=ans.epoca==='Assinatura floral';var m='Oi, Nette! '+(ans.nome?'Aqui é '+ans.nome+'. ':'')+(fl?'Vi o site e tenho interesse na assinatura floral.':'Vi o site e quero fazer uma encomenda.')+'\n\n• '+(fl?'Assinatura: '+ans.tipo+(ans.vaso?' · '+ans.vaso:''):'Época: '+ans.epoca+'\n• Peça: '+ans.tipo+(ans.qtd?' ('+ans.qtd+' un.)':''))+(ans.data?(fl?'\n• Começar em: ':'\n• Preciso até: ')+fmt(ans.data):'')+(ans.obs?'\n• Ideia: '+ans.obs:'')+'\n\nPode me passar valor e prazo?';return m}
+  [].slice.call(document.querySelectorAll('[data-open-order]')).forEach(function(b){b.addEventListener('click',function(){openOrder(b.dataset.preset)})});
+  document.getElementById('closeDlg').addEventListener('click',closeOrder);
+  ov.addEventListener('click',function(e){if(e.target===ov)closeOrder()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))closeOrder()});
+  ['pEpoca','pTipo','pPlano','pVaso'].forEach(function(id){document.getElementById(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pick(id,b.dataset.v);validate()})});
+  document.getElementById('nextBtn').addEventListener('click',function(){if(stepN<4)go(stepN+1)});
+  document.getElementById('backBtn').addEventListener('click',function(){if(stepN>1)go(stepN-1)});
+  document.getElementById('copyBtn').addEventListener('click',function(){var t=document.getElementById('fMsg');t.select();var ok=document.getElementById('okMsg');
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){ok.textContent='Copiado. Cole no direct do @nette_artesanato.'},function(){try{document.execCommand('copy');ok.textContent='Copiado. Cole no direct do @nette_artesanato.'}catch(err){ok.textContent='Selecione o texto e copie com Ctrl+C.'}})});
+  document.getElementById('igBtn').addEventListener('click',function(){var t=document.getElementById('fMsg');try{navigator.clipboard&&navigator.clipboard.writeText(t.value)}catch(e){}document.getElementById('okMsg').textContent='Texto copiado. No direct, é só colar e enviar.'});
+  document.getElementById('waBtn').addEventListener('click',function(){document.getElementById('okMsg').textContent='O WhatsApp abre com a mensagem pronta. É só enviar.'});
+
+  /* toggle de vaso nos planos */
+  [].slice.call(document.querySelectorAll('.toggle button')).forEach(function(b,i,all){b.addEventListener('click',function(){all.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});var g=b.dataset.vaso==='G';
+    [].slice.call(document.querySelectorAll('[data-from]')).forEach(function(p){var n=p.textContent.split('·')[1];p.textContent=(g?'vaso G · valor sob consulta ·':'vaso M ·')+n})})});
+  window.openOrder=openOrder;
+})();
+</script>
+</body>
+</html>

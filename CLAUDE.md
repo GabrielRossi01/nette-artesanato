@@ -1,0 +1,47 @@
+# Nette Artesanato — site oficial
+
+Site institucional de página única da **Nette Artesanato** (Josinete Oliveira Rossi, designer e artista floral, São Paulo – Zona Oeste). Duas frentes: peças artesanais por época do ano (Natal, Páscoa, Festa Junina, Dia das Mães, personalizados) e **assinatura floral** (planos semanal, quinzenal e mensal).
+
+## Fonte da verdade
+- `prototipo/index.html` + `prototipo/img/` é o protótipo aprovado (HTML/CSS/JS puro). **Reproduza o layout, os textos, as cores e o motion dele**; não reinvente o design.
+- Textos da assinatura, vasos, pagamento e conservação vêm do portfólio em PDF da cliente e já estão no protótipo. Não altere valores (R$ 350 / 380 / 420, taxas R$ 150 / 200, 50% + 50%) sem confirmação.
+- Placeholders a manter até a cliente enviar conteúdo: fotos de Páscoa/Junina/personalizados, bastidores, foto da Nette, `[ano]`, `[nº]`, `[X] dias úteis`, datas do calendário ("datas de exemplo").
+
+## Stack
+- **Next.js 15 (App Router) + TypeScript**, export estático (`output: 'export'`) — não há backend obrigatório.
+- **Tailwind CSS v4** com os tokens do protótipo em `@theme` (cores, fontes, easings). Nada de cores soltas no JSX.
+- **Fontes**: `next/font/google` → Outfit (display), Instrument Serif (itálico de destaque), Manrope (corpo).
+- **Imagens**: `next/image` com os arquivos de `public/img/` (converter JPG para WebP/AVIF no build; manter PNG com transparência para os arranjos).
+- **Motion**: `motion/react` só onde o protótipo tem JS: entrada do hero, revelações no scroll (`whileInView` once), diálogo de pedido. Guirlanda do hero continua em `<canvas>` (portar o motor `Wreath` para um componente client com `useEffect`). Respeitar `prefers-reduced-motion`.
+- **Formulário de pedido**: sem backend; gera a mensagem e abre `wa.me/5511984018083?text=` e `ig.me/m/nette_artesanato`.
+- **Instagram**: fase 2. Route Handler `/api/instagram` com Instagram Graph API (token em env `IG_ACCESS_TOKEN`) e `revalidate: 3600`. Até lá, grade estática.
+- **Deploy**: Vercel, projeto ligado ao repositório GitHub. Domínio sugerido: `netteartesanato.com.br` (verificar disponibilidade no Registro.br).
+- **SEO**: `metadata` com título/descrição em pt-BR, Open Graph com `public/og.jpg`, `sitemap.xml`, `robots.txt`, JSON-LD `LocalBusiness` + `Offer` dos planos.
+- **Qualidade**: Lighthouse ≥ 95 em Performance/Acessibilidade; sem CLS (reservar tamanho das imagens); `aria-*` como no protótipo.
+
+## Estrutura sugerida
+```
+app/
+  layout.tsx          # fontes, metadata, tema (dark pelo sistema)
+  page.tsx            # monta as seções na ordem do protótipo
+  globals.css         # @theme com os tokens do protótipo
+components/
+  Nav.tsx Hero.tsx WreathCanvas.tsx Ticker.tsx Collections.tsx Featured.tsx
+  Subscription.tsx Plans.tsx Vases.tsx Payment.tsx DeadlinesCalendar.tsx
+  Process.tsx BackstageGallery.tsx Gallery.tsx Care.tsx About.tsx Faq.tsx
+  FinalCta.tsx InstagramGrid.tsx Footer.tsx OrderDialog.tsx
+content/
+  site.ts             # textos, planos, FAQ, prazos, contatos (único lugar para editar conteúdo)
+public/img/           # copiar de prototipo/img
+```
+
+## Ordem das seções (igual ao protótipo)
+Nav → Hero (guirlanda interativa) → Faixa de épocas → Coleções → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e comodato → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Conservação → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
+
+## Regras de motion (Emil Kowalski)
+- Só `transform` e `opacity`; ease-out forte `cubic-bezier(0.23,1,0.32,1)` para entradas; nunca `ease-in`.
+- Uma entrada por container; stagger não uniforme (90/75/60 ms); nada de animação em hover frequente; `:active { scale: .97 }` em botões; hovers só em `(hover:hover) and (pointer:fine)`.
+- Conteúdo visível no primeiro frame; revelações só abaixo da dobra.
+
+## Contatos (não inventar outros)
+WhatsApp (11) 98401-8083 · @nette_artesanato · josinete2903@gmail.com · São Paulo, SP – Zona Oeste

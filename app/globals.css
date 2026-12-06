@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+/*
+  Tokens do protótipo (prototipo/index.html).
+  Plano: off-white (ou grafite no escuro), texto grafite, o azul da logo como única cor de marca.
+  Outfit nos títulos, Instrument Serif itálico em uma palavra por título, Manrope no corpo.
+  As variáveis cruas ficam em :root (trocam no tema escuro); o @theme inline expõe tudo ao Tailwind.
+*/
+:root {
+  --bg: #faf8f6;
+  --ink: #2b2626;
+  --ink-2: #6e6464;
+  --ink-3: #9a908e;
+  --line: #e6e0dc;
+  --card: #ffffff;
+  --blue: #cbdcec;
+  --blue-deep: #9fb8d0;
+  --blue-ink: #3c5368;
+  --on-blue: #2b2626;
+  --box: #2b2626;
+  --box-ink: #ffffff;
+  --box-muted: #cfc8c4;
+  --box-line: rgba(255, 255, 255, 0.1);
+  --box-fill: rgba(255, 255, 255, 0.06);
+  --rose: #f2c4ba;
+  --sage: #c9d3c1;
+  --sand: #eadfd3;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141212;
+    --ink: #f3eeeb;
+    --ink-2: #b7ada9;
+    --ink-3: #7e7572;
+    --line: #2a2525;
+    --card: #1c1919;
+    --blue-ink: #cbdcec;
+    --box: #1c2733;
+    --box-ink: #f3eeeb;
+    --box-muted: #b7c3cf;
+    --box-line: rgba(255, 255, 255, 0.1);
+    --box-fill: rgba(255, 255, 255, 0.06);
+    --rose: #b98a82;
+    --sage: #8e9b86;
+    --sand: #a89c8e;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141212;
+  --ink: #f3eeeb;
+  --ink-2: #b7ada9;
+  --ink-3: #7e7572;
+  --line: #2a2525;
+  --card: #1c1919;
+  --blue-ink: #cbdcec;
+  --box: #1c2733;
+  --box-ink: #f3eeeb;
+  --box-muted: #b7c3cf;
+  --box-line: rgba(255, 255, 255, 0.1);
+  --box-fill: rgba(255, 255, 255, 0.06);
+  --rose: #b98a82;
+  --sage: #8e9b86;
+  --sand: #a89c8e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* cores que mudam com o tema */
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-blue: var(--blue);
+  --color-blue-deep: var(--blue-deep);
+  --color-blue-ink: var(--blue-ink);
+  --color-on-blue: var(--on-blue);
+  --color-box: var(--box);
+  --color-box-ink: var(--box-ink);
+  --color-box-muted: var(--box-muted);
+  --color-box-line: var(--box-line);
+  --color-box-fill: var(--box-fill);
+  --color-rose: var(--rose);
+  --color-sage: var(--sage);
+  --color-sand: var(--sand);
+
+  /* fontes (next/font injeta --font-outfit etc. no <html>) */
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-body: var(--font-manrope), system-ui, sans-serif;
+}
+
+@theme {
+  /* cores fixas usadas sobre fundos claros (pílulas, etiquetas), iguais nos dois temas */
+  --color-graphite: #2b2626;
+  --color-paper: #faf8f6;
+  --color-hint: #5a4f4c;
+  --color-steel: #3c5368;
+  --color-light-blue: #cbdcec;
+  --color-amber: #f2a541;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --container-wrap: 1280px;
+
+  --animate-rise: rise 900ms var(--ease-out) both;
+  --animate-rise-soft: riseSoft 800ms var(--ease-out) both;
+  --animate-fade: fade 600ms var(--ease-out) both;
+  --animate-settle: settle 1100ms var(--ease-out) 80ms both;
+  --animate-ticker: ticker 38s linear infinite;
+  --animate-pane-in: paneIn 260ms var(--ease-out);
+
+  @keyframes rise {
+    from { transform: translateY(105%); }
+    to { transform: none; }
+  }
+  @keyframes riseSoft {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes settle {
+    from { opacity: 0; transform: scale(0.975); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes paneIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ticker {
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* hovers só em dispositivos com mouse */
+@custom-variant hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+@custom-variant group-hover-fine {
+  @media (hover: hover) and (pointer: fine) {
+    :where(.group):hover & {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 em,
+  h2 em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  /* o protótipo mantém o sublinhado padrão dos links (o preflight do Tailwind o remove) */
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  /* Tailwind preflight zera cursor em botões; o protótipo usa pointer */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--blue-deep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* coluna de 1280px com 24px de respiro de cada lado */
+@utility wrap {
+  width: min(1280px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* rótulo com bolinha azul antes do texto */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue-deep);
+  }
+}
+
+/* botões: escuro (padrão), ghost e azul */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 15px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 0;
+    cursor: pointer;
+    transition:
+      transform 160ms var(--ease-out),
+      background 160ms ease,
+      box-shadow 160ms ease;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .btn-blue {
+    background: var(--blue);
+    color: var(--on-blue);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      background: color-mix(in srgb, var(--ink) 85%, var(--blue-deep));
+    }
+    .btn-ghost:hover {
+      background: var(--card);
+      box-shadow: inset 0 0 0 1.5px var(--ink-3);
+    }
+    .btn-blue:hover {
+      background: var(--blue-deep);
+    }
+  }
+}
+
+/* seção padrão: 112px (80px no celular) */
+@utility sec {
+  padding-block: 112px;
+  @media (max-width: 760px) {
+    padding-block: 80px;
+  }
+}
+
+/*
+  liquid glass: cartão translúcido com brilho no topo e borda clara; a imagem PNG flutua dentro.
+  O fundo (gradiente) é definido por quem usa, como no protótipo.
+*/
+@utility glass {
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 50px rgba(43, 38, 38, 0.12);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, 0.55), transparent 60%);
+    pointer-events: none;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    pointer-events: none;
+  }
+}
+
+/* trilho que sangra até a borda da janela mantendo o alinhamento da coluna */
+@utility rail-bleed {
+  margin-inline: calc((100% - min(1280px, 100% - 48px)) / -2);
+  padding-inline: calc((100% - min(1280px, 100% - 48px)) / 2);
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* revelação no scroll (ver components/RevealObserver.tsx) */
+[data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].pending {
+  opacity: 0;
+  transform: translateY(14px);
+}

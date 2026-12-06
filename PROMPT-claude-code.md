@@ -1,0 +1,3 @@
+Prompt inicial para o Claude Code (cole na primeira mensagem, dentro da pasta do projeto onde está o CLAUDE.md e a pasta prototipo/):
+
+Leia o CLAUDE.md e abra prototipo/index.html. Crie o projeto Next.js 15 (App Router, TypeScript, Tailwind v4, export estático) nesta pasta e porte o protótipo seção por seção, mantendo textos, cores, tipografia, espaçamentos e o motion exatamente como estão. Comece por: (1) tokens em globals.css, (2) layout.tsx com fontes e metadata, (3) content/site.ts com todo o conteúdo extraído do HTML, (4) Nav, Hero com o canvas da guirlanda, Ticker. Rode `npm run dev`, me mostre o resultado e só então siga para as próximas seções. Não altere valores nem contatos. Ao final, configure deploy na Vercel.
