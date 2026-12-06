@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { plans } from "@/content/site";
 import { Check, Circle } from "./icons";
@@ -39,21 +38,8 @@ export function Plans() {
             <Reveal
               key={p.name}
               i={i}
-              className={`group flex flex-col border-t-[1.5px] pt-[22px] ${p.highlight ? "border-blue-deep" : "border-line"}`}
+              className={`flex flex-col border-t-[1.5px] pt-[22px] ${p.highlight ? "border-blue-deep" : "border-line"}`}
             >
-              <div
-                className="glass relative mb-[22px] flex h-60 items-end justify-center overflow-hidden rounded-[22px]"
-                style={{ background: `linear-gradient(160deg,${p.gradient[0]},${p.gradient[1]})` }}
-              >
-                <span className="absolute top-3 left-3.5 z-1 text-[10px] font-semibold tracking-[0.1em] text-graphite uppercase opacity-60">
-                  {plans.illustrative}
-                </span>
-                <Image
-                  {...p.image}
-                  sizes="240px"
-                  className="relative z-1 h-[88%] w-auto max-w-[90%] object-contain drop-shadow-[0_18px_22px_rgba(0,0,0,.2)] transition-transform duration-900 ease-out group-hover-fine:-translate-y-1.5 group-hover-fine:scale-[1.02]"
-                />
-              </div>
               <div className="flex items-center justify-between gap-2.5">
                 <h3 className="text-[20px] font-semibold">{p.name}</h3>
                 {"tag" in p && (

@@ -34,9 +34,9 @@ export function Payment() {
         <Reveal i={1} className="grid gap-3.5">
           <div
             className="glass relative flex h-[260px] items-end justify-center overflow-hidden rounded-[22px]"
-            style={{ background: `linear-gradient(160deg,${payment.imageGradient[0]},${payment.imageGradient[1]})` }}
           >
-            <span className="absolute top-3 left-3.5 z-1 text-[10px] font-semibold tracking-[0.1em] text-graphite uppercase opacity-60">
+            <span aria-hidden="true" className="liquid-glow" />
+            <span className="absolute top-3 left-3.5 z-3 text-[10px] font-semibold tracking-[0.1em] text-ink uppercase opacity-60">
               {payment.illustrative}
             </span>
             <Image {...payment.image} sizes="140px" className="relative z-1 h-[92%] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,.2)]" />

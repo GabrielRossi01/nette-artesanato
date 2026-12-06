@@ -18,12 +18,8 @@ export function Nav() {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-20 border-b bg-bg/82 backdrop-blur-[14px] transition-[border-color] duration-200 ease-[ease] ${
-        scrolled ? "border-line" : "border-transparent"
-      }`}
-    >
-      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+    <header data-scrolled={scrolled || undefined} className="site-header sticky top-0 z-20">
+      <div className="site-header-bar wrap relative flex h-[72px] items-center justify-between gap-6">
         <a
           href="#top"
           aria-label={nav.brandLabel}

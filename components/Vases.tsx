@@ -1,6 +1,7 @@
 import { vases } from "@/content/site";
 import { SecHead } from "./SecHead";
-import { Split, Tile } from "./Tile";
+import { Tile } from "./Tile";
+import { Vase3D } from "./Vase3D";
 
 export function Vases() {
   return (
@@ -8,25 +9,34 @@ export function Vases() {
       <div className="wrap">
         <SecHead eyebrow={vases.eyebrow} title={vases.title} lead={vases.lead} />
         <div className="mt-12 grid grid-cols-2 gap-5 max-[900px]:grid-cols-1">
-          <Tile reveal i={0}>
+          <Tile reveal i={0} className="flex flex-col">
             <h3>{vases.loan.title}</h3>
             <p>{vases.loan.text}</p>
-            <div className="mt-[22px] flex items-end gap-[18px]">
-              {[
-                { label: "M", w: "w-14 h-[70px]" },
-                { label: "G", w: "w-[70px] h-24" },
-              ].map((v) => (
-                <div key={v.label} className="flex flex-col items-center gap-2 text-[13px] text-ink-2">
-                  <i className={`block rounded-b-[14px] border-2 border-t-0 border-ink-3 bg-blue/40 ${v.w}`} />
-                  {v.label}
+            <div className="mt-auto flex items-end gap-8 pt-7">
+              {vases.loan.sizes.map((v) => (
+                <div key={v.size} className="flex flex-col items-center gap-2.5">
+                  <Vase3D size={v.size as "M" | "G"} height={v.size === "G" ? 128 : 100} />
+                  <span className="font-display text-[14px] font-medium text-ink-2">{v.label}</span>
                 </div>
               ))}
             </div>
           </Tile>
-          <Tile reveal i={1} tone="blue">
+          <Tile reveal i={1} tone="blue" className="flex flex-col">
             <h3>{vases.fee.title}</h3>
             <p>{vases.fee.text}</p>
-            <Split items={vases.fee.items} />
+            <div className="mt-auto grid grid-cols-2 gap-3 pt-7 max-[420px]:grid-cols-1">
+              {vases.fee.items.map((f) => (
+                <div key={f.size} className="flex items-center gap-4 rounded-2xl bg-white/45 px-4 py-3.5">
+                  <Vase3D size={f.size as "M" | "G"} height={f.size === "G" ? 60 : 50} className="shrink-0" />
+                  <div>
+                    <strong className="block font-display text-[30px] leading-none font-medium tracking-[-0.02em] text-graphite">
+                      {f.value}
+                    </strong>
+                    <span className="mt-1.5 block text-[13px] text-steel">{f.label}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </Tile>
           <Tile reveal i={2}>
             <h3>{vases.unique.title}</h3>

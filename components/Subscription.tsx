@@ -8,8 +8,9 @@ export function Subscription() {
   return (
     <section id="assinatura" className="sec border-y border-line bg-card">
       <div className="wrap grid grid-cols-2 items-center gap-14 max-[900px]:grid-cols-1 max-[900px]:gap-9">
-        <Reveal className="glass group relative flex aspect-[4/5] items-end justify-center overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,color-mix(in_srgb,var(--sage)_70%,#fff),color-mix(in_srgb,var(--blue)_75%,#fff)_60%,color-mix(in_srgb,var(--rose)_60%,#fff))]">
-          <span className="absolute top-4 left-4 text-[11px] font-semibold tracking-[0.1em] text-graphite uppercase opacity-60">
+        <Reveal className="glass group relative flex aspect-[4/5] items-end justify-center overflow-hidden rounded-[28px]">
+          <span aria-hidden="true" className="liquid-glow" />
+          <span className="absolute top-4 left-4 z-3 text-[11px] font-semibold tracking-[0.1em] text-ink uppercase opacity-60">
             {subscription.illustrative}
           </span>
           <Image
@@ -32,11 +33,7 @@ export function Subscription() {
                 className="block rounded-2xl border border-line px-4 py-[18px] no-underline transition-[transform,border-color] duration-160 ease-out active:scale-[0.98] hover-fine:border-ink"
               >
                 <small className="block text-[12px] font-semibold tracking-[0.08em] text-ink-2 uppercase">{m.label}</small>
-                <strong className="mt-1.5 block font-display text-[22px] font-medium tracking-[-0.02em]">
-                  {m.price}
-                  <i className="ml-1 font-body text-[13px] tracking-normal text-ink-3 not-italic">{m.from}</i>
-                </strong>
-                <span className="text-[13px] text-ink-2">{m.text}</span>
+                <span className="mt-1.5 block text-[14px] text-ink-2">{m.text}</span>
               </a>
             ))}
           </div>

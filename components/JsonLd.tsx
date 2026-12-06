@@ -15,7 +15,7 @@ export function JsonLd() {
     email: contact.email,
     founder: { "@type": "Person", name: site.owner, jobTitle: "Designer e artista floral" },
     address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
-    areaServed: "São Paulo – Zona Oeste",
+    areaServed: "São Paulo",
     sameAs: [contact.instagramUrl],
     priceRange: "R$ 350 – R$ 420",
     paymentAccepted: "Pix, transferência bancária",

@@ -14,7 +14,7 @@ export const contact = {
   instagramUrl: "https://instagram.com/nette_artesanato",
   instagramDmUrl: "https://ig.me/m/nette_artesanato",
   email: "josinete2903@gmail.com",
-  location: "São Paulo, SP – Zona Oeste",
+  location: "São Paulo, SP",
 } as const;
 
 export const site = {
@@ -57,7 +57,7 @@ export const hero = {
   meta: [
     { strong: "100%", text: "feito à mão" },
     { strong: "Flores", text: "por assinatura" },
-    { strong: "Zona Oeste", text: "frete grátis nas flores" },
+    { strong: "São Paulo", text: "frete grátis nas flores" },
   ],
   figureLabel: "Guirlanda interativa que muda conforme a época do ano",
   seasonsLabel: "Escolha a época",
@@ -110,8 +110,7 @@ export const ticker = [
   "Festa Junina",
   "Dia das Mães",
   "Aniversários",
-  "Casamentos",
-  "Chá de bebê",
+  "Arranjos",
   "Personalizados",
 ] as const;
 
@@ -188,13 +187,13 @@ export const featured = {
 export const subscription = {
   eyebrow: "Assinatura floral",
   title: "Flores frescas, com *hora marcada*.",
-  lead: "Arranjos exclusivos com flores e folhas da época, entregues em casa, na empresa ou na recepção, na frequência que você escolher. Vasos de vidro em comodato e frete grátis na Zona Oeste de São Paulo.",
+  lead: "Arranjos exclusivos com flores e folhas da época, entregues em casa, na empresa ou na recepção, na frequência que você escolher. Vasos de vidro em comodato e frete grátis em São Paulo.",
   illustrative: "Imagem ilustrativa",
   image: { src: "/img/arranjo-eucalipto.png", alt: "Arranjo com eucalipto e estrelícias em vaso de vidro verde", width: 540, height: 960 },
   mini: [
-    { label: "Semanal", price: "R$ 350", from: "a partir de", text: "4 vasos · flores de corte" },
-    { label: "Quinzenal", price: "R$ 380", from: "a partir de", text: "2 vasos · flores de corte" },
-    { label: "Mensal", price: "R$ 420", from: "a partir de", text: "1 vaso · longa duração" },
+    { label: "Semanal", text: "4 vasos · flores de corte" },
+    { label: "Quinzenal", text: "2 vasos · flores de corte" },
+    { label: "Mensal", text: "1 vaso · longa duração" },
   ],
   ctaPrimary: { label: "Quero assinar", preset: "Assinatura floral|" },
   ctaSecondary: { label: "Ver planos e condições", href: "#planos" },
@@ -207,7 +206,6 @@ export const plans = {
   toggle: { M: "Vaso M", G: "Vaso G", gTag: "sob consulta" },
   fromM: "vaso M ·",
   fromG: "vaso G · valor sob consulta ·",
-  illustrative: "Imagem ilustrativa",
   items: [
     {
       name: "Semanal",
@@ -216,12 +214,10 @@ export const plans = {
       cents: ",00",
       priceFrom: "a partir de",
       cycle: "4 vasos no ciclo",
-      image: { src: "/img/plano-semanal.png", alt: "Arranjo com crisântemos amarelos e flores roxas", width: 384, height: 512 },
-      gradient: ["#DCE6EF", "#CBDCEC"],
       features: [
         "Flores e folhas de corte da época",
         "4 vasos de vidro em comodato",
-        "Frete grátis na Zona Oeste de São Paulo",
+        "Frete grátis em São Paulo",
         "Escolha do tamanho do vaso: M ou G",
       ],
       soft: "Composição validada com você antes de cada entrega",
@@ -235,12 +231,10 @@ export const plans = {
       cents: ",00",
       priceFrom: "a partir de",
       cycle: "2 vasos no ciclo",
-      image: { src: "/img/plano-quinzenal.png", alt: "Arranjo baixo com frésias coloridas", width: 472, height: 421 },
-      gradient: ["#EADFD3", "#F2C4BA"],
       features: [
         "Flores e folhas de corte da época",
         "2 vasos de vidro em comodato",
-        "Frete grátis na Zona Oeste de São Paulo",
+        "Frete grátis em São Paulo",
         "Escolha do tamanho do vaso: M ou G",
       ],
       soft: "Composição validada com você antes de cada entrega",
@@ -255,12 +249,10 @@ export const plans = {
       cents: ",00",
       priceFrom: "a partir de",
       cycle: "1 vaso no ciclo",
-      image: { src: "/img/plano-mensal.png", alt: "Orquídea roxa em vaso azul", width: 270, height: 480 },
-      gradient: ["#D9E1D3", "#C9D3C1"],
       features: [
         "Flores e folhas estruturadas de longa duração",
         "1 vaso de vidro em comodato",
-        "Frete grátis na Zona Oeste de São Paulo",
+        "Frete grátis em São Paulo",
         "Escolha do tamanho do vaso: M ou G",
       ],
       soft: "Menos trocas, mais praticidade",
@@ -277,14 +269,18 @@ export const vases = {
   lead: "Regras simples para que a assinatura funcione bem para os dois lados.",
   loan: {
     title: "Vasos de vidro, tamanhos M e G",
+    sizes: [
+      { size: "M", label: "Vaso M" },
+      { size: "G", label: "Vaso G" },
+    ],
     text: "Os vasos são emprestados durante a assinatura (comodato): ficam com você e voltam para a Nette no fim do contrato, em data combinada para a retirada. A conservação dos vasos no período é responsabilidade do assinante.",
   },
   fee: {
     title: "Taxa de reposição",
-    text: "Em caso de quebra, avaria ou impossibilidade de devolução, é cobrada uma taxa previamente informada e autorizada:",
+    text: "Se um vaso quebrar, sofrer avaria ou não puder ser devolvido, cobramos uma taxa de reposição, sempre informada e autorizada por você antes.",
     items: [
-      { value: "R$ 150", label: "vaso tamanho M" },
-      { value: "R$ 200", label: "vaso tamanho G" },
+      { size: "M", value: "R$ 150", label: "por vaso tamanho M" },
+      { size: "G", value: "R$ 200", label: "por vaso tamanho G" },
     ],
   },
   unique: {
@@ -293,7 +289,7 @@ export const vases = {
   },
   delivery: {
     title: "Entregas com hora marcada",
-    text: "Todas as entregas têm data e horário alinhados previamente, para garantir organização e alguém disponível para receber os arranjos. Frete grátis na Zona Oeste de São Paulo; outras regiões sob consulta.",
+    text: "Todas as entregas têm data e horário alinhados previamente, para garantir organização e alguém disponível para receber os arranjos. Frete grátis em São Paulo; outras regiões sob consulta.",
   },
 } as const;
 
@@ -308,7 +304,6 @@ export const payment = {
   ],
   note: "A mesma condição vale para as peças sob encomenda: 50% na confirmação, 50% na entrega.",
   illustrative: "Imagem ilustrativa",
-  imageGradient: ["#F6D9D2", "#CBDCEC"],
   image: { src: "/img/arranjo-gloriosa.png", alt: "Arranjo de glorioas vermelhas em vaso de vidro alto", width: 450, height: 800 },
   tiles: [
     {
@@ -530,12 +525,12 @@ export const about = {
   byline: "Josinete Oliveira Rossi, designer e artista floral.",
   paragraphs: [
     "A Nette começou fazendo enfeites para a própria casa e para a família. Os pedidos de amigas viraram encomendas, e as encomendas viraram a Nette Artesanato: peças pensadas para cada época do ano, feitas à mão, uma a uma, em São Paulo.",
-    "Hoje ela cria guirlandas, decoração de mesa, lembrancinhas, presentes personalizados e assinaturas florais para casas e empresas, a partir do ateliê na Zona Oeste de São Paulo. O lema continua o mesmo do primeiro dia: personalizando os seus sonhos.",
+    "Hoje ela cria guirlandas, decoração de mesa, lembrancinhas, presentes personalizados e assinaturas florais para casas e empresas, a partir do ateliê em São Paulo. O lema continua o mesmo do primeiro dia: personalizando os seus sonhos.",
   ],
   facts: [
     { strong: "[ano]", text: "primeira encomenda" },
     { strong: "[nº]", text: "peças entregues" },
-    { strong: "Zona Oeste", text: "ateliê em São Paulo" },
+    { strong: "São Paulo", text: "onde fica o ateliê" },
   ],
 } as const;
 
@@ -615,7 +610,7 @@ export const instagram = {
 export const footer = {
   brandLabel: "Nette Artesanato",
   about:
-    "Nette Artesanato. Peças feitas à mão para cada época do ano e assinaturas de flores frescas, criadas por Josinete Oliveira Rossi, designer e artista floral, no ateliê da Zona Oeste de São Paulo.",
+    "Nette Artesanato. Peças feitas à mão para cada época do ano e assinaturas de flores frescas, criadas por Josinete Oliveira Rossi, designer e artista floral, no ateliê em São Paulo.",
   motto: "Personalizando os seus sonhos.",
   navTitle: "Navegar",
   navLinks: [
@@ -630,14 +625,14 @@ export const footer = {
     { href: "#faq", label: "Perguntas" },
   ],
   contactTitle: "Contato",
-  workshop: { title: "Ateliê", lines: ["São Paulo, SP · Zona Oeste", "Retirada combinada ou entrega"] },
+  workshop: { title: "Ateliê", lines: ["São Paulo, SP", "Retirada combinada ou entrega"] },
   hours: { title: "Atendimento", lines: ["Pelo direct e WhatsApp,", "resposta no mesmo dia"] },
   ordersTitle: "Encomendas e pagamento",
   orders: {
     payment: { title: "Pix ou transferência", text: "50% na confirmação, 50% na entrega" },
     delivery: {
       title: "Entrega",
-      text: "Frete grátis na Zona Oeste para assinaturas; demais regiões e envio pelos Correios sob consulta",
+      text: "Frete grátis em São Paulo para assinaturas; demais regiões e envio pelos Correios sob consulta",
     },
     deadlines: { title: "Prazos", before: "Peças por encomenda, por ordem de chegada; veja o ", link: { label: "calendário", href: "#calendario" } },
     vases: { title: "Vasos da assinatura", text: "Em comodato, tamanhos M e G; devolução no fim do contrato" },

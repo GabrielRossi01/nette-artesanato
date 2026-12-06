@@ -10,25 +10,22 @@ export function Care() {
     <section id="conservacao" className="sec border-y border-line bg-card">
       <div className="wrap">
         <SecHead small eyebrow={care.eyebrow} title={care.title} lead={care.lead} />
-        <div className="mt-12 flex flex-col border-t border-line">
+        <div className="mt-12 grid grid-cols-5 gap-x-5 gap-y-10 max-[1100px]:grid-cols-2 max-[620px]:grid-cols-1">
           {care.items.map((c, i) => (
-            <Reveal
-              as="article"
-              key={c.k}
-              i={i}
-              className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-8 border-b border-line py-8 max-[760px]:grid-cols-1 max-[760px]:gap-4"
-            >
-              <Image {...c.image} sizes="120px" className="size-[120px] rounded-full object-cover max-[760px]:size-[88px]" />
-              <div>
-                <span className="mb-1.5 block font-serif text-[20px] text-blue-ink italic">{c.k}</span>
-                <h3 className="text-[24px]">{c.title}</h3>
-                <p className="mt-2.5 mb-0 max-w-[62ch] text-ink-2">{c.text}</p>
-                {"tip" in c && (
-                  <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-blue px-3 py-1.5 text-[13px] font-semibold text-graphite">
-                    {c.tip}
-                  </span>
-                )}
-              </div>
+            <Reveal as="article" key={c.k} i={i} className="flex flex-col">
+              <Image
+                {...c.image}
+                sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 250px"
+                className="aspect-square w-full rounded-[20px] object-cover max-[1100px]:aspect-[4/3]"
+              />
+              <span className="mt-5 block border-t border-line pt-4 font-serif text-[20px] text-blue-ink italic">{c.k}</span>
+              <h3 className="mt-1 text-[21px] leading-[1.12]">{c.title}</h3>
+              <p className="mt-2.5 mb-0 text-[14px] leading-[1.55] text-ink-2">{c.text}</p>
+              {"tip" in c && (
+                <span className="mt-3 inline-flex items-center gap-2 self-start rounded-full bg-blue px-3 py-1.5 text-[13px] font-semibold text-graphite">
+                  {c.tip}
+                </span>
+              )}
             </Reveal>
           ))}
         </div>
