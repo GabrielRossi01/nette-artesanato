@@ -22,8 +22,8 @@ npm start        # serve out/ localmente
 - **Datas do calendário:** `deadlines.calendars` em `content/site.ts` (hoje são datas de exemplo).
 - **Imagem de compartilhamento:** edite `scripts/og.html` e rode `node scripts/generate-og.mjs` (gera `public/og.jpg`).
 
-Placeholders aguardando a cliente: fotos de Páscoa/Junina/personalizados, bastidores, foto da Nette,
-`[ano]`, `[nº]`, `[X] dias úteis` e as datas do calendário.
+Placeholders aguardando a cliente: fotos de Páscoa/Junina/personalizados, bastidores, foto da Nette
+e as datas do calendário. O site não mostra preços (orçamento sob consulta) e só atende São Paulo.
 
 ## Decisões técnicas
 

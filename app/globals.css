@@ -371,6 +371,13 @@
   pointer-events: none;
 }
 /* tema escuro: vidro mais escuro, brilhos mais discretos */
+/* flores secas: brilho mais quente */
+.liquid-glow[data-tone="secas"] {
+  background:
+    radial-gradient(45% 40% at 30% 65%, color-mix(in srgb, var(--sand) 90%, transparent), transparent 70%),
+    radial-gradient(45% 45% at 70% 55%, color-mix(in srgb, var(--rose) 70%, transparent), transparent 70%),
+    radial-gradient(55% 35% at 50% 95%, color-mix(in srgb, var(--color-amber) 35%, transparent), transparent 70%);
+}
 :root[data-theme="dark"] .liquid-glow {
   opacity: 0.35;
 }
@@ -415,6 +422,11 @@
 ::selection {
   background: var(--blue);
   color: var(--on-blue);
+}
+
+/* âncoras param abaixo do cabeçalho flutuante */
+html {
+  scroll-padding-top: 88px;
 }
 
 /* sem smooth scroll para quem prefere menos movimento */
@@ -595,4 +607,63 @@
   stroke: #fff;
   stroke-linecap: round;
   opacity: 0.75;
+}
+
+/* ── menu do celular/tablet (components/Nav.tsx) ── */
+/* hambúrguer: duas linhas (a de baixo mais curta) que viram um X */
+.menu-line {
+  position: absolute;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 320ms var(--ease-out), width 320ms var(--ease-out);
+}
+.menu-toggle[aria-expanded="true"] .menu-line:first-child {
+  transform: translateY(5px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] .menu-line:last-child {
+  width: 22px;
+  transform: translateY(-5px) rotate(-45deg);
+}
+/* fundo escurecido + painel de vidro sob a pílula */
+.mobile-menu {
+  background: rgba(20, 18, 18, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.mobile-menu[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.glass-menu {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 24px 60px rgba(20, 18, 18, 0.18);
+  transform: translateY(-10px) scale(0.98);
+  transform-origin: top center;
+  transition: transform 360ms var(--ease-out);
+}
+.mobile-menu[data-open] .glass-menu {
+  transform: none;
+}
+.mobile-menu-item {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 260ms ease, transform 360ms var(--ease-out);
+}
+.mobile-menu[data-open] .mobile-menu-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(40ms + var(--i, 0) * 28ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-menu,
+  .mobile-menu-item,
+  .menu-line {
+    transition: none;
+  }
 }

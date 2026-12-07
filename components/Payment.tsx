@@ -17,7 +17,7 @@ export function Payment() {
             <Rich text={payment.title} />
           </h2>
           <p className="mt-5 mb-0 max-w-[46ch] text-[18px] text-ink-2">{payment.lead}</p>
-          <div className="mt-[22px] grid grid-cols-2 gap-3.5">
+          <div className="mt-[22px] grid grid-cols-2 gap-3.5 max-[420px]:grid-cols-1 max-[420px]:gap-2.5">
             {payment.methods.map((m, k) => {
               const Icon = methodIcons[k];
               return (
@@ -36,9 +36,6 @@ export function Payment() {
             className="glass relative flex h-[260px] items-end justify-center overflow-hidden rounded-[22px]"
           >
             <span aria-hidden="true" className="liquid-glow" />
-            <span className="absolute top-3 left-3.5 z-3 text-[10px] font-semibold tracking-[0.1em] text-ink uppercase opacity-60">
-              {payment.illustrative}
-            </span>
             <Image {...payment.image} sizes="140px" className="relative z-1 h-[92%] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,.2)]" />
           </div>
           {payment.tiles.map((t) => (

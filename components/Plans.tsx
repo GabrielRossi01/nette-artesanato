@@ -1,39 +1,22 @@
-"use client";
-
-import { useState } from "react";
 import { plans } from "@/content/site";
 import { Check, Circle } from "./icons";
 import { OrderButton } from "./OrderContext";
 import { Reveal } from "./Reveal";
 import { Rich } from "./Rich";
 
+/** Planos da assinatura: colunas com borda no topo, sem preço (orçamento sob consulta). */
 export function Plans() {
-  const [vaso, setVaso] = useState<"M" | "G">("M");
-  const toggleBtn =
-    "inline-flex items-center gap-2 rounded-full border-0 bg-transparent px-5 py-2.5 font-display text-[15px] font-medium transition-[background,color,transform] duration-[200ms,200ms,160ms] ease-[ease,ease,var(--ease-out)] active:scale-[0.97] aria-pressed:bg-ink aria-pressed:text-bg";
-
   return (
     <section id="planos" className="sec pt-0!">
       <div className="wrap">
-        <div className="flex flex-col items-center gap-7 text-center">
-          <div>
-            <span className="eyebrow">{plans.eyebrow}</span>
-            <h2 className="mt-4 text-[clamp(34px,4.4vw,60px)]">
-              <Rich text={plans.title} />
-            </h2>
-          </div>
-          <div role="group" aria-label={plans.toggleLabel} className="mx-auto inline-flex gap-1 rounded-full border border-line bg-card p-1">
-            <button type="button" aria-pressed={vaso === "M"} onClick={() => setVaso("M")} className={toggleBtn}>
-              {plans.toggle.M}
-            </button>
-            <button type="button" aria-pressed={vaso === "G"} onClick={() => setVaso("G")} className={toggleBtn}>
-              {plans.toggle.G}{" "}
-              <span className="rounded-full bg-blue px-2 py-[3px] text-[11px] font-semibold text-graphite">{plans.toggle.gTag}</span>
-            </button>
-          </div>
+        <div className="text-center">
+          <span className="eyebrow">{plans.eyebrow}</span>
+          <h2 className="mt-4 text-[clamp(34px,4.4vw,60px)]">
+            <Rich text={plans.title} />
+          </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-3 gap-10 max-[900px]:grid-cols-1 max-[900px]:gap-7">
+        <div className="mt-12 grid grid-cols-3 gap-10 max-[900px]:grid-cols-1 max-[900px]:gap-12">
           {plans.items.map((p, i) => (
             <Reveal
               key={p.name}
@@ -47,14 +30,11 @@ export function Plans() {
                 )}
               </div>
               <p className="mt-1 mb-0 text-[14px] text-ink-2">{p.sub}</p>
-              <div className="mt-[26px] flex flex-wrap items-baseline gap-1 font-display leading-none font-medium tracking-[-0.03em]">
-                <b className="text-[52px] font-medium">{p.price}</b>
-                <small className="text-[22px] font-medium text-ink-2">{p.cents}</small>
-                <span className="ml-1.5 font-body text-[14px] tracking-normal text-ink-2">{p.priceFrom}</span>
+              <div className="mt-[26px] flex flex-wrap items-baseline gap-x-2 gap-y-1 font-display leading-none tracking-[-0.03em]">
+                <b className="text-[44px] font-medium max-[480px]:text-[38px]">{plans.budget}</b>
+                <span className="font-body text-[14px] tracking-normal text-ink-2">{plans.budgetNote}</span>
               </div>
-              <p className="mt-1.5 mb-[1em] min-h-[1.4em] text-[13px] text-ink-3">
-                {vaso === "G" ? plans.fromG : plans.fromM} {p.cycle}
-              </p>
+              <p className="mt-2.5 mb-0 text-[13px] text-ink-3">{p.cycle}</p>
               <ul className="mt-7 mb-0 flex list-none flex-col gap-3.5 p-0 text-[15px]">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-3">

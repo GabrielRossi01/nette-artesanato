@@ -4,8 +4,9 @@ Site institucional de página única da **Nette Artesanato** (Josinete Oliveira 
 
 ## Fonte da verdade
 - `prototipo/index.html` + `prototipo/img/` é o protótipo aprovado (HTML/CSS/JS puro). **Reproduza o layout, os textos, as cores e o motion dele**; não reinvente o design.
-- Textos da assinatura, vasos, pagamento e conservação vêm do portfólio em PDF da cliente e já estão no protótipo. Não altere valores (R$ 350 / 380 / 420, taxas R$ 150 / 200, 50% + 50%) sem confirmação.
-- Placeholders a manter até a cliente enviar conteúdo: fotos de Páscoa/Junina/personalizados, bastidores, foto da Nette, `[ano]`, `[nº]`, `[X] dias úteis`, datas do calendário ("datas de exemplo").
+- Textos da assinatura, vasos, pagamento e conservação vêm do portfólio em PDF da cliente e já estão no protótipo. **Sem preços no site** (decisão da cliente, dez/2026): planos e peças são "orçamento sob consulta"; sem taxa de reposição. Mantém-se a condição de pagamento 50% + 50%.
+- Entregas apenas em São Paulo, sem Correios. Termos removidos a pedido da cliente: lembrancinhas, presentes, aniversário, casamento, chá de bebê.
+- Placeholders a manter até a cliente enviar conteúdo: fotos de Páscoa/Junina/personalizados, bastidores, foto da Nette, datas do calendário ("datas de exemplo").
 
 ## Stack
 - **Next.js 15 (App Router) + TypeScript**, export estático (`output: 'export'`) — não há backend obrigatório.
@@ -16,7 +17,7 @@ Site institucional de página única da **Nette Artesanato** (Josinete Oliveira 
 - **Formulário de pedido**: sem backend; gera a mensagem e abre `wa.me/5511984018083?text=` e `ig.me/m/nette_artesanato`.
 - **Instagram**: fase 2. Route Handler `/api/instagram` com Instagram Graph API (token em env `IG_ACCESS_TOKEN`) e `revalidate: 3600`. Até lá, grade estática.
 - **Deploy**: Vercel, projeto ligado ao repositório GitHub. Domínio sugerido: `netteartesanato.com.br` (verificar disponibilidade no Registro.br).
-- **SEO**: `metadata` com título/descrição em pt-BR, Open Graph com `public/og.jpg`, `sitemap.xml`, `robots.txt`, JSON-LD `LocalBusiness` + `Offer` dos planos.
+- **SEO**: `metadata` com título/descrição em pt-BR, Open Graph com `public/og.jpg`, `sitemap.xml`, `robots.txt`, JSON-LD `LocalBusiness` com o catálogo de serviços (sem preços).
 - **Qualidade**: Lighthouse ≥ 95 em Performance/Acessibilidade; sem CLS (reservar tamanho das imagens); `aria-*` como no protótipo.
 
 ## Estrutura sugerida

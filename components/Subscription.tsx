@@ -10,9 +10,6 @@ export function Subscription() {
       <div className="wrap grid grid-cols-2 items-center gap-14 max-[900px]:grid-cols-1 max-[900px]:gap-9">
         <Reveal className="glass group relative flex aspect-[4/5] items-end justify-center overflow-hidden rounded-[28px]">
           <span aria-hidden="true" className="liquid-glow" />
-          <span className="absolute top-4 left-4 z-3 text-[11px] font-semibold tracking-[0.1em] text-ink uppercase opacity-60">
-            {subscription.illustrative}
-          </span>
           <Image
             {...subscription.image}
             sizes="(max-width: 900px) 60vw, 340px"

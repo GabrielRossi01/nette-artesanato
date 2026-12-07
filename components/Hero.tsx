@@ -11,7 +11,7 @@ export function Hero() {
     <section id="top" className="pt-[72px] pb-14 max-[900px]:pt-10">
       <div className="wrap grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-14 max-[900px]:grid-cols-1 max-[900px]:gap-9">
         <div>
-          <span className="eyebrow animate-fade">{hero.eyebrow}</span>
+          <span className="eyebrow animate-fade text-[15px] tracking-normal normal-case">{hero.eyebrow}</span>
           <h1 className="mt-7 text-[clamp(44px,6.2vw,88px)]">
             {hero.lines.map((line, i) => (
               <span key={i} className="block [clip-path:inset(0_0_-0.2em_0)]">

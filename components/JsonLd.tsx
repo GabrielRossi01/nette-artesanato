@@ -1,7 +1,11 @@
-import { contact, plans, site } from "@/content/site";
+import { arrangements, contact, plans, site } from "@/content/site";
 
-/** Dados estruturados: LocalBusiness com os planos da assinatura como Offer. */
+/** Dados estruturados: LocalBusiness com o catálogo de serviços (sem preços: orçamento sob consulta). */
 export function JsonLd() {
+  const service = (name: string, description: string) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name, description },
+  });
   const data = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -14,25 +18,18 @@ export function JsonLd() {
     telephone: "+55 11 98401-8083",
     email: contact.email,
     founder: { "@type": "Person", name: site.owner, jobTitle: "Designer e artista floral" },
+    foundingDate: "2012",
     address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
-    areaServed: "São Paulo",
+    areaServed: { "@type": "City", name: "São Paulo" },
     sameAs: [contact.instagramUrl],
-    priceRange: "R$ 350 – R$ 420",
     paymentAccepted: "Pix, transferência bancária",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Assinatura floral",
-      itemListElement: plans.items.map((p) => ({
-        "@type": "Offer",
-        name: `Assinatura floral ${p.name.toLowerCase()}`,
-        description: `${p.sub}; ${p.cycle}`,
-        priceCurrency: "BRL",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          priceCurrency: "BRL",
-          minPrice: Number(p.price.replace(/\D/g, "")),
-        },
-      })),
+      name: "Serviços",
+      itemListElement: [
+        ...plans.items.map((p) => service(`Assinatura floral ${p.name.toLowerCase()}`, `${p.sub}; ${p.cycle}`)),
+        ...arrangements.kinds.map((k) => service(k.title, k.text)),
+      ],
     },
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;

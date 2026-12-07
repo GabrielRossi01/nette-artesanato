@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { contact, order } from "@/content/site";
 import { Close } from "./icons";
 import { useOrder } from "./OrderContext";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 type Step = 1 | 2 | 3 | 4;
 
@@ -56,15 +57,17 @@ export function OrderDialog() {
     }
     setStep(1);
     setOk("");
-    document.body.style.overflow = "hidden";
+    lockScroll();
     const id = window.setTimeout(() => closeBtn.current?.focus(), 50);
-    return () => window.clearTimeout(id);
+    return () => {
+      window.clearTimeout(id);
+      unlockScroll();
+    };
     // nonce: reabrir com o mesmo preset também reinicia
   }, [open, preset, nonce]);
 
   useEffect(() => {
     if (open) return;
-    document.body.style.overflow = "";
     lastFocus.current?.focus();
   }, [open]);
 
@@ -86,7 +89,7 @@ export function OrderDialog() {
       (floral ? "Assinatura: " + tipo + (vaso ? " · " + vaso : "") : "Época: " + epoca + "\n• Peça: " + tipo + (qtd ? " (" + qtd + " un.)" : "")) +
       (data ? (floral ? "\n• Começar em: " : "\n• Preciso até: ") + fmt(data) : "") +
       (o ? "\n• Ideia: " + o : "") +
-      "\n\nPode me passar valor e prazo?"
+      "\n\nPode me passar o orçamento e o prazo?"
     );
   };
 

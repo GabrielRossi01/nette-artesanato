@@ -1,6 +1,7 @@
 import { About } from "@/components/About";
 import { BackstageGallery } from "@/components/BackstageGallery";
 import { Care } from "@/components/Care";
+import { Arrangements } from "@/components/Arrangements";
 import { Collections } from "@/components/Collections";
 import { CustomCursor } from "@/components/CustomCursor";
 import { DeadlinesCalendar } from "@/components/DeadlinesCalendar";
@@ -34,6 +35,7 @@ export default function Home() {
         <Ticker />
         <Collections />
         <Featured />
+        <Arrangements />
         <Subscription />
         <Plans />
         <Vases />

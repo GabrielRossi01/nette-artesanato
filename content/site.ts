@@ -1,7 +1,8 @@
 /**
  * Conteúdo do site: único lugar para editar textos, planos, prazos e contatos.
- * Extraído de prototipo/index.html. Não alterar valores (R$ 350/380/420, taxas R$ 150/200, 50% + 50%)
- * sem confirmação da cliente. Placeholders entre colchetes ([ano], [nº], [X]) aguardam conteúdo.
+ * Extraído de prototipo/index.html. Sem preços no site: tudo é orçamento sob consulta (decisão da cliente).
+ * Entregas só em São Paulo, sem envio pelos Correios. Não usar "lembrancinhas", "presentes", "aniversário",
+ * "casamento" nem "chá de bebê" (termos removidos a pedido da cliente).
  *
  * Títulos com uma palavra em itálico usam o formato "antes *itálico* depois" (ver components/Rich.tsx).
  */
@@ -33,6 +34,7 @@ export const nav = {
   brandLabel: "Nette Artesanato, início",
   links: [
     { href: "#colecoes", label: "Coleções" },
+    { href: "#arranjos", label: "Arranjos" },
     { href: "#assinatura", label: "Assinatura floral" },
     { href: "#calendario", label: "Prazos" },
     { href: "#galeria", label: "Galeria" },
@@ -41,6 +43,7 @@ export const nav = {
     { href: "#faq", label: "Perguntas" },
   ],
   cta: "Encomendar",
+  menu: { label: "Menu", open: "Abrir menu", close: "Fechar menu", whatsapp: "WhatsApp", instagram: "Instagram" },
   themeLabel: { dark: "Ativar tema escuro", light: "Ativar tema claro", toggle: "Alternar tema claro/escuro" },
 } as const;
 
@@ -51,7 +54,7 @@ export const hero = {
   eyebrow: "Artesanato feito à mão · São Paulo",
   /** cada item é uma linha do h1; a palavra entre * fica em itálico */
   lines: ["Uma peça feita", "à mão para *cada*", "época do ano"],
-  lead: "Guirlandas, decoração e presentes personalizados para cada data do ano, e assinaturas de flores frescas para a sua casa ou empresa. Tudo criado à mão pela Nette, em São Paulo.",
+  lead: "Guirlandas, decoração e peças personalizadas para cada data do ano, arranjos de flores realistas e secas, e assinaturas de flores frescas para a sua casa ou empresa. Tudo criado à mão pela Nette, em São Paulo.",
   ctaPrimary: "Encomendar pelo direct",
   ctaSecondary: { label: "Ver coleções", href: "#colecoes" },
   meta: [
@@ -109,8 +112,9 @@ export const ticker = [
   "Páscoa",
   "Festa Junina",
   "Dia das Mães",
-  "Aniversários",
   "Arranjos",
+  "Flores secas",
+  "Flores realistas",
   "Personalizados",
 ] as const;
 
@@ -136,7 +140,7 @@ export const collections = {
       href: "#calendario",
       title: "Páscoa",
       month: "Abr",
-      text: "Cestas, coelhos e lembrancinhas personalizadas.",
+      text: "Cestas, coelhos e enfeites personalizados.",
       soon: "Fotos em breve",
       icon: "egg",
       tone: "rose",
@@ -154,7 +158,7 @@ export const collections = {
       href: "#contato",
       title: "Personalizados",
       month: "Sempre",
-      text: "Aniversários, casamentos, chá de bebê e o que você imaginar.",
+      text: "Peças sob medida para a sua data, do jeito que você imaginar.",
       soon: "Sob encomenda",
       icon: "gift",
       tone: "sand",
@@ -179,16 +183,52 @@ export const featured = {
     { k: "Acabamento", v: "Laço xadrez, frutinhas, neve" },
     { k: "Personalização", v: "Cores do laço sob consulta" },
   ],
-  priceNote: "Valores e disponibilidade pelo direct. Respondemos no mesmo dia.",
+  priceNote: "Orçamento sob consulta pelo direct ou WhatsApp. Respondemos no mesmo dia.",
   ctaPrimary: { label: "Quero a minha", preset: "Natal|Guirlanda" },
   ctaSecondary: { label: "Assinatura floral", href: "#assinatura" },
+} as const;
+
+/** Arranjos permanentes: flores realistas (artificiais) e flores secas */
+export const arrangements = {
+  eyebrow: "Arranjos permanentes",
+  title: "Flores que *não murcham*.",
+  lead: "Além das flores frescas, a Nette monta arranjos com flores realistas (artificiais) e com flores secas. Duas técnicas, cada uma com o seu charme, para decorar por muito mais tempo.",
+  vs: "ou",
+  kinds: [
+    {
+      key: "realistas",
+      title: "Flores realistas",
+      tag: "artificiais",
+      text: "Flores artificiais com aparência e toque naturais, escolhidas uma a uma e montadas à mão. Mantêm a forma e a cor o ano inteiro.",
+      points: ["Não precisam de água nem de luz", "Cores firmes o ano inteiro", "Ótimas para ambientes com ar-condicionado"],
+      care: "Para limpar, pano seco ou secador de cabelo no ar frio.",
+      images: [
+        { src: "/img/flor-artificial-buque.png", alt: "Buquê de rosas realistas cor de pêssego com eucalipto, embrulhado em papel rosé", width: 444, height: 394 },
+        { src: "/img/flor-artificial-rosas.png", alt: "Arranjo de rosas realistas cor de pêssego em vaso branco", width: 357, height: 360 },
+      ],
+      cta: { label: "Quero flores realistas", preset: "Arranjo de flores|Arranjo de flores realistas" },
+    },
+    {
+      key: "secas",
+      title: "Flores secas",
+      tag: "desidratadas",
+      text: "Flores e folhagens desidratadas, com textura e tons naturais. Um arranjo de verdade, com cara de natureza, que dura muito mais que as flores frescas.",
+      points: ["Natural, com textura única", "Duram meses sem água", "Tons terrosos e delicados"],
+      care: "Longe do sol direto e da umidade; evite apertar as pétalas.",
+      images: [
+        { src: "/img/flor-seca-galhos.png", alt: "Galhos secos com folhagem em vaso de vidro âmbar", width: 328, height: 285 },
+        { src: "/img/flor-seca-sempre-viva.png", alt: "Flores secas brancas em hastes longas num vaso de vidro alto", width: 225, height: 467 },
+      ],
+      cta: { label: "Quero flores secas", preset: "Arranjo de flores|Arranjo de flores secas" },
+    },
+  ],
+  footnote: "Os dois tipos são feitos sob encomenda, com orçamento sob consulta.",
 } as const;
 
 export const subscription = {
   eyebrow: "Assinatura floral",
   title: "Flores frescas, com *hora marcada*.",
   lead: "Arranjos exclusivos com flores e folhas da época, entregues em casa, na empresa ou na recepção, na frequência que você escolher. Vasos de vidro em comodato e frete grátis em São Paulo.",
-  illustrative: "Imagem ilustrativa",
   image: { src: "/img/arranjo-eucalipto.png", alt: "Arranjo com eucalipto e estrelícias em vaso de vidro verde", width: 540, height: 960 },
   mini: [
     { label: "Semanal", text: "4 vasos · flores de corte" },
@@ -202,18 +242,13 @@ export const subscription = {
 export const plans = {
   eyebrow: "Tipos de assinatura",
   title: "Três ritmos, *um* cuidado.",
-  toggleLabel: "Tamanho do vaso",
-  toggle: { M: "Vaso M", G: "Vaso G", gTag: "sob consulta" },
-  fromM: "vaso M ·",
-  fromG: "vaso G · valor sob consulta ·",
+  budget: "Sob consulta",
+  budgetNote: "orçamento personalizado",
   items: [
     {
       name: "Semanal",
       sub: "flores novas toda semana",
-      price: "R$ 350",
-      cents: ",00",
-      priceFrom: "a partir de",
-      cycle: "4 vasos no ciclo",
+      cycle: "4 vasos no ciclo · vaso M ou G",
       features: [
         "Flores e folhas de corte da época",
         "4 vasos de vidro em comodato",
@@ -227,10 +262,7 @@ export const plans = {
     {
       name: "Quinzenal",
       sub: "o meio-termo",
-      price: "R$ 380",
-      cents: ",00",
-      priceFrom: "a partir de",
-      cycle: "2 vasos no ciclo",
+      cycle: "2 vasos no ciclo · vaso M ou G",
       features: [
         "Flores e folhas de corte da época",
         "2 vasos de vidro em comodato",
@@ -245,10 +277,7 @@ export const plans = {
       name: "Mensal",
       tag: "Longa duração",
       sub: "flores estruturadas que duram",
-      price: "R$ 420",
-      cents: ",00",
-      priceFrom: "a partir de",
-      cycle: "1 vaso no ciclo",
+      cycle: "1 vaso no ciclo · vaso M ou G",
       features: [
         "Flores e folhas estruturadas de longa duração",
         "1 vaso de vidro em comodato",
@@ -260,7 +289,7 @@ export const plans = {
       highlight: true,
     },
   ],
-  fine: "Os valores são a faixa inicial de cada plano. Cada arranjo é desenvolvido de forma personalizada, considerando sazonalidade, disponibilidade e escolha das espécies, por isso o valor final pode variar conforme a composição. Flores sob consulta mediante sazonalidade; os vasos têm variação de preço, tamanho e estoque.",
+  fine: "Todos os planos têm orçamento sob consulta. Cada arranjo é desenvolvido de forma personalizada, considerando sazonalidade, disponibilidade e escolha das espécies, além do tamanho do vaso. Chame no direct ou no WhatsApp e receba o seu orçamento, sem compromisso.",
 } as const;
 
 export const vases = {
@@ -275,21 +304,13 @@ export const vases = {
     ],
     text: "Os vasos são emprestados durante a assinatura (comodato): ficam com você e voltam para a Nette no fim do contrato, em data combinada para a retirada. A conservação dos vasos no período é responsabilidade do assinante.",
   },
-  fee: {
-    title: "Taxa de reposição",
-    text: "Se um vaso quebrar, sofrer avaria ou não puder ser devolvido, cobramos uma taxa de reposição, sempre informada e autorizada por você antes.",
-    items: [
-      { size: "M", value: "R$ 150", label: "por vaso tamanho M" },
-      { size: "G", value: "R$ 200", label: "por vaso tamanho G" },
-    ],
-  },
   unique: {
     title: "Cada arranjo é único",
     text: "A quantidade de flores e folhagens varia conforme a proposta da composição, a sazonalidade das espécies e a personalização escolhida, por isso não há uma contagem fixa de hastes por vaso. Todo o desenvolvimento é acompanhado e validado entre você e a designer responsável.",
   },
   delivery: {
     title: "Entregas com hora marcada",
-    text: "Todas as entregas têm data e horário alinhados previamente, para garantir organização e alguém disponível para receber os arranjos. Frete grátis em São Paulo; outras regiões sob consulta.",
+    text: "Todas as entregas têm data e horário alinhados previamente, para garantir organização e alguém disponível para receber os arranjos. Entregas apenas em São Paulo, com frete grátis.",
   },
 } as const;
 
@@ -303,8 +324,7 @@ export const payment = {
     { value: "50%", label: "na primeira entrega" },
   ],
   note: "A mesma condição vale para as peças sob encomenda: 50% na confirmação, 50% na entrega.",
-  illustrative: "Imagem ilustrativa",
-  image: { src: "/img/arranjo-gloriosa.png", alt: "Arranjo de glorioas vermelhas em vaso de vidro alto", width: 450, height: 800 },
+  image: { src: "/img/arranjo-gloriosa.png", alt: "Arranjo de gloriosas vermelhas em vaso de vidro alto", width: 450, height: 800 },
   tiles: [
     {
       title: "Para quem é",
@@ -404,7 +424,7 @@ export const howItWorks = {
     {
       n: "01",
       title: "Conversa",
-      text: "Você chama no direct com a data, a ideia e as cores que gosta. Enviamos referências e combinamos valor e prazo.",
+      text: "Você chama no direct com a data, a ideia e as cores que gosta. Enviamos referências, o orçamento e combinamos o prazo.",
       highlight: false,
     },
     {
@@ -416,7 +436,7 @@ export const howItWorks = {
     {
       n: "03",
       title: "Entrega",
-      text: "Retirada em São Paulo ou envio para todo o Brasil, com embalagem pensada para chegar inteira.",
+      text: "Entrega em São Paulo ou retirada combinada, com embalagem pensada para chegar inteira.",
       highlight: false,
     },
   ],
@@ -439,27 +459,44 @@ export const backstage = {
   quoteBy: "Nette, artesã",
 } as const;
 
+export type GalleryKind = "natal" | "frescas" | "permanentes" | "pascoa" | "junina" | "pers";
+
 export const gallery = {
   eyebrow: "Galeria",
   title: "Peças que já foram para *casas*.",
-  filtersLabel: "Filtrar por época",
+  lead: "Guirlandas, arranjos frescos e arranjos permanentes feitos pela Nette. Toque numa foto para ver maior.",
+  filtersLabel: "Filtrar fotos",
   filters: [
     { key: "all", label: "Todas" },
     { key: "natal", label: "Natal" },
+    { key: "frescas", label: "Flores frescas" },
+    { key: "permanentes", label: "Realistas e secas" },
     { key: "pascoa", label: "Páscoa" },
     { key: "junina", label: "Festa Junina" },
     { key: "pers", label: "Personalizados" },
-  ],
+  ] as { key: "all" | GalleryKind; label: string }[],
+  /** filtro sem fotos ainda */
+  empty: { title: "Fotos em breve", text: "Essa coleção ainda não tem fotos por aqui. Que tal encomendar a sua?", cta: "Encomendar pelo direct" },
+  viewer: { open: "Ver foto maior", close: "Fechar", prev: "Foto anterior", next: "Próxima foto", of: "de" },
+  /** fit "cover" = foto com fundo; "contain" = arranjo recortado (PNG) sobre um fundo da marca */
   items: [
-    { s: "natal", image: { src: "/img/guirlanda-2-45.jpg", alt: "Guirlanda de Natal com laço xadrez", width: 900, height: 1125 }, label: "Natal 2026" },
-    { s: "natal", image: { src: "/img/detalhe-laco.jpg", alt: "Detalhe do laço", width: 900, height: 900 }, label: "Natal 2026" },
-    { s: "pascoa", tone: "rose", soon: "Foto em breve", label: "Páscoa" },
-    { s: "junina", tone: "sage", soon: "Foto em breve", label: "Festa Junina" },
-    { s: "pers", tone: "sand", soon: "Foto em breve", label: "Personalizado" },
-    { s: "natal", image: { src: "/img/detalhe-frutas.jpg", alt: "Detalhe das frutinhas", width: 900, height: 900 }, label: "Natal 2026" },
-    { s: "pascoa", tone: "rose", soon: "Foto em breve", label: "Páscoa" },
-    { s: "pers", tone: "sand", soon: "Foto em breve", label: "Personalizado" },
-  ],
+    { s: "natal", fit: "cover", image: { src: "/img/guirlanda-2-45.jpg", alt: "Guirlanda de Natal com laço xadrez", width: 900, height: 1125 }, label: "Guirlanda de Natal" },
+    { s: "frescas", fit: "contain", tone: "blue", image: { src: "/img/arranjo-eucalipto.png", alt: "Arranjo com eucalipto e estrelícias em vaso de vidro verde", width: 540, height: 960 }, label: "Eucalipto e estrelícias" },
+    { s: "permanentes", fit: "contain", tone: "rose", image: { src: "/img/flor-artificial-buque.png", alt: "Buquê de rosas realistas cor de pêssego", width: 444, height: 394 }, label: "Buquê de flores realistas" },
+    { s: "natal", fit: "cover", image: { src: "/img/detalhe-laco.jpg", alt: "Detalhe do laço xadrez com fio dourado", width: 900, height: 900 }, label: "Laço xadrez" },
+    { s: "frescas", fit: "contain", tone: "sand", image: { src: "/img/arranjo-orquidea.png", alt: "Orquídea roxa em vaso azul", width: 328, height: 585 }, label: "Orquídea" },
+    { s: "permanentes", fit: "contain", tone: "sand", image: { src: "/img/flor-seca-galhos.png", alt: "Galhos secos em vaso de vidro âmbar", width: 328, height: 285 }, label: "Galhos secos" },
+    { s: "frescas", fit: "contain", tone: "sage", image: { src: "/img/arranjo-lirios.png", alt: "Lírios amarelos e rosas brancas em vaso de vidro", width: 277, height: 430 }, label: "Lírios e rosas" },
+    { s: "natal", fit: "cover", image: { src: "/img/guirlanda-3-45.jpg", alt: "Guirlanda pronta sobre a almofada", width: 900, height: 1125 }, label: "Guirlanda de porta" },
+    { s: "frescas", fit: "contain", tone: "rose", image: { src: "/img/arranjo-gloriosa.png", alt: "Gloriosas vermelhas em vaso de vidro alto", width: 450, height: 800 }, label: "Gloriosas" },
+    { s: "permanentes", fit: "contain", tone: "blue", image: { src: "/img/flor-artificial-rosas.png", alt: "Rosas realistas cor de pêssego em vaso branco", width: 357, height: 360 }, label: "Rosas realistas" },
+    { s: "frescas", fit: "contain", tone: "blue", image: { src: "/img/arranjo-crisantemos.png", alt: "Crisântemos amarelos e roxos em vaso de vidro", width: 384, height: 431 }, label: "Crisântemos" },
+    { s: "natal", fit: "cover", image: { src: "/img/detalhe-frutas.jpg", alt: "Detalhe das frutinhas vermelhas e galhos nevados", width: 900, height: 900 }, label: "Frutinhas e neve" },
+    { s: "frescas", fit: "contain", tone: "sand", image: { src: "/img/arranjo-fresias.png", alt: "Arranjo baixo com frésias coloridas", width: 388, height: 368 }, label: "Frésias" },
+    { s: "permanentes", fit: "contain", tone: "sage", image: { src: "/img/flor-seca-sempre-viva.png", alt: "Flores secas brancas em hastes longas", width: 225, height: 467 }, label: "Flores secas" },
+    { s: "frescas", fit: "contain", tone: "rose", image: { src: "/img/arranjo-rosas.png", alt: "Rosas laranja e salmão em vaso de vidro", width: 200, height: 258 }, label: "Rosas" },
+    { s: "frescas", fit: "contain", tone: "sage", image: { src: "/img/arranjo-suculentas.png", alt: "Suculentas em bandeja de madeira em formato de folha", width: 476, height: 210 }, label: "Suculentas" },
+  ] as { s: GalleryKind; fit: "cover" | "contain"; tone?: Tone; image: { src: string; alt: string; width: number; height: number }; label: string }[],
 } as const;
 
 export const care = {
@@ -525,11 +562,11 @@ export const about = {
   byline: "Josinete Oliveira Rossi, designer e artista floral.",
   paragraphs: [
     "A Nette começou fazendo enfeites para a própria casa e para a família. Os pedidos de amigas viraram encomendas, e as encomendas viraram a Nette Artesanato: peças pensadas para cada época do ano, feitas à mão, uma a uma, em São Paulo.",
-    "Hoje ela cria guirlandas, decoração de mesa, lembrancinhas, presentes personalizados e assinaturas florais para casas e empresas, a partir do ateliê em São Paulo. O lema continua o mesmo do primeiro dia: personalizando os seus sonhos.",
+    "Hoje ela cria guirlandas, decoração de mesa, arranjos de flores realistas e secas, peças personalizadas e assinaturas florais para casas e empresas, a partir do ateliê em São Paulo. O lema continua o mesmo do primeiro dia: personalizando os seus sonhos.",
   ],
   facts: [
-    { strong: "[ano]", text: "primeira encomenda" },
-    { strong: "[nº]", text: "peças entregues" },
+    { strong: "2012", text: "primeira encomenda" },
+    { strong: "+100", text: "peças entregues" },
     { strong: "São Paulo", text: "onde fica o ateliê" },
   ],
 } as const;
@@ -540,15 +577,15 @@ export const faq = {
   items: [
     {
       q: "Quanto custa?",
-      a: "Depende do tamanho, dos materiais e da personalização. Chame no direct com a sua ideia e enviamos o valor no mesmo dia, sem compromisso.",
+      a: "Cada peça e cada assinatura têm orçamento sob consulta, porque dependem do tamanho, dos materiais e da personalização. Chame no direct ou no WhatsApp com a sua ideia e enviamos o orçamento no mesmo dia, sem compromisso.",
     },
     {
       q: "Em quanto tempo fica pronta?",
-      a: "Em média [X] dias úteis, porque cada peça é montada à mão. Perto das datas grandes o prazo aumenta, por isso o calendário de prazos acima.",
+      a: "De 5 a 10 dias, dependendo do trabalho, porque cada peça é montada à mão. Perto das datas grandes o prazo aumenta, por isso o calendário de prazos acima.",
     },
     {
       q: "Vocês entregam fora de São Paulo?",
-      a: "Sim. Retirada combinada em São Paulo ou envio para todo o Brasil pelos Correios, com embalagem reforçada. O frete é calculado pelo CEP.",
+      a: "Não. As entregas são feitas apenas em São Paulo, com data e horário combinados, ou com retirada combinada. Não fazemos envio pelos Correios.",
     },
     {
       q: "Posso escolher cores e tamanho?",
@@ -560,7 +597,7 @@ export const faq = {
     },
     {
       q: "Fazem peças para empresas e eventos?",
-      a: "Sim, em quantidade e com identidade da empresa, como lembrancinhas e decoração de evento. Vale pedir com mais antecedência.",
+      a: "Sim, em quantidade e com identidade da empresa, como arranjos e decoração de evento. Vale pedir com mais antecedência.",
     },
     {
       q: "Como cuidar da peça para durar?",
@@ -574,7 +611,7 @@ export const faq = {
     },
     {
       q: "Os vasos da assinatura são meus?",
-      a: "Não, ficam em comodato: você usa durante a assinatura e devolve no fim, em data combinada. Em caso de quebra ou não devolução há uma taxa de reposição de R$ 150 (vaso M) ou R$ 200 (vaso G), sempre informada antes.",
+      a: "Não, ficam em comodato: você usa durante a assinatura e devolve no fim, em data combinada. A conservação dos vasos no período é responsabilidade do assinante.",
     },
     {
       q: "Dá para pedir algo que não está no site?",
@@ -616,6 +653,7 @@ export const footer = {
   navLinks: [
     { href: "#colecoes", label: "Coleções" },
     { href: "#destaque", label: "Em destaque" },
+    { href: "#arranjos", label: "Flores realistas e secas" },
     { href: "#assinatura", label: "Assinatura floral" },
     { href: "#planos", label: "Planos e condições" },
     { href: "#calendario", label: "Prazos de encomenda" },
@@ -632,14 +670,14 @@ export const footer = {
     payment: { title: "Pix ou transferência", text: "50% na confirmação, 50% na entrega" },
     delivery: {
       title: "Entrega",
-      text: "Frete grátis em São Paulo para assinaturas; demais regiões e envio pelos Correios sob consulta",
+      text: "Apenas em São Paulo, com frete grátis para assinaturas; não fazemos envio pelos Correios",
     },
     deadlines: { title: "Prazos", before: "Peças por encomenda, por ordem de chegada; veja o ", link: { label: "calendário", href: "#calendario" } },
     vases: { title: "Vasos da assinatura", text: "Em comodato, tamanhos M e G; devolução no fim do contrato" },
   },
   copyright: "© 2026 Nette Artesanato · ",
   owner: "Josinete Oliveira Rossi",
-  madeIn: "Feito à mão em São Paulo · Imagens dos arranjos são ilustrativas",
+  madeIn: "Feito à mão em São Paulo",
   backToTop: "Voltar ao topo ↑",
 } as const;
 
@@ -656,10 +694,10 @@ export const order = {
   subscriptionValue: "Assinatura floral",
   occasions: [
     { v: "Natal", small: "guirlandas, porta e mesa" },
-    { v: "Páscoa", small: "cestas e lembrancinhas" },
+    { v: "Páscoa", small: "cestas e enfeites" },
     { v: "Festa Junina", small: "bandeirinhas e kits" },
-    { v: "Dia das Mães", small: "presentes e flores" },
-    { v: "Aniversário ou festa", small: "decoração e lembranças" },
+    { v: "Dia das Mães", small: "flores e arranjos" },
+    { v: "Arranjo de flores", small: "realistas ou secas" },
     { v: "Assinatura floral", small: "flores frescas por assinatura" },
     { v: "Outra data", small: "conto na mensagem" },
   ],
@@ -667,14 +705,15 @@ export const order = {
     { v: "Guirlanda" },
     { v: "Enfeite de porta" },
     { v: "Decoração de mesa" },
-    { v: "Lembrancinhas" },
-    { v: "Presente personalizado" },
+    { v: "Arranjo de flores realistas" },
+    { v: "Arranjo de flores secas" },
+    { v: "Peça personalizada" },
     { v: "Ainda não sei", small: "quero sugestões" },
   ],
   plans: [
-    { v: "Plano semanal", small: "4 vasos · a partir de R$ 350" },
-    { v: "Plano quinzenal", small: "2 vasos · a partir de R$ 380" },
-    { v: "Plano mensal", small: "1 vaso · longa duração · a partir de R$ 420" },
+    { v: "Plano semanal", small: "4 vasos · flores de corte" },
+    { v: "Plano quinzenal", small: "2 vasos · flores de corte" },
+    { v: "Plano mensal", small: "1 vaso · longa duração" },
     { v: "Ainda não sei qual plano", label: "Ainda não sei", small: "quero orientação" },
   ],
   vases: [{ v: "Vaso M" }, { v: "Vaso G" }],
