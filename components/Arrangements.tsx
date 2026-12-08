@@ -17,8 +17,8 @@ export function Arrangements() {
         <div className="relative mt-12 grid grid-cols-2 gap-5 max-[900px]:grid-cols-1 max-[900px]:gap-12">
           {arrangements.kinds.map((k, i) => (
             <Reveal key={k.key} i={i} as="article" className="flex flex-col">
-              <div className="glass relative flex h-[320px] items-end justify-center gap-[6%] overflow-hidden rounded-[28px] px-[6%] pt-12 max-[560px]:h-[250px]">
-                <span aria-hidden="true" className="liquid-glow" data-tone={k.key} />
+              <div className="glass group relative flex h-[340px] items-center justify-center gap-[7%] overflow-hidden rounded-[28px] px-[8%] py-14 max-[560px]:h-[270px] max-[560px]:py-12">
+                <span aria-hidden="true" className="liquid-glow inset-[14%_12%]!" data-tone={k.key} />
                 <span className="absolute top-4 left-4 z-3 rounded-full bg-paper/80 px-3 py-1.5 text-[12px] font-semibold text-graphite">
                   {k.tag}
                 </span>
@@ -27,7 +27,9 @@ export function Arrangements() {
                     key={img.src}
                     {...img}
                     sizes="(max-width: 900px) 45vw, 260px"
-                    className={`relative z-1 w-auto object-contain object-bottom drop-shadow-[0_18px_22px_rgba(0,0,0,.18)] ${j === 0 ? "h-[62%] max-w-[50%]" : "h-[86%] max-w-[40%]"}`}
+                    className={`relative z-1 h-full w-auto object-contain drop-shadow-[0_18px_22px_rgba(0,0,0,.18)] transition-transform duration-700 ease-[var(--ease-out)] group-hover-fine:-translate-y-2 group-hover-fine:scale-[1.04] ${
+                      j === 0 ? "max-h-[78%] max-w-[46%] group-hover-fine:-rotate-2" : "max-w-[40%] delay-75 group-hover-fine:rotate-2"
+                    }`}
                   />
                 ))}
               </div>
@@ -52,7 +54,7 @@ export function Arrangements() {
           {/* "ou" entre os dois painéis (só lado a lado) */}
           <span
             aria-hidden="true"
-            className="absolute top-[160px] left-1/2 z-4 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg font-serif text-[22px] text-ink-2 italic shadow-[0_8px_24px_rgba(20,18,18,.08)] max-[900px]:hidden"
+            className="absolute top-[170px] left-1/2 z-4 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg font-serif text-[22px] text-ink-2 italic shadow-[0_8px_24px_rgba(20,18,18,.08)] max-[900px]:hidden"
           >
             {arrangements.vs}
           </span>

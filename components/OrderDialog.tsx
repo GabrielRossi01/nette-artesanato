@@ -33,7 +33,6 @@ export function OrderDialog() {
   const [step, setStep] = useState<Step>(1);
   const [epoca, setEpoca] = useState("");
   const [tipo, setTipo] = useState("");
-  const [vaso, setVaso] = useState("");
   const [qtd, setQtd] = useState("");
   const [data, setData] = useState("");
   const [nome, setNome] = useState("");
@@ -86,7 +85,7 @@ export function OrderDialog() {
       (n ? "Aqui é " + n + ". " : "") +
       (floral ? "Vi o site e tenho interesse na assinatura floral." : "Vi o site e quero fazer uma encomenda.") +
       "\n\n• " +
-      (floral ? "Assinatura: " + tipo + (vaso ? " · " + vaso : "") : "Época: " + epoca + "\n• Peça: " + tipo + (qtd ? " (" + qtd + " un.)" : "")) +
+      (floral ? "Assinatura floral · " + tipo : "Época: " + epoca + "\n• Peça: " + tipo + (qtd ? " (" + qtd + " un.)" : "")) +
       (data ? (floral ? "\n• Começar em: " : "\n• Preciso até: ") + fmt(data) : "") +
       (o ? "\n• Ideia: " + o : "") +
       "\n\nPode me passar o orçamento e o prazo?"
@@ -179,9 +178,8 @@ export function OrderDialog() {
                   {floral ? (
                     <>
                       <div className={choices}>
-                        {order.plans.map((c) => pickBtn(c.v, tipo, setTipo, "label" in c ? c.label : c.v, c.small))}
+                        {order.subscriptionVases.map((c) => pickBtn(c.v, tipo, setTipo, "label" in c ? c.label : c.v, c.small))}
                       </div>
-                      <div className={`${choices} mt-2.5`}>{order.vases.map((c) => pickBtn(c.v, vaso, setVaso, c.v))}</div>
                     </>
                   ) : (
                     <>

@@ -1,10 +1,11 @@
 # Nette Artesanato — site oficial
 
-Site institucional de página única da **Nette Artesanato** (Josinete Oliveira Rossi, designer e artista floral, São Paulo). Duas frentes: peças artesanais por época do ano (Natal, Páscoa, Festa Junina, Dia das Mães, personalizados) e **assinatura floral** (planos semanal, quinzenal e mensal).
+Site institucional de página única da **Nette Artesanato** (Josinete De Oliveira Rossi, designer e artista floral, São Paulo). Duas frentes: peças artesanais por época do ano (Natal, Páscoa, Festa Junina, Dia das Mães, personalizados) e **assinatura floral** (sob medida, sem planos fixos por enquanto).
 
 ## Fonte da verdade
 - `prototipo/index.html` + `prototipo/img/` é o protótipo aprovado (HTML/CSS/JS puro). **Reproduza o layout, os textos, as cores e o motion dele**; não reinvente o design.
 - Textos da assinatura, vasos, pagamento e conservação vêm do portfólio em PDF da cliente e já estão no protótipo. **Sem preços no site** (decisão da cliente, dez/2026): planos e peças são "orçamento sob consulta"; sem taxa de reposição. Mantém-se a condição de pagamento 50% + 50%.
+- A Nette ainda não é empresa formal nem tem ateliê: sem planos fixos de assinatura (tudo sob consulta) e sem menções a "ateliê".
 - Entregas apenas em São Paulo, sem Correios. Termos removidos a pedido da cliente: lembrancinhas, presentes, aniversário, casamento, chá de bebê.
 - Placeholders a manter até a cliente enviar conteúdo: fotos de Páscoa/Junina/personalizados, bastidores, foto da Nette, datas do calendário ("datas de exemplo").
 

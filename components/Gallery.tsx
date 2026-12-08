@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { gallery, type GalleryKind, type Tone } from "@/content/site";
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
-import { ArrowLeft, ArrowRight, Close } from "./icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Close } from "./icons";
 import { OrderButton } from "./OrderContext";
 import { Reveal } from "./Reveal";
 import { SecHead } from "./SecHead";
@@ -83,16 +83,17 @@ export function Gallery() {
                     type="button"
                     onClick={() => setOpen(k)}
                     aria-label={`${gallery.viewer.open}: ${it.label}`}
-                    className={`group relative grid w-full place-items-center overflow-hidden rounded-[20px] border-0 p-0 text-left ${
-                      it.fit === "contain" ? `${toneBg[it.tone ?? "blue"]}` : "bg-line"
-                    }`}
-                    style={{ aspectRatio: frameAspect(it) }}
+                    className="glass group relative block w-full overflow-hidden rounded-[24px] p-2 text-left transition-transform duration-160 ease-out active:scale-[0.98] max-[760px]:rounded-[20px] max-[760px]:p-1.5"
                   >
-                    <span className="absolute inset-0 grid place-items-center transition-transform duration-700 ease-out group-hover-fine:scale-[1.04]">
-                      <Picture it={it} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 310px" />
+                    <span className={`relative grid place-items-center overflow-hidden rounded-[17px] max-[760px]:rounded-[15px] ${it.fit === "cover" ? "z-3" : ""}`} style={{ aspectRatio: frameAspect(it) }}>
+                      {it.fit === "contain" && <span aria-hidden="true" className="liquid-glow inset-[10%]!" data-tone={it.tone === "sand" ? "secas" : undefined} />}
+                      <span className="absolute inset-0 grid place-items-center transition-transform duration-700 ease-[var(--ease-out)] group-hover-fine:scale-[1.04]">
+                        <Picture it={it} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 310px" />
+                      </span>
                     </span>
-                    <span className="absolute inset-x-0 bottom-0 z-2 flex items-end justify-between gap-2 bg-gradient-to-t from-graphite/55 to-transparent p-3 pt-10 max-[760px]:p-2.5 max-[760px]:pt-8">
-                      <span className="text-[13px] leading-tight font-semibold text-paper max-[760px]:text-[12px]">{it.label}</span>
+                    <span className="flex items-center justify-between gap-2 px-2 pt-2.5 pb-1.5 max-[760px]:px-1.5 max-[760px]:pt-2 max-[760px]:pb-1">
+                      <span className="text-[13px] leading-tight font-semibold max-[760px]:text-[12px]">{it.label}</span>
+                      <ArrowUpRight size={16} className="shrink-0 text-ink-3 transition-transform duration-300 ease-[var(--ease-out)] group-hover-fine:translate-x-0.5 group-hover-fine:-translate-y-0.5 group-hover-fine:text-ink max-[760px]:hidden" />
                     </span>
                   </button>
                 </li>

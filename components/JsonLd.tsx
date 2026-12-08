@@ -27,7 +27,7 @@ export function JsonLd() {
       "@type": "OfferCatalog",
       name: "Serviços",
       itemListElement: [
-        ...plans.items.map((p) => service(`Assinatura floral ${p.name.toLowerCase()}`, `${p.sub}; ${p.cycle}`)),
+        service("Assinatura floral", plans.lead),
         ...arrangements.kinds.map((k) => service(k.title, k.text)),
       ],
     },

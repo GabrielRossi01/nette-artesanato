@@ -21,7 +21,7 @@ export const contact = {
 export const site = {
   name: "Nette Artesanato",
   shortName: "nette",
-  owner: "Josinete Oliveira Rossi",
+  owner: "Josinete De Oliveira Rossi",
   ownerRole: "designer e artista floral",
   url: "https://netteartesanato.com.br",
   title: "Nette Artesanato",
@@ -231,65 +231,31 @@ export const subscription = {
   lead: "Arranjos exclusivos com flores e folhas da época, entregues em casa, na empresa ou na recepção, na frequência que você escolher. Vasos de vidro em comodato e frete grátis em São Paulo.",
   image: { src: "/img/arranjo-eucalipto.png", alt: "Arranjo com eucalipto e estrelícias em vaso de vidro verde", width: 540, height: 960 },
   mini: [
-    { label: "Semanal", text: "4 vasos · flores de corte" },
-    { label: "Quinzenal", text: "2 vasos · flores de corte" },
-    { label: "Mensal", text: "1 vaso · longa duração" },
+    { label: "Flores da época", text: "escolhidas para cada entrega" },
+    { label: "Vasos de vidro", text: "em comodato, M ou G" },
+    { label: "Valor", text: "orçamento sob consulta" },
   ],
   ctaPrimary: { label: "Quero assinar", preset: "Assinatura floral|" },
-  ctaSecondary: { label: "Ver planos e condições", href: "#planos" },
+  ctaSecondary: { label: "Como contratar", href: "#planos" },
 } as const;
 
+/** Assinatura sob medida: sem planos fixos por enquanto, tudo é orçamento sob consulta */
 export const plans = {
-  eyebrow: "Tipos de assinatura",
-  title: "Três ritmos, *um* cuidado.",
+  eyebrow: "Como contratar",
+  title: "Uma assinatura *do seu jeito*.",
+  lead: "Ainda não temos planos fixos: cada assinatura é montada para você. Conte a frequência que imagina, o espaço e o estilo, e a Nette prepara uma proposta com orçamento sob consulta.",
   budget: "Sob consulta",
-  budgetNote: "orçamento personalizado",
-  items: [
-    {
-      name: "Semanal",
-      sub: "flores novas toda semana",
-      cycle: "4 vasos no ciclo · vaso M ou G",
-      features: [
-        "Flores e folhas de corte da época",
-        "4 vasos de vidro em comodato",
-        "Frete grátis em São Paulo",
-        "Escolha do tamanho do vaso: M ou G",
-      ],
-      soft: "Composição validada com você antes de cada entrega",
-      cta: { label: "Assinar o semanal", preset: "Assinatura floral|Plano semanal" },
-      highlight: false,
-    },
-    {
-      name: "Quinzenal",
-      sub: "o meio-termo",
-      cycle: "2 vasos no ciclo · vaso M ou G",
-      features: [
-        "Flores e folhas de corte da época",
-        "2 vasos de vidro em comodato",
-        "Frete grátis em São Paulo",
-        "Escolha do tamanho do vaso: M ou G",
-      ],
-      soft: "Composição validada com você antes de cada entrega",
-      cta: { label: "Assinar o quinzenal", preset: "Assinatura floral|Plano quinzenal" },
-      highlight: false,
-    },
-    {
-      name: "Mensal",
-      tag: "Longa duração",
-      sub: "flores estruturadas que duram",
-      cycle: "1 vaso no ciclo · vaso M ou G",
-      features: [
-        "Flores e folhas estruturadas de longa duração",
-        "1 vaso de vidro em comodato",
-        "Frete grátis em São Paulo",
-        "Escolha do tamanho do vaso: M ou G",
-      ],
-      soft: "Menos trocas, mais praticidade",
-      cta: { label: "Assinar o mensal", preset: "Assinatura floral|Plano mensal" },
-      highlight: true,
-    },
+  budgetNote: "orçamento personalizado, sem compromisso",
+  included: [
+    "Flores e folhas da época, escolhidas para cada entrega",
+    "Vasos de vidro em comodato, tamanho M ou G",
+    "Frequência combinada com você",
+    "Frete grátis em São Paulo, com data e horário marcados",
   ],
-  fine: "Todos os planos têm orçamento sob consulta. Cada arranjo é desenvolvido de forma personalizada, considerando sazonalidade, disponibilidade e escolha das espécies, além do tamanho do vaso. Chame no direct ou no WhatsApp e receba o seu orçamento, sem compromisso.",
+  soft: "Composição validada com você antes de cada entrega",
+  cta: { label: "Pedir meu orçamento", preset: "Assinatura floral|" },
+  ctaSecondary: { label: "Falar no WhatsApp" },
+  fine: "Cada arranjo é desenvolvido de forma personalizada, considerando sazonalidade, disponibilidade e escolha das espécies, além do tamanho do vaso. Por isso o valor é sempre sob consulta.",
 } as const;
 
 export const vases = {
@@ -332,7 +298,7 @@ export const payment = {
     },
     {
       title: "Como começa",
-      text: "Você escolhe o plano e o vaso, a Nette propõe a primeira composição, vocês validam juntas e a primeira entrega é agendada.",
+      text: "Você conta o que imagina e escolhe o vaso, a Nette propõe a primeira composição com o orçamento, vocês validam juntas e a primeira entrega é agendada.",
     },
   ],
   careTile: {
@@ -551,7 +517,7 @@ export const care = {
       },
     ],
   },
-  ctaPrimary: { label: "Ver planos da assinatura", href: "#planos" },
+  ctaPrimary: { label: "Conhecer a assinatura floral", href: "#assinatura" },
   ctaSecondary: "Tirar uma dúvida",
 } as const;
 
@@ -559,15 +525,15 @@ export const about = {
   eyebrow: "Sobre a Nette",
   title: "Quem faz, *assina*.",
   portraitSoon: ["Foto da Nette", "em breve"],
-  byline: "Josinete Oliveira Rossi, designer e artista floral.",
+  byline: "Josinete De Oliveira Rossi, designer e artista floral.",
   paragraphs: [
     "A Nette começou fazendo enfeites para a própria casa e para a família. Os pedidos de amigas viraram encomendas, e as encomendas viraram a Nette Artesanato: peças pensadas para cada época do ano, feitas à mão, uma a uma, em São Paulo.",
-    "Hoje ela cria guirlandas, decoração de mesa, arranjos de flores realistas e secas, peças personalizadas e assinaturas florais para casas e empresas, a partir do ateliê em São Paulo. O lema continua o mesmo do primeiro dia: personalizando os seus sonhos.",
+    "Hoje ela cria guirlandas, decoração de mesa, arranjos de flores realistas e secas, peças personalizadas e assinaturas florais para casas e empresas, em São Paulo. O lema continua o mesmo do primeiro dia: personalizando os seus sonhos.",
   ],
   facts: [
     { strong: "2012", text: "primeira encomenda" },
     { strong: "+100", text: "peças entregues" },
-    { strong: "São Paulo", text: "onde fica o ateliê" },
+    { strong: "São Paulo", text: "entregas e retiradas" },
   ],
 } as const;
 
@@ -605,7 +571,7 @@ export const faq = {
     },
     {
       q: "Como funciona a assinatura floral?",
-      a: "Você escolhe a frequência (semanal, quinzenal ou mensal) e o tamanho do vaso. A Nette monta cada arranjo com flores da época, valida a proposta com você e entrega em dia e horário combinados. Os detalhes estão na ",
+      a: "Você conta a frequência que imagina e escolhe o tamanho do vaso, e a Nette prepara uma proposta com orçamento sob consulta. Ela monta cada arranjo com flores da época, valida a proposta com você e entrega em dia e horário combinados. Os detalhes estão na ",
       link: { label: "página da assinatura", href: "#assinatura" },
       after: ".",
     },
@@ -647,7 +613,7 @@ export const instagram = {
 export const footer = {
   brandLabel: "Nette Artesanato",
   about:
-    "Nette Artesanato. Peças feitas à mão para cada época do ano e assinaturas de flores frescas, criadas por Josinete Oliveira Rossi, designer e artista floral, no ateliê em São Paulo.",
+    "Nette Artesanato. Peças feitas à mão para cada época do ano e assinaturas de flores frescas, criadas por Josinete De Oliveira Rossi, designer e artista floral, em São Paulo.",
   motto: "Personalizando os seus sonhos.",
   navTitle: "Navegar",
   navLinks: [
@@ -655,7 +621,7 @@ export const footer = {
     { href: "#destaque", label: "Em destaque" },
     { href: "#arranjos", label: "Flores realistas e secas" },
     { href: "#assinatura", label: "Assinatura floral" },
-    { href: "#planos", label: "Planos e condições" },
+    { href: "#planos", label: "Orçamento da assinatura" },
     { href: "#calendario", label: "Prazos de encomenda" },
     { href: "#galeria", label: "Galeria" },
     { href: "#conservacao", label: "Cuidados" },
@@ -663,7 +629,7 @@ export const footer = {
     { href: "#faq", label: "Perguntas" },
   ],
   contactTitle: "Contato",
-  workshop: { title: "Ateliê", lines: ["São Paulo, SP", "Retirada combinada ou entrega"] },
+  workshop: { title: "Atendimento em", lines: ["São Paulo, SP", "Entrega ou retirada combinada"] },
   hours: { title: "Atendimento", lines: ["Pelo direct e WhatsApp,", "resposta no mesmo dia"] },
   ordersTitle: "Encomendas e pagamento",
   orders: {
@@ -676,7 +642,7 @@ export const footer = {
     vases: { title: "Vasos da assinatura", text: "Em comodato, tamanhos M e G; devolução no fim do contrato" },
   },
   copyright: "© 2026 Nette Artesanato · ",
-  owner: "Josinete Oliveira Rossi",
+  owner: "Josinete De Oliveira Rossi",
   madeIn: "Feito à mão em São Paulo",
   backToTop: "Voltar ao topo ↑",
 } as const;
@@ -690,7 +656,7 @@ export const order = {
     4: ["Tudo pronto.", "Revise, copie ou abra o direct com o texto."],
   } as Record<1 | 2 | 3 | 4, [string, string]>,
   initialTitle: "Para qual época?",
-  subscriptionStep2Title: "Qual plano e qual vaso?",
+  subscriptionStep2Title: "Qual tamanho de vaso?",
   subscriptionValue: "Assinatura floral",
   occasions: [
     { v: "Natal", small: "guirlandas, porta e mesa" },
@@ -710,13 +676,11 @@ export const order = {
     { v: "Peça personalizada" },
     { v: "Ainda não sei", small: "quero sugestões" },
   ],
-  plans: [
-    { v: "Plano semanal", small: "4 vasos · flores de corte" },
-    { v: "Plano quinzenal", small: "2 vasos · flores de corte" },
-    { v: "Plano mensal", small: "1 vaso · longa duração" },
-    { v: "Ainda não sei qual plano", label: "Ainda não sei", small: "quero orientação" },
+  subscriptionVases: [
+    { v: "Vaso M", small: "tamanho médio" },
+    { v: "Vaso G", small: "tamanho grande" },
+    { v: "Ainda não sei qual vaso", label: "Ainda não sei", small: "quero orientação" },
   ],
-  vases: [{ v: "Vaso M" }, { v: "Vaso G" }],
   labels: {
     qty: "Quantidade (opcional)",
     qtyPlaceholder: "1",
