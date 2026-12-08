@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { contact, order } from "@/content/site";
+import { checkDate, DateField } from "./DateField";
 import { Close } from "./icons";
 import { useOrder } from "./OrderContext";
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
@@ -14,14 +15,8 @@ const choiceBtn =
 const choiceSmall = "mt-1 block font-body text-[13px] font-normal text-ink-2";
 const choices = "grid grid-cols-2 gap-2.5 max-[480px]:grid-cols-1";
 const label = "mt-4 mb-2 block text-[13px] font-semibold tracking-[0.06em] text-ink-2 uppercase";
-const field = "w-full rounded-[14px] border-[1.5px] border-line bg-card px-4 py-3.5 text-ink";
-
-/** "2026-12-24" → "24/12/2026" */
-function fmt(d: string) {
-  if (!d) return "";
-  const p = d.split("-");
-  return `${p[2]}/${p[1]}/${p[0]}`;
-}
+const field = "w-full rounded-[14px] border-[1.5px] border-line bg-card px-4 py-3.5 text-ink aria-invalid:border-danger";
+const errText = "mt-2 mb-0 text-[13px] font-medium text-danger";
 
 /**
  * Pedido em 3 passos + revisão. Sem backend: monta a mensagem e abre o WhatsApp (wa.me) ou o direct (ig.me).
@@ -38,10 +33,17 @@ export function OrderDialog() {
   const [nome, setNome] = useState("");
   const [obs, setObs] = useState("");
   const [msg, setMsg] = useState("");
+  // avisos de campo: aparecem ao tentar continuar ou depois de sair do campo
+  const [tried, setTried] = useState(false);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const qtyRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
   const [ok, setOk] = useState("");
   const lastFocus = useRef<HTMLElement | null>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const msgRef = useRef<HTMLTextAreaElement>(null);
+  // fecha pelo fundo só se o clique começou no fundo (o calendário fechando encolhe a caixa no meio do clique)
+  const downOnBackdrop = useRef(false);
 
   const floral = epoca === order.subscriptionValue;
 
@@ -56,6 +58,8 @@ export function OrderDialog() {
     }
     setStep(1);
     setOk("");
+    setTried(false);
+    setTouched({});
     lockScroll();
     const id = window.setTimeout(() => closeBtn.current?.focus(), 50);
     return () => {
@@ -77,23 +81,49 @@ export function OrderDialog() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, closeOrder]);
 
+  // validação: quantidade (peças) e nome são obrigatórios; a data é opcional, mas se vier tem de ser válida
+  const qtyOk = /^\d+$/.test(qtd) && Number(qtd) >= 1;
+  const nameOk = nome.trim().length >= 2;
+  const dateState = checkDate(data);
+  const dateOk = dateState === "" || dateState === "ok";
+  const show = (k: string) => tried || touched[k];
+  const touch = (k: string) => setTouched((t) => ({ ...t, [k]: true }));
+  const qtyErr = !floral && !qtyOk && show("qtd") ? order.errors.qty : undefined;
+  const nameErr = !nameOk && show("nome") ? order.errors.name : undefined;
+  const dateErr = !dateOk && show("data") ? (dateState === "past" ? order.errors.datePast : order.errors.date) : undefined;
+
   const buildMsg = () => {
     const n = nome.trim();
     const o = obs.trim();
     return (
       "Oi, Nette! " +
-      (n ? "Aqui é " + n + ". " : "") +
+      "Aqui é " + n + ". " +
       (floral ? "Vi o site e tenho interesse na assinatura floral." : "Vi o site e quero fazer uma encomenda.") +
       "\n\n• " +
-      (floral ? "Assinatura floral · " + tipo : "Época: " + epoca + "\n• Peça: " + tipo + (qtd ? " (" + qtd + " un.)" : "")) +
-      (data ? (floral ? "\n• Começar em: " : "\n• Preciso até: ") + fmt(data) : "") +
+      (floral ? "Assinatura floral · " + tipo : "Época: " + epoca + "\n• Peça: " + tipo + " (" + Number(qtd) + " un.)") +
+      (data ? (floral ? "\n• Começar em: " : "\n• Preciso até: ") + data : "") +
       (o ? "\n• Ideia: " + o : "") +
       "\n\nPode me passar o orçamento e o prazo?"
     );
   };
 
   const go = (n: Step) => {
+    // avançando: confere os campos obrigatórios do passo atual e leva o foco ao primeiro com problema
+    if (n > step) {
+      if (step === 2 && !floral && !qtyOk) {
+        setTried(true);
+        qtyRef.current?.focus();
+        return;
+      }
+      if (step === 3 && (!dateOk || !nameOk)) {
+        setTried(true);
+        if (!dateOk) document.getElementById("fData")?.focus();
+        else nameRef.current?.focus();
+        return;
+      }
+    }
     if (n === 4) setMsg(buildMsg());
+    setTried(false);
     setStep(n);
   };
 
@@ -133,7 +163,8 @@ export function OrderDialog() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: t ?? { duration: 0.2, ease: "easeInOut" } }}
           exit={{ opacity: 0, transition: t ?? { duration: 0.16, ease: "easeInOut" } }}
-          onClick={(e) => e.target === e.currentTarget && closeOrder()}
+          onPointerDown={(e) => (downOnBackdrop.current = e.target === e.currentTarget)}
+          onClick={(e) => e.target === e.currentTarget && downOnBackdrop.current && closeOrder()}
         >
           <motion.div
             role="dialog"
@@ -190,14 +221,26 @@ export function OrderDialog() {
                         {order.labels.qty}
                       </label>
                       <input
+                        ref={qtyRef}
                         id="fQtd"
-                        type="number"
-                        min={1}
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        required
+                        maxLength={4}
                         placeholder={order.labels.qtyPlaceholder}
                         value={qtd}
-                        onChange={(e) => setQtd(e.target.value)}
+                        onChange={(e) => setQtd(e.target.value.replace(/\D/g, ""))}
+                        onBlur={() => touch("qtd")}
+                        aria-invalid={!!qtyErr || undefined}
+                        aria-describedby={qtyErr ? "fQtd-erro" : undefined}
                         className={field}
                       />
+                      {qtyErr && (
+                        <p id="fQtd-erro" className={errText}>
+                          {qtyErr}
+                        </p>
+                      )}
                     </>
                   )}
                 </>
@@ -206,20 +249,31 @@ export function OrderDialog() {
               {step === 3 && (
                 <>
                   <label htmlFor="fData" className={label}>
-                    {order.labels.date}
+                    {floral ? order.labels.dateFloral : order.labels.date}
                   </label>
-                  <input id="fData" type="date" value={data} onChange={(e) => setData(e.target.value)} className={field} />
+                  <DateField id="fData" value={data} onChange={setData} onBlur={() => touch("data")} error={dateErr} />
                   <label htmlFor="fNome" className={label}>
                     {order.labels.name}
                   </label>
                   <input
+                    ref={nameRef}
                     id="fNome"
                     type="text"
+                    autoComplete="name"
+                    required
                     placeholder={order.labels.namePlaceholder}
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
+                    onBlur={() => touch("nome")}
+                    aria-invalid={!!nameErr || undefined}
+                    aria-describedby={nameErr ? "fNome-erro" : undefined}
                     className={field}
                   />
+                  {nameErr && (
+                    <p id="fNome-erro" className={errText}>
+                      {nameErr}
+                    </p>
+                  )}
                   <label htmlFor="fObs" className={label}>
                     {order.labels.idea}
                   </label>

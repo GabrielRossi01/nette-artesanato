@@ -17,6 +17,7 @@
   --blue: #cbdcec;
   --blue-deep: #9fb8d0;
   --blue-ink: #3c5368;
+  --danger: #b4473c;
   --on-blue: #2b2626;
   --box: #2b2626;
   --box-ink: #ffffff;
@@ -38,6 +39,7 @@
     --line: #2a2525;
     --card: #1c1919;
     --blue-ink: #cbdcec;
+    --danger: #e8968b;
     --box: #1c2733;
     --box-ink: #f3eeeb;
     --box-muted: #b7c3cf;
@@ -58,6 +60,7 @@
   --line: #2a2525;
   --card: #1c1919;
   --blue-ink: #cbdcec;
+  --danger: #e8968b;
   --box: #1c2733;
   --box-ink: #f3eeeb;
   --box-muted: #b7c3cf;
@@ -80,6 +83,7 @@
   --color-blue: var(--blue);
   --color-blue-deep: var(--blue-deep);
   --color-blue-ink: var(--blue-ink);
+  --color-danger: var(--danger);
   --color-on-blue: var(--on-blue);
   --color-box: var(--box);
   --color-box-ink: var(--box-ink);
