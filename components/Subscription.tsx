@@ -4,17 +4,40 @@ import { OrderButton } from "./OrderContext";
 import { Reveal } from "./Reveal";
 import { Rich } from "./Rich";
 
+/**
+ * Posição de cada arranjo no card (mesma ordem de subscription.images), em % do card:
+ * x = centro horizontal, b = distância da base, h = altura. Fileira de trás alta, da frente baixa.
+ */
+const slots = [
+  { x: 23, b: 31, h: 58, z: 1 }, // eucalipto
+  { x: 79, b: 30, h: 56, z: 1 }, // gloriosas
+  { x: 42, b: 36, h: 46, z: 2 }, // orquídea
+  { x: 61, b: 33, h: 41, z: 2 }, // lírios
+  { x: 25, b: 7, h: 31, z: 3 }, // crisântemos
+  { x: 75, b: 7, h: 27, z: 3 }, // frésias
+  { x: 50, b: 12, h: 26, z: 4 }, // rosas
+  { x: 50, b: 3, h: 12, z: 5 }, // suculentas
+];
+
 export function Subscription() {
   return (
     <section id="assinatura" className="sec border-y border-line bg-card">
       <div className="wrap grid grid-cols-2 items-center gap-14 max-[900px]:grid-cols-1 max-[900px]:gap-9">
-        <Reveal className="glass group relative flex aspect-[4/5] items-end justify-center overflow-hidden rounded-[28px]">
+        <Reveal className="glass group relative aspect-[4/5] overflow-hidden rounded-[28px]">
           <span aria-hidden="true" className="liquid-glow" />
-          <Image
-            {...subscription.image}
-            sizes="(max-width: 900px) 60vw, 340px"
-            className="relative z-1 h-[88%] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,.18)] transition-transform duration-900 ease-out group-hover-fine:-translate-y-1.5"
-          />
+          <span className="absolute top-4 left-4 z-3 rounded-full bg-paper/80 px-3 py-1.5 text-[12px] font-semibold text-graphite">{subscription.tag}</span>
+          {subscription.images.map((img, i) => {
+            const s = slots[i];
+            return (
+              <Image
+                key={img.src}
+                {...img}
+                sizes="(max-width: 900px) 30vw, 200px"
+                className="absolute w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_18px_22px_rgba(0,0,0,.18)] transition-transform duration-700 ease-[var(--ease-out)] group-hover-fine:-translate-y-2"
+                style={{ left: `${s.x}%`, bottom: `${s.b}%`, height: `${s.h}%`, zIndex: s.z, transitionDelay: `${i * 35}ms` }}
+              />
+            );
+          })}
         </Reveal>
         <Reveal i={1}>
           <span className="eyebrow">{subscription.eyebrow}</span>
