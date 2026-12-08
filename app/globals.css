@@ -175,7 +175,7 @@
     font-size: 17px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip; /* clip (não hidden): não vira contêiner de rolagem, o cabeçalho sticky continua funcionando */
   }
   h1,
   h2,
@@ -310,90 +310,20 @@
 }
 
 /*
-  liquid glass: cartão de fundo transparente, borda de vidro (clara em cima, escura embaixo),
-  brilho especular no topo e, dentro, um "líquido" de cores da marca bem desfocado (.liquid-glow)
-  sobre o qual o arranjo PNG flutua.
+  vidro limpo: fundo levemente translúcido com desfoque, borda fina e sombra suave.
+  Sem reflexos nem brilho colorido (decisão da cliente: cards bem clean).
 */
 @utility glass {
-  isolation: isolate;
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, #fff 22%, transparent),
-    transparent 45%,
-    color-mix(in srgb, var(--blue) 10%, transparent)
-  );
-  backdrop-filter: blur(20px) saturate(1.6);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 85%, transparent),
-    inset 1px 0 0 color-mix(in srgb, #fff 35%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--ink) 6%, transparent),
-    inset 0 -30px 60px -30px color-mix(in srgb, var(--blue-deep) 35%, transparent),
-    0 24px 50px -20px rgba(43, 38, 38, 0.18);
-  /* reflexo especular */
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: inherit;
-    background:
-      radial-gradient(90% 45% at 18% 0%, color-mix(in srgb, #fff 45%, transparent), transparent 70%),
-      linear-gradient(115deg, transparent 55%, color-mix(in srgb, #fff 14%, transparent) 62%, transparent 70%);
-    pointer-events: none;
-  }
-  /* fio de luz na borda superior */
-  &::after {
-    content: "";
-    position: absolute;
-    left: 10%;
-    right: 10%;
-    top: 0;
-    z-index: 2;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #fff, transparent);
-    pointer-events: none;
-  }
-}
-/* "líquido" colorido atrás do arranjo */
-.liquid-glow {
-  position: absolute;
-  inset: 12% 8% 0;
-  z-index: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(45% 40% at 30% 65%, color-mix(in srgb, var(--rose) 70%, transparent), transparent 70%),
-    radial-gradient(45% 45% at 70% 55%, color-mix(in srgb, var(--blue) 85%, transparent), transparent 70%),
-    radial-gradient(55% 35% at 50% 95%, color-mix(in srgb, var(--sage) 80%, transparent), transparent 70%);
-  filter: blur(34px);
-  opacity: 0.95;
-  pointer-events: none;
-}
-/* tema escuro: vidro mais escuro, brilhos mais discretos */
-/* flores secas: brilho mais quente */
-.liquid-glow[data-tone="secas"] {
-  background:
-    radial-gradient(45% 40% at 30% 65%, color-mix(in srgb, var(--sand) 90%, transparent), transparent 70%),
-    radial-gradient(45% 45% at 70% 55%, color-mix(in srgb, var(--rose) 70%, transparent), transparent 70%),
-    radial-gradient(55% 35% at 50% 95%, color-mix(in srgb, var(--color-amber) 35%, transparent), transparent 70%);
-}
-:root[data-theme="dark"] .liquid-glow {
-  opacity: 0.35;
+  background: color-mix(in srgb, var(--card) 62%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -24px rgba(43, 38, 38, 0.16);
 }
 :root[data-theme="dark"] .glass {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), transparent 45%, rgba(203, 220, 236, 0.05));
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -30px 60px -30px rgba(203, 220, 236, 0.12),
-    0 24px 50px -20px rgba(0, 0, 0, 0.5);
-}
-:root[data-theme="dark"] .glass::before {
-  background: radial-gradient(90% 45% at 18% 0%, rgba(255, 255, 255, 0.1), transparent 70%);
-}
-:root[data-theme="dark"] .glass::after {
-  opacity: 0.4;
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.5);
 }
 
 /* trilho que sangra até a borda da janela mantendo o alinhamento da coluna */
@@ -426,7 +356,7 @@
 
 /* âncoras param abaixo do cabeçalho flutuante */
 html {
-  scroll-padding-top: 88px;
+  scroll-padding-top: 80px;
 }
 
 /* sem smooth scroll para quem prefere menos movimento */
@@ -530,48 +460,86 @@ html {
 .site-header {
   transition: transform 420ms var(--ease-out);
 }
-.site-header::before,
-.site-header-bar::before {
+/* faixa do topo (antes de rolar) */
+.site-header::before {
   content: "";
   position: absolute;
+  inset: 0;
   pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  transition:
-    opacity 320ms ease,
-    transform 420ms var(--ease-out);
-}
-/* faixa do topo (como antes) */
-.site-header::before {
-  inset: 0;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-}
-/* pílula: passa 14px além do conteúdo de cada lado */
-.site-header-bar::before {
-  inset: 6px -14px;
-  z-index: -1;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 78%, transparent);
-  box-shadow: 0 12px 32px rgba(20, 18, 18, 0.1);
-  opacity: 0;
-  transform: scale(0.97);
+  transition: opacity 320ms ease;
 }
 .site-header[data-scrolled] {
-  transform: translateY(12px);
+  transform: translateY(10px);
 }
 .site-header[data-scrolled]::before {
   opacity: 0;
 }
-.site-header[data-scrolled] .site-header-bar::before {
+/*
+  Superfície da pílula (Nav.tsx): aparece ao rolar e, quando um menu abre, cresce para baixo
+  até a altura do painel (--panel-h). É absoluta, então crescer não move nada na página.
+*/
+.header-surface {
+  position: absolute;
+  top: 6px;
+  left: -14px;
+  right: -14px;
+  z-index: 0;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 12px 32px rgba(20, 18, 18, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    height 460ms var(--ease-out),
+    background-color 200ms ease,
+    opacity 260ms ease,
+    box-shadow 300ms ease;
+}
+.site-header[data-scrolled] .header-surface,
+.site-header[data-open] .header-surface {
+  opacity: 1;
+}
+.site-header[data-open] .header-surface {
+  height: calc(var(--panel-h, 0px) + 62px);
+  background: var(--card);
+  box-shadow: 0 32px 64px -24px rgba(20, 18, 18, 0.25);
+}
+:root[data-theme="dark"] .site-header[data-open] .header-surface {
+  box-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 560px) {
+  .header-surface {
+    left: -10px;
+    right: -10px;
+  }
+}
+/* conteúdo do painel: entra depois que a superfície começa a crescer */
+.mega-panel {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 300ms var(--ease-out);
+}
+.mega-panel[data-active] {
   opacity: 1;
   transform: none;
+  pointer-events: auto;
+  transition-delay: 90ms;
 }
-/* no celular a pílula encosta menos nas bordas */
-@media (max-width: 560px) {
-  .site-header-bar::before {
-    inset: 8px -10px;
-  }
+.mega-chevron {
+  transition: transform 300ms var(--ease-out);
+}
+.mega-trigger[aria-expanded="true"] .mega-chevron {
+  transform: rotate(180deg);
 }
 
 /* vasos de vidro 3D (components/Vase3D.tsx) */

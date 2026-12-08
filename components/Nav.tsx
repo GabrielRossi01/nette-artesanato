@@ -1,21 +1,38 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { contact, nav } from "@/content/site";
 import { lockScroll, scrollToHash, unlockScroll } from "@/lib/scroll-lock";
 import { LogoMark } from "./Logo";
-import { OrderButton } from "./OrderContext";
+import { MegaIcon } from "./MegaIcon";
+import { OrderButton, useOrder } from "./OrderContext";
 import { ArrowRight, FooterIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
 
+type MegaKey = (typeof nav.mega)[number]["key"];
+const CLOSE_DELAY = 140;
+
+/** rola até a seção (o fechamento do menu acontece antes, para destravar a rolagem) */
+const goTo = (href: string) => requestAnimationFrame(() => requestAnimationFrame(() => scrollToHash(href)));
+
 /**
  * Cabeçalho: faixa no topo que vira pílula flutuante ao rolar (CSS em globals.css).
- * Abaixo de 1180px os links vão para um menu (hambúrguer) que abre um painel de vidro sob a pílula.
+ * Desktop: "Peças" e "Assinatura" expandem a pílula num painel (mega menu) ao parar o mouse, clicar ou
+ * usar o teclado; fecha ao sair, com Esc, clique fora ou rolagem.
+ * Abaixo de 1180px os links vão para o menu hambúrguer, num painel de vidro sob a pílula.
  */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [mega, setMega] = useState<MegaKey | null>(null);
+  const [panelH, setPanelH] = useState(0);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const panels = useRef<Partial<Record<MegaKey, HTMLDivElement | null>>>({});
+  const triggers = useRef<Partial<Record<MegaKey, HTMLButtonElement | null>>>({});
+  const closeTimer = useRef<number | undefined>(undefined);
+  const { openOrder } = useOrder();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -24,7 +41,47 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // menu aberto: trava a rolagem, Esc fecha, e fecha sozinho se a tela crescer para o layout de desktop
+  // ---------- mega menu (desktop) ----------
+  const cancelClose = () => window.clearTimeout(closeTimer.current);
+  const closeMega = useCallback(() => {
+    window.clearTimeout(closeTimer.current);
+    setMega(null);
+  }, []);
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setMega(null), CLOSE_DELAY);
+  };
+
+  // altura do painel ativo: a superfície da pílula se estende até ela
+  useLayoutEffect(() => {
+    const el = mega ? panels.current[mega] : null;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setPanelH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [mega]);
+
+  useEffect(() => {
+    if (!mega) return;
+    const startY = window.scrollY;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      triggers.current[mega]?.focus();
+      closeMega();
+    };
+    const onDown = (e: PointerEvent) => !shellRef.current?.contains(e.target as Node) && closeMega();
+    const onScroll = () => Math.abs(window.scrollY - startY) > 40 && closeMega();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [mega, closeMega]);
+
+  // ---------- menu do celular ----------
   useEffect(() => {
     if (!menu) return;
     lockScroll();
@@ -46,55 +103,197 @@ export function Nav() {
   }, [menu]);
 
   const close = () => setMenu(false);
+  const link = "no-underline transition-colors duration-160 ease-[ease] hover-fine:text-ink";
+  const megaLink = (href: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    closeMega();
+    goTo(href);
+  };
 
   return (
     <>
-    <header data-scrolled={scrolled || menu || undefined} className="site-header sticky top-0 z-30">
-      <div className="site-header-bar wrap relative flex h-[72px] items-center justify-between gap-6 max-[560px]:gap-2">
-        <a
-          href="#top"
-          aria-label={nav.brandLabel}
-          onClick={close}
-          className="flex shrink-0 items-center gap-3 font-display text-[22px] font-semibold tracking-[-0.04em] no-underline max-[560px]:gap-2.5 max-[560px]:text-[20px]"
+      <header data-scrolled={scrolled || menu || undefined} data-open={mega ? "" : undefined} className="site-header sticky top-0 z-30">
+        <div
+          ref={shellRef}
+          className="wrap relative"
+          onPointerEnter={cancelClose}
+          onPointerLeave={(e) => e.pointerType === "mouse" && scheduleClose()}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && closeMega()}
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-blue max-[560px]:size-9">
-            <LogoMark size={22} />
-          </span>
-          nette
-        </a>
-        <nav aria-label="Seções" className="max-[1180px]:hidden">
-          <ul className="m-0 flex list-none gap-6 p-0 text-[15px] font-medium text-ink-2 max-[1280px]:gap-5">
-            {nav.links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="no-underline transition-colors duration-160 ease-[ease] hover-fine:text-ink">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2 max-[560px]:gap-1.5 max-[360px]:gap-1">
-          <ThemeToggle />
-          <OrderButton className="btn max-[560px]:px-4 max-[560px]:py-2.5 max-[560px]:text-[14px] max-[360px]:px-3 max-[360px]:text-[13px]">
-            {nav.cta} <ArrowRight className="max-[400px]:hidden" />
-          </OrderButton>
-          <button
-            ref={toggleRef}
-            type="button"
-            aria-expanded={menu}
-            aria-controls="mobile-menu"
-            aria-label={menu ? nav.menu.close : nav.menu.open}
-            onClick={() => setMenu((m) => !m)}
-            className="menu-toggle grid size-11 shrink-0 place-items-center rounded-full border-0 bg-transparent text-ink active:scale-95 min-[1181px]:hidden max-[560px]:size-10"
-          >
-            <span aria-hidden="true" className="relative block h-3 w-[22px]">
-              <i className="menu-line top-0 w-[22px]" />
-              <i className="menu-line bottom-0 w-[14px]" />
-            </span>
-          </button>
+          {/* pílula: aparece ao rolar e se estende para baixo quando um menu abre */}
+          <span aria-hidden="true" className="header-surface" style={{ "--panel-h": `${panelH}px` } as React.CSSProperties} />
+
+          <div className="relative z-1 flex h-[60px] items-center justify-between gap-5 max-[560px]:gap-2">
+            <a
+              href="#top"
+              aria-label={nav.brandLabel}
+              onClick={() => {
+                close();
+                closeMega();
+              }}
+              className="flex shrink-0 items-center gap-2.5 font-display text-[20px] font-semibold tracking-[-0.04em] no-underline"
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blue">
+                <LogoMark size={20} />
+              </span>
+              nette
+            </a>
+
+            <nav aria-label="Seções" className="max-[1180px]:hidden">
+              <ul className="m-0 flex list-none items-center gap-1 p-0 text-[14.5px] font-medium text-ink-2">
+                {nav.mega.map((m) => (
+                  <li key={m.key}>
+                    <button
+                      ref={(el) => {
+                        triggers.current[m.key] = el;
+                      }}
+                      type="button"
+                      aria-expanded={mega === m.key}
+                      aria-controls={`mega-${m.key}`}
+                      onPointerEnter={(e) => {
+                        if (e.pointerType !== "mouse") return;
+                        cancelClose();
+                        setMega(m.key);
+                      }}
+                      onClick={(e) => {
+                        // mouse: o hover já abriu, o clique só mantém; teclado e toque alternam
+                        const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
+                        setMega((cur) => (mouse ? m.key : cur === m.key ? null : m.key));
+                      }}
+                      className="mega-trigger inline-flex items-center gap-1.5 rounded-full border-0 bg-transparent px-3.5 py-2 font-medium text-inherit transition-colors duration-160 ease-[ease] hover-fine:text-ink aria-expanded:bg-ink/6 aria-expanded:text-ink"
+                    >
+                      {m.label}
+                      <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" className="mega-chevron">
+                        <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </button>
+                  </li>
+                ))}
+                {nav.direct.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} onPointerEnter={(e) => e.pointerType === "mouse" && scheduleClose()} className={`block rounded-full px-3.5 py-2 ${link}`}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="flex items-center gap-2 max-[560px]:gap-1.5 max-[360px]:gap-1">
+              <ThemeToggle />
+              <OrderButton className="btn px-[18px] py-2.5 text-[14px] max-[360px]:px-3 max-[360px]:text-[13px]">
+                {nav.cta} <ArrowRight className="max-[400px]:hidden" />
+              </OrderButton>
+              <button
+                ref={toggleRef}
+                type="button"
+                aria-expanded={menu}
+                aria-controls="mobile-menu"
+                aria-label={menu ? nav.menu.close : nav.menu.open}
+                onClick={() => setMenu((m) => !m)}
+                className="menu-toggle grid size-10 shrink-0 place-items-center rounded-full border-0 bg-transparent text-ink active:scale-95 min-[1181px]:hidden"
+              >
+                <span aria-hidden="true" className="relative block h-3 w-[22px]">
+                  <i className="menu-line top-0 w-[22px]" />
+                  <i className="menu-line bottom-0 w-[14px]" />
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* painéis do mega menu: sobrepostos sob a barra, um visível por vez */}
+          <div className="absolute inset-x-0 top-[60px] z-1 max-[1180px]:hidden">
+            {nav.mega.map((m) => {
+              const on = mega === m.key;
+              return (
+                <div
+                  key={m.key}
+                  id={`mega-${m.key}`}
+                  ref={(el) => {
+                    panels.current[m.key] = el;
+                  }}
+                  className="mega-panel absolute inset-x-0 top-0"
+                  data-active={on || undefined}
+                  inert={!on}
+                  aria-hidden={!on}
+                >
+                  <div className="grid grid-cols-[1fr_300px] gap-6 pt-6">
+                    <div>
+                      <p className="m-0 mb-4 font-body text-[11.5px] font-semibold tracking-[0.14em] text-ink-3 uppercase">{m.eyebrow}</p>
+                      <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-1 p-0">
+                        {m.items.map((it) => (
+                          <li key={it.title}>
+                            <a
+                              href={it.href}
+                              onClick={megaLink(it.href)}
+                              className="group flex items-start gap-3.5 rounded-2xl p-3 no-underline transition-colors duration-160 ease-[ease] hover-fine:bg-ink/4"
+                            >
+                              <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-bg text-ink-2 transition-colors duration-160 ease-[ease] group-hover-fine:text-ink">
+                                <MegaIcon name={it.icon} />
+                              </span>
+                              <span>
+                                <b className="block font-display text-[16px] font-medium text-ink">{it.title}</b>
+                                <span className="mt-0.5 block text-[13.5px] text-ink-2">{it.text}</span>
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <a
+                      href={m.feature.link.href}
+                      onClick={megaLink(m.feature.link.href)}
+                      className="group flex flex-col overflow-hidden rounded-[20px] border border-line bg-bg no-underline"
+                    >
+                      <span className="relative grid h-[150px] place-items-center overflow-hidden bg-blue/45">
+                        <Image
+                          {...m.feature.image}
+                          sizes="200px"
+                          className="h-[86%] w-auto object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,.16)] transition-transform duration-500 ease-[var(--ease-out)] group-hover-fine:scale-[1.04]"
+                        />
+                      </span>
+                      <span className="flex flex-1 flex-col p-4">
+                        <b className="font-display text-[17px] font-medium text-ink">{m.feature.title}</b>
+                        <span className="mt-0.5 text-[13.5px] text-ink-2">{m.feature.text}</span>
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink">
+                          {m.feature.link.label}
+                          <ArrowRight className="transition-transform duration-300 ease-[var(--ease-out)] group-hover-fine:translate-x-0.5" />
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-line py-3.5 text-[13.5px] text-ink-2">
+                    <p className="m-0">
+                      <b className="font-semibold text-ink">{m.strip.lead}</b> {m.strip.text}
+                    </p>
+                    <div className="flex items-center gap-5">
+                      {m.strip.link.href === "whatsapp" ? (
+                        <a href={contact.whatsappUrl} target="_blank" rel="noopener" className={`font-semibold text-ink-2 ${link}`}>
+                          {m.strip.link.label}
+                        </a>
+                      ) : (
+                        <a href={m.strip.link.href} onClick={megaLink(m.strip.link.href)} className={`font-semibold text-ink-2 ${link}`}>
+                          {m.strip.link.label}
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          closeMega();
+                          openOrder("preset" in m.strip ? m.strip.preset : undefined);
+                        }}
+                        className="inline-flex items-center gap-1.5 border-0 bg-transparent p-0 font-semibold text-blue-ink transition-colors duration-160 ease-[ease] hover-fine:text-ink"
+                      >
+                        {m.strip.cta} <ArrowRight />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
 
       {/* painel do menu (celular/tablet); fora do header porque o header usa transform */}
       <div
@@ -105,7 +304,7 @@ export function Nav() {
         inert={!menu}
         onClick={(e) => e.target === e.currentTarget && close()}
       >
-        <div className="mobile-menu-panel wrap glass-menu mt-[92px] max-h-[calc(100dvh-108px)] overflow-y-auto rounded-[28px] p-3" data-lenis-prevent>
+        <div className="mobile-menu-panel wrap glass-menu mt-[80px] max-h-[calc(100dvh-96px)] overflow-y-auto rounded-[28px] p-3" data-lenis-prevent>
           <nav aria-label={nav.menu.label}>
             <ul className="m-0 grid list-none gap-0.5 p-0 min-[700px]:grid-cols-2">
               {nav.links.map((l, i) => (
@@ -117,7 +316,7 @@ export function Nav() {
                       e.preventDefault();
                       e.stopPropagation();
                       close();
-                      requestAnimationFrame(() => requestAnimationFrame(() => scrollToHash(l.href)));
+                      goTo(l.href);
                     }}
                     className="flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-[22px] font-medium tracking-[-0.02em] no-underline transition-[background] duration-160 ease-[ease] active:bg-ink/6 hover-fine:bg-ink/5"
                   >

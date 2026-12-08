@@ -24,7 +24,6 @@ export function Subscription() {
     <section id="assinatura" className="sec border-y border-line bg-card">
       <div className="wrap grid grid-cols-2 items-center gap-14 max-[900px]:grid-cols-1 max-[900px]:gap-9">
         <Reveal className="glass group relative aspect-[4/5] overflow-hidden rounded-[28px]">
-          <span aria-hidden="true" className="liquid-glow" />
           <span className="absolute top-4 left-4 z-3 rounded-full bg-paper/80 px-3 py-1.5 text-[12px] font-semibold text-graphite">{subscription.tag}</span>
           {subscription.images.map((img, i) => {
             const s = slots[i];

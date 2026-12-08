@@ -7,7 +7,7 @@ import { SecHead } from "./SecHead";
 
 /**
  * Arranjos permanentes: flores realistas (artificiais) × flores secas, lado a lado.
- * Cada lado tem um painel liquid glass com dois arranjos recortados (PNG) flutuando.
+ * Cada lado tem um card de vidro com dois arranjos recortados (PNG).
  */
 export function Arrangements() {
   return (
@@ -18,7 +18,6 @@ export function Arrangements() {
           {arrangements.kinds.map((k, i) => (
             <Reveal key={k.key} i={i} as="article" className="flex flex-col">
               <div className="glass group relative flex h-[340px] items-center justify-center gap-[7%] overflow-hidden rounded-[28px] px-[8%] py-14 max-[560px]:h-[270px] max-[560px]:py-12">
-                <span aria-hidden="true" className="liquid-glow inset-[14%_12%]!" data-tone={k.key} />
                 <span className="absolute top-4 left-4 z-3 rounded-full bg-paper/80 px-3 py-1.5 text-[12px] font-semibold text-graphite">
                   {k.tag}
                 </span>

@@ -46,7 +46,7 @@ export function ThemeToggle() {
       }}
       aria-label={theme ? nav.themeLabel[next] : nav.themeLabel.toggle}
       title={theme ? nav.themeLabel[next] : nav.themeLabel.toggle}
-      className="theme-toggle relative grid size-11 shrink-0 max-[560px]:size-10 place-items-center rounded-full border-[1.5px] border-line bg-transparent text-ink transition-[transform,border-color] duration-160 ease-out active:scale-95 hover-fine:border-ink"
+      className="theme-toggle relative grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-line bg-transparent text-ink transition-[transform,border-color] duration-160 ease-out active:scale-95 hover-fine:border-ink"
     >
       {/* lua: aparece no tema claro (vai para o escuro) */}
       <svg className="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -35,7 +35,6 @@ export function Payment() {
           <div
             className="glass relative flex h-[260px] items-end justify-center overflow-hidden rounded-[22px]"
           >
-            <span aria-hidden="true" className="liquid-glow" />
             <Image {...payment.image} sizes="140px" className="relative z-1 h-[92%] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,.2)]" />
           </div>
           {payment.tiles.map((t) => (
