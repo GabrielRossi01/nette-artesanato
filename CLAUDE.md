@@ -18,7 +18,7 @@ Site institucional de página única da **Nette Artesanato** (Josinete De Olivei
 - **Formulário de pedido**: sem backend; gera a mensagem e abre `wa.me/5511984018083?text=` e `ig.me/m/nette_artesanato`.
 - **Instagram**: fase 2. Route Handler `/api/instagram` com Instagram Graph API (token em env `IG_ACCESS_TOKEN`) e `revalidate: 3600`. Até lá, grade estática.
 - **Deploy**: Vercel, projeto ligado ao repositório GitHub. Domínio sugerido: `netteartesanato.com.br` (verificar disponibilidade no Registro.br).
-- **SEO**: `metadata` com título/descrição em pt-BR, Open Graph com `public/og.jpg`, `sitemap.xml`, `robots.txt`, JSON-LD `LocalBusiness` com o catálogo de serviços (sem preços).
+- **SEO**: tudo gerado de `content/site.ts` (título, descrição, palavras-chave, FAQ, coleções). URL pública em `lib/site-url.ts` (`NEXT_PUBLIC_SITE_URL` ou o domínio de produção da Vercel), usada por canonical, Open Graph, `sitemap.xml` (com imagens e data do deploy), `robots.txt` e JSON-LD (`WebSite`, `WebPage`, `Florist`, `FAQPage`; sem preços). Verificação do Search Console/Bing por variáveis de ambiente (ver README).
 - **Qualidade**: Lighthouse ≥ 95 em Performance/Acessibilidade; sem CLS (reservar tamanho das imagens); `aria-*` como no protótipo.
 
 ## Estrutura sugerida
@@ -38,7 +38,7 @@ public/img/           # copiar de prototipo/img
 ```
 
 ## Ordem das seções (igual ao protótipo)
-Nav → Hero (guirlanda interativa) → Faixa de épocas → Coleções → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e comodato → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Conservação → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
+Nav → Hero (guirlanda interativa) → Faixa de épocas → Coleções → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e comodato → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Cuidados → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
 
 ## Regras de motion (Emil Kowalski)
 - Só `transform` e `opacity`; ease-out forte `cubic-bezier(0.23,1,0.32,1)` para entradas; nunca `ease-in`.

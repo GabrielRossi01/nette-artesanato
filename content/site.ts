@@ -23,10 +23,29 @@ export const site = {
   shortName: "nette",
   owner: "Josinete De Oliveira Rossi",
   ownerRole: "designer e artista floral",
-  url: "https://netteartesanato.com.br",
-  title: "Nette Artesanato",
+  title: "Nette Artesanato | Guirlandas e arranjos de flores em São Paulo",
   description:
-    "Nette Artesanato: peças feitas à mão para cada época do ano. Natal, Páscoa, Festa Junina e datas especiais. Encomendas pelo direct.",
+    "Guirlandas de Natal, arranjos de flores frescas, realistas e secas e assinatura floral, feitos à mão em São Paulo desde 2012. Peça seu orçamento pelo WhatsApp.",
+  /** termos que as pessoas buscam; manter alinhado com o conteúdo (sem os termos removidos a pedido da cliente) */
+  keywords: [
+    "Nette Artesanato",
+    "guirlanda de Natal",
+    "guirlanda artesanal",
+    "guirlanda de porta",
+    "arranjos de flores São Paulo",
+    "arranjo de flores secas",
+    "flores realistas",
+    "flores artificiais realistas",
+    "assinatura de flores",
+    "assinatura floral São Paulo",
+    "flores frescas para empresas",
+    "decoração de Páscoa",
+    "decoração de Festa Junina",
+    "Dia das Mães",
+    "artesanato feito à mão",
+  ],
+  foundingYear: "2012",
+  phoneE164: "+5511984018083",
   motto: "Personalizando os seus sonhos.",
 } as const;
 
@@ -38,7 +57,7 @@ export const nav = {
     { href: "#assinatura", label: "Assinatura floral" },
     { href: "#calendario", label: "Prazos" },
     { href: "#galeria", label: "Galeria" },
-    { href: "#conservacao", label: "Cuidados" },
+    { href: "#cuidados", label: "Cuidados" },
     { href: "#sobre", label: "Sobre" },
     { href: "#faq", label: "Perguntas" },
   ],
@@ -315,7 +334,7 @@ export const payment = {
   careTile: {
     title: "Para durar mais",
     before: "As flores de corte pedem cuidados simples no dia a dia. Reunimos todos em ",
-    link: { label: "Cuidados com as flores", href: "#conservacao" },
+    link: { label: "Cuidados com as flores", href: "#cuidados" },
     after: ".",
   },
 } as const;
@@ -474,7 +493,7 @@ export const gallery = {
 } as const;
 
 export const care = {
-  eyebrow: "Conservação",
+  eyebrow: "Cuidados",
   title: "Flores duram mais com *pequenos* hábitos.",
   lead: "As flores naturais são delicadas. Com alguns cuidados simples no dia a dia, os arranjos ficam elegantes e frescos por mais tempo.",
   items: [
@@ -482,32 +501,32 @@ export const care = {
       k: "01",
       title: "O lugar faz diferença",
       text: "O ideal é manter as flores em ambientes secos, cobertos, frescos e naturalmente arejados. Evite a exposição direta ao sol e também locais abafados ou com pouca circulação de ar.",
-      image: { src: "/img/care-local.jpg", alt: "Arranjo de flores brancas em uma sala clara", width: 600, height: 600 },
+      scene: "lugar",
     },
     {
       k: "02",
       title: "Longe do ar-condicionado",
       text: "O ar-condicionado reduz a umidade do ambiente e acelera a desidratação das flores. Sempre que possível, evite posicionar os arranjos sob o fluxo direto do ar-condicionado, de ventiladores ou de correntes de vento intensas.",
-      image: { src: "/img/care-corte.jpg", alt: "Controle de ar-condicionado", width: 600, height: 600 },
+      scene: "ar",
     },
     {
       k: "03",
       title: "Corte os caules a cada dois dias",
       text: "Para ajudar na absorção da água, corte cerca de 1 cm da ponta dos caules a cada dois dias, sempre na diagonal. É um gesto simples que mantém as flores hidratadas e com aparência fresca por mais tempo.",
-      image: { src: "/img/care-ar.jpg", alt: "Cortando a ponta dos caules", width: 600, height: 600 },
+      scene: "corte",
       tip: "1 cm · na diagonal · a cada 2 dias",
     },
     {
       k: "04",
       title: "Água limpa, vaso limpo",
       text: "As flores são sensíveis a bactérias e microrganismos. Use sempre água limpa, troque assim que ela ficar turva e higienize o vaso na troca para preservar a durabilidade das flores.",
-      image: { src: "/img/care-agua.jpg", alt: "Enchendo um vaso com água limpa", width: 600, height: 600 },
+      scene: "agua",
     },
     {
       k: "05",
       title: "Retire o que já passou",
       text: "Quando necessário, retire flores ou pétalas que já perderam a beleza, preservando apenas as mais frescas e saudáveis. Assim o arranjo continua harmonioso e bonito por muito mais tempo.",
-      image: { src: "/img/care-petalas.jpg", alt: "Retirando flores murchas de um arranjo", width: 600, height: 600 },
+      scene: "petalas",
     },
   ],
   crafts: {
@@ -620,39 +639,24 @@ export const instagram = {
 
 export const footer = {
   brandLabel: "Nette Artesanato",
-  about:
-    "Nette Artesanato. Peças feitas à mão para cada época do ano e assinaturas de flores frescas, criadas por Josinete De Oliveira Rossi, designer e artista floral, em São Paulo.",
+  about: "Peças feitas à mão para cada época do ano, arranjos e assinatura de flores frescas em São Paulo.",
   motto: "Personalizando os seus sonhos.",
   navTitle: "Navegar",
   navLinks: [
     { href: "#colecoes", label: "Coleções" },
-    { href: "#destaque", label: "Em destaque" },
-    { href: "#arranjos", label: "Flores realistas e secas" },
+    { href: "#arranjos", label: "Arranjos" },
     { href: "#assinatura", label: "Assinatura floral" },
-    { href: "#planos", label: "Orçamento da assinatura" },
-    { href: "#calendario", label: "Prazos de encomenda" },
+    { href: "#calendario", label: "Prazos" },
     { href: "#galeria", label: "Galeria" },
-    { href: "#conservacao", label: "Cuidados" },
-    { href: "#sobre", label: "Sobre a Nette" },
+    { href: "#cuidados", label: "Cuidados" },
+    { href: "#sobre", label: "Sobre" },
     { href: "#faq", label: "Perguntas" },
   ],
   contactTitle: "Contato",
-  workshop: { title: "Atendimento em", lines: ["São Paulo, SP", "Entrega ou retirada combinada"] },
-  hours: { title: "Atendimento", lines: ["Pelo direct e WhatsApp,", "resposta no mesmo dia"] },
-  ordersTitle: "Encomendas e pagamento",
-  orders: {
-    payment: { title: "Pix ou transferência", text: "50% na confirmação, 50% na entrega" },
-    delivery: {
-      title: "Entrega",
-      text: "Apenas em São Paulo, com frete grátis para assinaturas; não fazemos envio pelos Correios",
-    },
-    deadlines: { title: "Prazos", before: "Peças por encomenda, por ordem de chegada; veja o ", link: { label: "calendário", href: "#calendario" } },
-    vases: { title: "Vasos da assinatura", text: "Em comodato, tamanhos M e G; devolução no fim do contrato" },
-  },
+  area: { title: "São Paulo, SP", text: "Entrega ou retirada combinada" },
+  payment: { title: "Pix ou transferência", text: "50% na confirmação, 50% na entrega" },
   copyright: "© 2026 Nette Artesanato · ",
   owner: "Josinete De Oliveira Rossi",
-  madeIn: "Feito à mão em São Paulo",
-  backToTop: "Voltar ao topo ↑",
 } as const;
 
 /** diálogo de pedido em 3 passos (+ revisão) */

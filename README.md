@@ -42,10 +42,30 @@ O projeto já tem `vercel.json`. Com o repositório no GitHub:
 1. Vercel → **Add New… → Project** → importe o repositório. Framework: Next.js (detectado), sem variáveis de ambiente.
 2. Cada push na `main` publica; PRs ganham preview.
 3. Domínio: **Settings → Domains** → `netteartesanato.com.br` (verificar disponibilidade no Registro.br e apontar o DNS
-   conforme a Vercel indicar). Se o domínio final for outro, troque `site.url` em `content/site.ts` (usado no
-   canonical, Open Graph, sitemap e JSON-LD).
+   conforme a Vercel indicar). Não precisa mexer no código: o endereço do site vem do domínio de produção da
+   Vercel no build (`lib/site-url.ts`). Para forçar outro, defina `NEXT_PUBLIC_SITE_URL` nas variáveis da Vercel.
 
 Sem GitHub, dá para publicar direto da pasta: `npx vercel` (preview) e `npx vercel --prod`.
+
+## SEO
+
+O que o Google lê é gerado de `content/site.ts` a cada deploy: título, descrição e palavras-chave (`site`),
+dados estruturados (`components/JsonLd.tsx`: negócio do tipo Florist, coleções e arranjos como serviços,
+perguntas frequentes) e `sitemap.xml` com as imagens da galeria. Editou o conteúdo, o SEO acompanha.
+
+Para o site aparecer e melhorar nas buscas (uma vez, com a conta Google da Nette):
+
+1. **Google Search Console** (search.google.com/search-console) → Adicionar propriedade → *Prefixo do URL* com o
+   endereço do site → método **Tag HTML**. Copie só o código do `content="..."` e crie na Vercel
+   (Settings → Environment Variables) `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` com ele; faça um redeploy e clique
+   em Verificar. Depois, em *Sitemaps*, envie `sitemap.xml`.
+2. **Bing Webmaster Tools** (opcional): pode importar direto do Search Console, ou usar a tag e a variável
+   `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
+3. **Perfil da Empresa no Google** (business.google.com): é o que mais pesa em buscas locais como
+   "guirlanda de Natal São Paulo". Cadastre como negócio que atende na região (sem endereço público), com o link
+   do site, o WhatsApp e fotos reais.
+4. Com o tempo: o Search Console mostra por quais termos as pessoas chegam; vale trazer esses termos para os
+   textos e para `site.keywords`.
 
 ## Fase 2: Instagram
 
