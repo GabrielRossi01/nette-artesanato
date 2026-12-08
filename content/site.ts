@@ -76,7 +76,7 @@ export const nav = {
         { icon: "personalizados", title: "Personalizados", text: "Do jeito que você imaginar", href: "#colecoes" },
       ],
       feature: {
-        image: { src: "/img/guirlanda-natal.png", alt: "Guirlanda de Natal com laço xadrez", width: 720, height: 782 },
+        image: { src: "/img/guirlanda-natal-menu.webp", alt: "Guirlanda de Natal com laço xadrez", width: 221, height: 240 },
         title: "Guirlanda de Natal",
         text: "43 × 50 cm, feita à mão",
         link: { label: "Ver a peça", href: "#destaque" },
@@ -101,7 +101,7 @@ export const nav = {
         { icon: "cuidados", title: "Cuidados", text: "Flores frescas por mais tempo", href: "#cuidados" },
       ],
       feature: {
-        image: { src: "/img/arranjo-gloriosa.png", alt: "Gloriosas vermelhas em vaso de vidro alto", width: 450, height: 800 },
+        image: { src: "/img/arranjo-gloriosa-menu.webp", alt: "Gloriosas vermelhas em vaso de vidro alto", width: 198, height: 240 },
         title: "Flores frescas",
         text: "Com hora marcada, em casa ou na empresa",
         link: { label: "Ver a assinatura", href: "#assinatura" },

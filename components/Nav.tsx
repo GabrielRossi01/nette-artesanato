@@ -27,6 +27,9 @@ export function Nav() {
   const [menu, setMenu] = useState(false);
   const [mega, setMega] = useState<MegaKey | null>(null);
   const [panelH, setPanelH] = useState(0);
+  // fotos do menu: só baixam quando o mouse/foco chega na navegação (no celular nunca)
+  const [armed, setArmed] = useState(false);
+  const arm = () => setArmed(true);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const shellRef = useRef<HTMLDivElement>(null);
   const panels = useRef<Partial<Record<MegaKey, HTMLDivElement | null>>>({});
@@ -139,7 +142,7 @@ export function Nav() {
               nette
             </a>
 
-            <nav aria-label="Seções" className="max-[1180px]:hidden">
+            <nav aria-label="Seções" className="max-[1180px]:hidden" onPointerEnter={arm} onFocus={arm}>
               <ul className="m-0 flex list-none items-center gap-1 p-0 text-[14.5px] font-medium text-ink-2">
                 {nav.mega.map((m) => (
                   <li key={m.key}>
@@ -217,52 +220,56 @@ export function Nav() {
                   inert={!on}
                   aria-hidden={!on}
                 >
-                  <div className="grid grid-cols-[1fr_300px] gap-6 pt-6">
+                  <div className="grid grid-cols-[1fr_320px] items-start gap-5 pt-4">
                     <div>
-                      <p className="m-0 mb-4 font-body text-[11.5px] font-semibold tracking-[0.14em] text-ink-3 uppercase">{m.eyebrow}</p>
-                      <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-1 p-0">
+                      <p className="m-0 mb-2 pl-2.5 font-body text-[11px] font-semibold tracking-[0.14em] text-ink-3 uppercase">{m.eyebrow}</p>
+                      <ul className="m-0 grid list-none grid-cols-3 gap-x-2 gap-y-0.5 p-0">
                         {m.items.map((it) => (
                           <li key={it.title}>
                             <a
                               href={it.href}
                               onClick={megaLink(it.href)}
-                              className="group flex items-start gap-3.5 rounded-2xl p-3 no-underline transition-colors duration-160 ease-[ease] hover-fine:bg-ink/4"
+                              className="group flex items-start gap-3 rounded-xl px-2.5 py-2 no-underline transition-colors duration-160 ease-[ease] hover-fine:bg-ink/4"
                             >
-                              <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-bg text-ink-2 transition-colors duration-160 ease-[ease] group-hover-fine:text-ink">
+                              <span className="grid size-9 shrink-0 place-items-center rounded-[10px] border border-line bg-bg text-ink-2 transition-colors duration-160 ease-[ease] group-hover-fine:text-ink">
                                 <MegaIcon name={it.icon} />
                               </span>
-                              <span>
-                                <b className="block font-display text-[16px] font-medium text-ink">{it.title}</b>
-                                <span className="mt-0.5 block text-[13.5px] text-ink-2">{it.text}</span>
+                              <span className="min-w-0">
+                                <b className="block font-display text-[15px] leading-tight font-medium text-ink">{it.title}</b>
+                                <span className="mt-0.5 block text-[12.5px] leading-snug text-ink-2">{it.text}</span>
                               </span>
                             </a>
                           </li>
                         ))}
                       </ul>
                     </div>
+                    {/* destaque em card de vidro: foto ao lado do texto */}
                     <a
                       href={m.feature.link.href}
                       onClick={megaLink(m.feature.link.href)}
-                      className="group flex flex-col overflow-hidden rounded-[20px] border border-line bg-bg no-underline"
+                      className="glass group grid h-full grid-cols-[110px_1fr] items-center overflow-hidden rounded-[18px] no-underline"
                     >
-                      <span className="relative grid h-[150px] place-items-center overflow-hidden bg-blue/45">
+                      <span className="grid h-full place-items-center p-2.5">
+                        {armed && (
                         <Image
                           {...m.feature.image}
-                          sizes="200px"
-                          className="h-[86%] w-auto object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,.16)] transition-transform duration-500 ease-[var(--ease-out)] group-hover-fine:scale-[1.04]"
+                          loading="eager"
+                          sizes="110px"
+                          className="h-[104px] w-auto max-w-full object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,.16)] transition-transform duration-500 ease-[var(--ease-out)] group-hover-fine:scale-[1.05]"
                         />
+                        )}
                       </span>
-                      <span className="flex flex-1 flex-col p-4">
-                        <b className="font-display text-[17px] font-medium text-ink">{m.feature.title}</b>
-                        <span className="mt-0.5 text-[13.5px] text-ink-2">{m.feature.text}</span>
-                        <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink">
+                      <span className="flex flex-col py-3 pr-4">
+                        <b className="font-display text-[16px] font-medium text-ink">{m.feature.title}</b>
+                        <span className="mt-0.5 text-[12.5px] leading-snug text-ink-2">{m.feature.text}</span>
+                        <span className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
                           {m.feature.link.label}
                           <ArrowRight className="transition-transform duration-300 ease-[var(--ease-out)] group-hover-fine:translate-x-0.5" />
                         </span>
                       </span>
                     </a>
                   </div>
-                  <div className="mt-5 flex items-center justify-between gap-4 border-t border-line py-3.5 text-[13.5px] text-ink-2">
+                  <div className="mt-3 flex items-center justify-between gap-4 border-t border-line py-3 text-[13px] text-ink-2">
                     <p className="m-0">
                       <b className="font-semibold text-ink">{m.strip.lead}</b> {m.strip.text}
                     </p>
