@@ -15,7 +15,8 @@ import { access, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const TOKEN = process.env.IG_ACCESS_TOKEN?.trim();
+// tira espaços, quebras de linha e aspas que às vezes vêm junto ao colar o token no secret
+const TOKEN = (process.env.IG_ACCESS_TOKEN || "").replace(/\s+/g, "").replace(/^["']+|["']+$/g, "");
 const COUNT = Number(process.env.IG_POSTS || 6);
 const VERSION = process.env.IG_API_VERSION || "v27.0";
 const BASE = (process.env.IG_API_BASE || "https://graph.instagram.com").replace(/\/$/, "");
@@ -28,6 +29,21 @@ if (!TOKEN) {
   process.exit(1);
 }
 
+/**
+ * Diagnóstico do formato do token sem revelar nada dele (só tamanho e tipo).
+ * Tokens da Instagram API with Instagram Login começam com "IG"; os do Facebook, com "EAA".
+ */
+function tokenHint(t) {
+  const size = `o token salvo tem ${t.length} caracteres`;
+  if (/^EAA/.test(t)) return `${size} e é um token do Facebook (começa com EAA). Gere o token em Instagram → Configuração da API com login do Instagram → Gerar token: ele começa com IG.`;
+  if (/^\d+$/.test(t)) return `${size} e só tem números: parece o ID do app ou da conta, não o token. Copie o token gerado em Instagram → Configuração da API com login do Instagram → Gerar token.`;
+  if (/^[0-9a-f]{32}$/i.test(t)) return `${size} e parece a chave secreta do app (App Secret) ou o Client token, não o token de acesso.`;
+  if (/[^A-Za-z0-9_\-|.]/.test(t)) return `${size} e contém caracteres que um token não tem: provavelmente foi copiado com texto a mais.`;
+  if (!/^IG/.test(t)) return `${size} e não começa com IG, como os tokens do Instagram: confira se copiou o valor certo.`;
+  if (t.length < 100) return `${size}, o que é curto demais para um token do Instagram: provavelmente foi copiado pela metade.`;
+  return `${size} e começa com IG (formato esperado): se o erro persistir, gere um token novo e troque o secret.`;
+}
+
 /** GET na API; erros mostram só a mensagem da Meta, nunca a URL (que contém o token) */
 async function api(pathname, params) {
   const url = new URL(`${BASE}/${VERSION}${pathname}`);
@@ -37,7 +53,9 @@ async function api(pathname, params) {
   const body = await res.json().catch(() => ({}));
   if (!res.ok || body.error) {
     const e = body.error || {};
-    throw new Error(`API do Instagram respondeu ${res.status}${e.code ? ` (código ${e.code})` : ""}: ${e.message || "sem detalhes"}`);
+    const hint = e.code === 190 ? `\nDiagnóstico: ${tokenHint(TOKEN)}` : "";
+    console.error(`fetch-instagram: a API do Instagram respondeu ${res.status}${e.code ? ` (código ${e.code})` : ""}: ${e.message || "sem detalhes"}${hint}`);
+    process.exit(1);
   }
   return body;
 }

@@ -43,6 +43,10 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
         run: |
+          # tira espaços, quebras de linha e aspas coladas junto com o token
+          IG_ACCESS_TOKEN=$(printf %s "$IG_ACCESS_TOKEN" | tr -d "[:space:]\"'")
+          export IG_ACCESS_TOKEN
+          [ -n "$IG_ACCESS_TOKEN" ] && echo "::add-mask::$IG_ACCESS_TOKEN"
           if [ -z "$IG_ACCESS_TOKEN" ]; then echo "::error::Secret IG_ACCESS_TOKEN não definido."; exit 1; fi
           # a Meta só renova tokens com mais de 24 h; se falhar, segue com o token atual
           RESP=$(curl -sS --get "https://graph.instagram.com/refresh_access_token" \
