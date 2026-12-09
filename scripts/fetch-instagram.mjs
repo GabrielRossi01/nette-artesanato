@@ -79,9 +79,11 @@ async function viaFacebook() {
   const IGF = "instagram_business_account{id,username}";
   let ig = null;
   // token de Página: a própria Página aponta para a conta do Instagram
+  // (em token de usuário esse campo não existe e a Meta responde código 100: aí segue para as Páginas)
   const self = await call(FB_BASE, "/me", { fields: `id,${IGF}` });
-  if (self.error) return { error: self.error, notes };
-  if (self.body.instagram_business_account) ig = self.body.instagram_business_account;
+  if (self.error && self.error.code !== 100) return { error: self.error, notes };
+  if (self.body?.instagram_business_account) ig = self.body.instagram_business_account;
+  if (self.error) notes.push("o token é de usuário do Facebook (não de Página)");
   // token de usuário: procura nas Páginas que ele administra
   if (!ig) {
     const pages = await call(FB_BASE, "/me/accounts", { fields: `name,${IGF}`, limit: "100" });
