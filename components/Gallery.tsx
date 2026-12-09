@@ -12,11 +12,8 @@ import { SecHead } from "./SecHead";
 const toneBg: Record<Tone, string> = { blue: "bg-blue", rose: "bg-rose", sage: "bg-sage", sand: "bg-sand" };
 type Item = (typeof gallery.items)[number];
 
-/** proporção da moldura no mosaico: fotos usam a própria; recortes ganham moldura vertical (ou larga, se a peça for larga) */
-function frameAspect(it: Item) {
-  if (it.fit === "cover") return `${it.image.width} / ${it.image.height}`;
-  return it.image.width / it.image.height > 1.6 ? "4 / 3" : "4 / 5";
-}
+/** peças largas (deitadas) podem ocupar mais da largura da moldura, para não ficarem miúdas no card vertical */
+const isWide = (it: Item) => it.image.width / it.image.height > 1.3;
 
 function Picture({ it, sizes, big = false }: { it: Item; sizes: string; big?: boolean }) {
   return it.fit === "cover" ? (
@@ -25,13 +22,13 @@ function Picture({ it, sizes, big = false }: { it: Item; sizes: string; big?: bo
     <Image
       {...it.image}
       sizes={sizes}
-      className={`relative z-1 object-contain drop-shadow-[0_16px_20px_rgba(0,0,0,.18)] ${big ? "h-auto max-h-[56dvh] w-auto max-w-full" : "max-h-[84%] max-w-[78%]"}`}
+      className={`relative z-1 object-contain drop-shadow-[0_16px_20px_rgba(0,0,0,.18)] ${big ? "h-auto max-h-[56dvh] w-auto max-w-full" : isWide(it) ? "max-h-[80%] max-w-[86%]" : "max-h-[84%] max-w-[78%]"}`}
     />
   );
 }
 
 /**
- * Galeria: filtros com contagem, mosaico (colunas) e visualização ampliada com setas, teclado e arrasto.
+ * Galeria: filtros com contagem, grade em linhas (cards iguais, mesma altura por linha) e visualização ampliada com setas, teclado e arrasto.
  * Filtros sem fotos mostram um aviso com chamada para encomendar.
  */
 export function Gallery() {
@@ -76,21 +73,21 @@ export function Gallery() {
               <OrderButton className="btn">{gallery.empty.cta}</OrderButton>
             </div>
           ) : (
-            <ul key={filter} className="m-0 animate-pane-in list-none columns-4 gap-4 p-0 max-[1100px]:columns-3 max-[760px]:columns-2 max-[760px]:gap-3">
+            <ul key={filter} className="m-0 grid animate-pane-in list-none grid-cols-4 gap-4 p-0 max-[1100px]:grid-cols-3 max-[760px]:grid-cols-2 max-[760px]:gap-3">
               {list.map((it, k) => (
-                <li key={it.image.src} className="mb-4 break-inside-avoid max-[760px]:mb-3">
+                <li key={it.image.src} className="flex">
                   <button
                     type="button"
                     onClick={() => setOpen(k)}
                     aria-label={`${gallery.viewer.open}: ${it.label}`}
-                    className="glass group relative block w-full overflow-hidden rounded-[24px] p-2 text-left transition-transform duration-160 ease-out active:scale-[0.98] max-[760px]:rounded-[20px] max-[760px]:p-1.5"
+                    className="glass group relative flex w-full flex-col overflow-hidden rounded-[24px] p-2 text-left transition-transform duration-160 ease-out active:scale-[0.98] max-[760px]:rounded-[20px] max-[760px]:p-1.5"
                   >
-                    <span className={`relative grid place-items-center overflow-hidden rounded-[17px] max-[760px]:rounded-[15px] ${it.fit === "cover" ? "z-3" : ""}`} style={{ aspectRatio: frameAspect(it) }}>
+                    <span className={`relative grid place-items-center overflow-hidden rounded-[17px] max-[760px]:rounded-[15px] ${it.fit === "cover" ? "z-3" : ""}`} style={{ aspectRatio: "4 / 5" }}>
                       <span className="absolute inset-0 flex items-center justify-center transition-transform duration-700 ease-[var(--ease-out)] group-hover-fine:scale-[1.04]">
                         <Picture it={it} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 310px" />
                       </span>
                     </span>
-                    <span className="flex items-center justify-between gap-2 px-2 pt-2.5 pb-1.5 max-[760px]:px-1.5 max-[760px]:pt-2 max-[760px]:pb-1">
+                    <span className="flex flex-1 items-center justify-between gap-2 px-2 pt-2.5 pb-1.5 max-[760px]:px-1.5 max-[760px]:pt-2 max-[760px]:pb-1">
                       <span className="text-[13px] leading-tight font-semibold max-[760px]:text-[12px]">{it.label}</span>
                       <ArrowUpRight size={16} className="shrink-0 text-ink-3 transition-transform duration-300 ease-[var(--ease-out)] group-hover-fine:translate-x-0.5 group-hover-fine:-translate-y-0.5 group-hover-fine:text-ink max-[760px]:hidden" />
                     </span>
