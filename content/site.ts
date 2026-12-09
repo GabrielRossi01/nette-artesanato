@@ -646,7 +646,10 @@ export const instagram = {
   label: "Últimos posts no Instagram",
   eyebrow: "No Instagram",
   follow: `Seguir ${contact.instagramHandle}`,
-  /** grade estática até a fase 2 (/api/instagram) */
+  postLabel: "Ver post no Instagram",
+  videoLabel: "vídeo",
+  albumLabel: "álbum",
+  /** grade de reserva: só aparece enquanto content/instagram.json não tiver posts (ver scripts/fetch-instagram.mjs) */
   posts: [
     { image: { src: "/img/natal-card.jpg", alt: "Post: guirlanda de Natal", width: 1000, height: 1000 } },
     { image: { src: "/img/detalhe-laco.jpg", alt: "Post: detalhe do laço", width: 900, height: 900 } },

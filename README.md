@@ -67,8 +67,41 @@ Para o site aparecer e melhorar nas buscas (uma vez, com a conta Google da Nette
 4. Com o tempo: o Search Console mostra por quais termos as pessoas chegam; vale trazer esses termos para os
    textos e para `site.keywords`.
 
-## Fase 2: Instagram
+## Instagram (grade "No Instagram")
 
-A grade hoje é estática (`components/InstagramGrid.tsx`). O plano do `CLAUDE.md` (Route Handler `/api/instagram` com
-`revalidate: 3600`) exige servidor, o que não combina com `output: "export"`. Opções: tirar o export estático
-(a Vercel roda o Next normalmente) ou buscar os posts no build e republicar por um Deploy Hook agendado.
+Os posts vêm de `content/instagram.json` e das fotos `public/img/ig-<id>.jpg`. O GitHub Action
+`.github/workflows/instagram.yml` roda todo dia às 06:00 (Brasília): renova o token, roda
+`scripts/fetch-instagram.mjs` e, se houver post novo, faz commit e push; a Vercel publica em seguida.
+Sem posts salvos, o site mostra a grade fixa de `content/site.ts`. Se a API falhar, nada muda e o site fica com
+os últimos posts. Usa a **Instagram API with Instagram Login** (`graph.instagram.com`, versão `v27.0`), que não
+precisa de Página no Facebook.
+
+Configuração (uma vez), conforme a documentação da Meta for Developers
+(developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login):
+
+1. **Conta profissional e pública.** No app do Instagram, em @nette_artesanato: Configurações → Tipo de conta e
+   ferramentas → Mudar para conta profissional (Criador de conteúdo ou Empresa). A conta precisa ser pública.
+2. **Criar o app na Meta.** Em developers.facebook.com → Meus apps → **Criar app**. Em caso de uso, escolha
+   **Outro**; em tipo de app, **Empresa** (Business). Dê um nome (ex.: "Site Nette") e conclua.
+3. **Adicionar o Instagram ao app.** No painel do app, em *Adicionar produtos*, clique em **Configurar** no
+   **Instagram**. O menu passa a ter *Instagram → Configuração da API com login do Instagram* (API setup with
+   Instagram login).
+4. **Gerar o token.** Nessa tela, em *Gerar tokens de acesso*, clique em **Adicionar conta**, entre com
+   @nette_artesanato e aceite a permissão `instagram_business_basic`. Depois clique em **Gerar token** ao lado da
+   conta e copie o token. O token do painel já é de longa duração (60 dias) e o Action o renova sozinho.
+   O app pode ficar em modo de desenvolvimento: ele só lê a própria conta adicionada nele, sem App Review.
+5. **Secrets no GitHub.** No repositório: Settings → Secrets and variables → Actions → **New repository secret**:
+   - `IG_ACCESS_TOKEN`: o token do passo 4 (cole direto aqui; nunca em arquivos ou no chat).
+   - `GH_SECRETS_TOKEN`: um *fine-grained token* (github.com → Settings → Developer settings → Personal access
+     tokens → Fine-grained tokens → Generate new token), só deste repositório, com a permissão
+     **Secrets: Read and write**. O Action usa esse token apenas para guardar o token renovado do Instagram.
+   - `VERCEL_DEPLOY_HOOK` (opcional): só se o commit do robô não gerar deploy na Vercel.
+     Crie em Vercel → projeto → Settings → Git → Deploy Hooks (branch `main`).
+6. **Primeira execução.** Em Actions → *Instagram* → **Run workflow**. Em ~1 minuto ele faz o commit
+   "Atualiza posts do Instagram" e a Vercel publica. Depois disso, roda todo dia sozinho.
+
+Quando algo falha, o Action fica vermelho e o GitHub avisa por e-mail; o site continua no ar com os últimos posts.
+Erro com "código 190" = token inválido ou vencido: gere outro no passo 4 e troque o secret `IG_ACCESS_TOKEN`.
+
+Para testar no computador: `IG_ACCESS_TOKEN=... node scripts/fetch-instagram.mjs` (opcional: `IG_POSTS=6`).
+O token nunca é impresso pelo script. Nunca coloque o token em arquivos do repositório.

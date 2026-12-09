@@ -1,0 +1,93 @@
+# Atualiza a grade "No Instagram" com os últimos posts de @nette_artesanato.
+#
+# Todo dia às 06:00 (Brasília), ou à mão em Actions → "Instagram" → Run workflow:
+#   1. renova o token do Instagram (vale 60 dias) e guarda o novo no secret IG_ACCESS_TOKEN;
+#   2. baixa os últimos posts (scripts/fetch-instagram.mjs);
+#   3. se mudou algo, faz commit e push; a Vercel publica sozinha (ou via VERCEL_DEPLOY_HOOK, se definido).
+#
+# Secrets do repositório (Settings → Secrets and variables → Actions):
+#   IG_ACCESS_TOKEN      token gerado no painel da Meta (passo a passo no README)
+#   GH_SECRETS_TOKEN     token do GitHub com permissão "Secrets: read and write" neste repositório,
+#                        usado só para salvar o token renovado
+#   VERCEL_DEPLOY_HOOK   (opcional) URL de Deploy Hook da Vercel
+name: Instagram
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 09:00 UTC = 06:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Renovar o token e buscar os últimos posts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then echo "::error::Secret IG_ACCESS_TOKEN não definido."; exit 1; fi
+          # a Meta só renova tokens com mais de 24 h; se falhar, segue com o token atual
+          RESP=$(curl -sS --get "https://graph.instagram.com/refresh_access_token" \
+            --data-urlencode "grant_type=ig_refresh_token" \
+            --data-urlencode "access_token=$IG_ACCESS_TOKEN" || true)
+          NEW=$(echo "$RESP" | jq -r '.access_token // empty' 2>/dev/null || true)
+          if [ -n "$NEW" ]; then
+            echo "::add-mask::$NEW"
+            DAYS=$(echo "$RESP" | jq -r '(.expires_in // 0) / 86400 | floor')
+            echo "Token renovado (vale mais $DAYS dias)."
+            if [ "$NEW" != "$IG_ACCESS_TOKEN" ]; then
+              if [ -n "$GH_TOKEN" ]; then
+                gh secret set IG_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"
+                echo "Token novo salvo no secret IG_ACCESS_TOKEN."
+              else
+                echo "::warning::A Meta devolveu um token novo, mas GH_SECRETS_TOKEN não está definido para salvá-lo."
+              fi
+            fi
+            export IG_ACCESS_TOKEN="$NEW"
+          else
+            MSG=$(echo "$RESP" | jq -r '.error.message // "sem resposta"' 2>/dev/null || echo "sem resposta")
+            echo "::warning::Não renovou o token agora ($MSG). Seguindo com o token atual."
+          fi
+          node scripts/fetch-instagram.mjs
+
+      - name: Commit e push se houver posts novos
+        id: commit
+        run: |
+          git add content/instagram.json
+          git add -A public/img/ig-*.jpg 2>/dev/null || true
+          git add -u public/img
+          if git diff --cached --quiet; then
+            echo "Sem posts novos."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza posts do Instagram"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar na Vercel (Deploy Hook)
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK" > /dev/null && echo "Deploy disparado."; else echo "Sem VERCEL_DEPLOY_HOOK: a Vercel publica pelo push."; fi
