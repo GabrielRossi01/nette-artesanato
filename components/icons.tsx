@@ -49,30 +49,6 @@ export function Circle({ className }: P) {
   );
 }
 
-/** ícones dos cartões "em breve" das coleções */
-export function SoonIcon({ name }: { name: "egg" | "basket" | "gift" }) {
-  const common = { "aria-hidden": true, width: 40, height: 40, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const };
-  if (name === "egg")
-    return (
-      <svg {...common}>
-        <path d="M12 3c-3.5 0-6 4-6 9a6 6 0 0 0 12 0c0-5-2.5-9-6-9z" />
-        <path d="M6.5 11h11M7.5 15h9" />
-      </svg>
-    );
-  if (name === "basket")
-    return (
-      <svg {...common} strokeLinejoin="round">
-        <path d="M3 6h18l-2 4H5zM5 10l2 10h10l2-10" />
-        <path d="M9 14h6" />
-      </svg>
-    );
-  return (
-    <svg {...common} strokeLinejoin="round">
-      <path d="M20 12v8H4v-8M2 7h20v5H2zM12 7v13" />
-      <path d="M12 7c-2-3-6-3-6 0 0 2 6 0 6 0zm0 0c2-3 6-3 6 0 0 2-6 0-6 0z" />
-    </svg>
-  );
-}
 
 export function Bank({ className }: P) {
   return (

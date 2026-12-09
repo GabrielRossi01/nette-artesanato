@@ -729,3 +729,53 @@ html {
   15% { opacity: 1; }
   100% { transform: translate(16px, 70px) rotate(150deg); opacity: 0; }
 }
+
+/*
+  Coleções em leque (Collections.tsx, telas largas). Cada carta recebe --r (inclinação) e --y (descida).
+  Hover/foco: a carta sobe, endireita e cresce; as vizinhas abrem espaço com translate. Só transform/translate.
+*/
+.fan-item {
+  --cw: clamp(210px, 22vw, 300px);
+  width: var(--cw);
+  flex: none;
+  position: relative;
+  translate: 0 0;
+  transition: translate 520ms var(--ease-out);
+}
+.fan-item + .fan-item {
+  margin-left: calc(var(--cw) * -0.2);
+}
+.fan-card {
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--cw) * 0.05);
+  transform: translateY(var(--y)) rotate(var(--r));
+  box-shadow: 0 26px 48px -26px rgba(20, 18, 18, 0.38);
+  transition:
+    transform 520ms var(--ease-out),
+    box-shadow 320ms ease;
+}
+:root[data-theme="dark"] .fan-card {
+  box-shadow: 0 26px 48px -22px rgba(0, 0, 0, 0.7);
+}
+.fan-item:focus-within {
+  z-index: 10 !important;
+}
+.fan-item:focus-within .fan-card {
+  transform: translateY(calc(var(--y) - 18px)) rotate(0deg) scale(1.05);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fan-item:hover {
+    z-index: 10 !important;
+  }
+  .fan-item:hover .fan-card {
+    transform: translateY(calc(var(--y) - 18px)) rotate(0deg) scale(1.05);
+    box-shadow: 0 36px 60px -26px rgba(20, 18, 18, 0.45);
+  }
+  .fan-item:hover ~ .fan-item {
+    translate: 26px 0;
+  }
+  .fan-item:has(~ .fan-item:hover) {
+    translate: -26px 0;
+  }
+}
