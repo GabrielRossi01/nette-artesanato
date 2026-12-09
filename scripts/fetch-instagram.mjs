@@ -99,6 +99,12 @@ async function viaFacebook() {
     if (!perms.error) {
       const granted = (perms.body.data || []).filter((p) => p.status === "granted").map((p) => p.permission);
       notes.push(`permissões concedidas: ${granted.join(", ") || "nenhuma"}`);
+      // as permissões do login do Instagram têm "business" no nome (instagram_business_basic);
+      // instagram_basic / instagram_manage_* são do login do Facebook
+      if (granted.includes("instagram_basic") && !granted.some((p) => p.startsWith("instagram_business_"))) {
+        notes.push("essas permissões são do login do FACEBOOK; para a rota do Instagram, gere o token em Instagram → Configuração da API com login do Instagram (a janela de login é a do Instagram e pede instagram_business_basic)");
+      }
+      if (!granted.includes("pages_show_list")) notes.push("para a rota via Facebook faltaria a permissão pages_show_list e uma Página do Facebook ligada à conta do Instagram");
     }
   }
   if (!ig) return { error: { status: 0, message: "o token é aceito pelo Facebook, mas nenhuma conta do Instagram ligada a ele foi encontrada" }, notes };
