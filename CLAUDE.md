@@ -7,14 +7,15 @@ Site institucional de página única da **Nette Artesanato** (Josinete De Olivei
 - Textos da assinatura, vasos, pagamento e conservação vêm do portfólio em PDF da cliente e já estão no protótipo. **Sem preços no site** (decisão da cliente, dez/2026): planos e peças são "orçamento sob consulta"; sem taxa de reposição. Mantém-se a condição de pagamento 50% + 50%.
 - A Nette ainda não é empresa formal nem tem ateliê: sem planos fixos de assinatura (tudo sob consulta) e sem menções a "ateliê".
 - Entregas apenas em São Paulo, sem Correios. Termos removidos a pedido da cliente: lembrancinhas, presentes, aniversário, casamento, chá de bebê.
-- Placeholders a manter até a cliente enviar conteúdo: fotos de Páscoa/Junina/personalizados, bastidores, foto da Nette, datas do calendário ("datas de exemplo").
+- A foto da Nette em "Sobre" é `public/img/sobre-nette.jpg` (enviada pela cliente).
+- Placeholders a manter até a cliente enviar conteúdo: fotos de Páscoa/Junina/personalizados, bastidores, datas do calendário ("datas de exemplo").
 
 ## Stack
 - **Next.js 15 (App Router) + TypeScript**, export estático (`output: 'export'`) — não há backend obrigatório.
 - **Tailwind CSS v4** com os tokens do protótipo em `@theme` (cores, fontes, easings). Nada de cores soltas no JSX.
 - **Fontes**: `next/font/google` → Outfit (display), Instrument Serif (itálico de destaque), Manrope (corpo).
 - **Imagens**: `next/image` com os arquivos de `public/img/` (converter JPG para WebP/AVIF no build; manter PNG com transparência para os arranjos).
-- **Motion**: `motion/react` só onde o protótipo tem JS: entrada do hero, revelações no scroll (`whileInView` once), diálogo de pedido. Guirlanda do hero continua em `<canvas>` (portar o motor `Wreath` para um componente client com `useEffect`). Respeitar `prefers-reduced-motion`.
+- **Motion**: `motion/react` só onde o protótipo tem JS: entrada do hero, revelações no scroll (`whileInView` once), diálogo de pedido. O hero é só tipografia, centralizado (a guirlanda interativa em canvas foi removida a pedido da cliente, dez/2026). Respeitar `prefers-reduced-motion`.
 - **Formulário de pedido**: sem backend; gera a mensagem e abre `wa.me/5511984018083?text=` e `ig.me/m/nette_artesanato`.
 - **Instagram**: fase 2. Route Handler `/api/instagram` com Instagram Graph API (token em env `IG_ACCESS_TOKEN`) e `revalidate: 3600`. Até lá, grade estática.
 - **Deploy**: Vercel, projeto ligado ao repositório GitHub. Domínio sugerido: `netteartesanato.com.br` (verificar disponibilidade no Registro.br).
@@ -28,7 +29,7 @@ app/
   page.tsx            # monta as seções na ordem do protótipo
   globals.css         # @theme com os tokens do protótipo
 components/
-  Nav.tsx Hero.tsx WreathCanvas.tsx Ticker.tsx Collections.tsx Featured.tsx
+  Nav.tsx Hero.tsx Ticker.tsx Collections.tsx Featured.tsx
   Subscription.tsx Plans.tsx Vases.tsx Payment.tsx DeadlinesCalendar.tsx
   Process.tsx BackstageGallery.tsx Gallery.tsx Care.tsx About.tsx Faq.tsx
   FinalCta.tsx InstagramGrid.tsx Footer.tsx OrderDialog.tsx
@@ -38,7 +39,7 @@ public/img/           # copiar de prototipo/img
 ```
 
 ## Ordem das seções (igual ao protótipo)
-Nav → Hero (guirlanda interativa) → Faixa de épocas → Coleções → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e comodato → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Cuidados → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
+Nav → Hero (só texto, centralizado) → Faixa de épocas → Coleções → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e comodato → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Cuidados → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
 
 ## Regras de motion (Emil Kowalski)
 - Só `transform` e `opacity`; ease-out forte `cubic-bezier(0.23,1,0.32,1)` para entradas; nunca `ease-in`.

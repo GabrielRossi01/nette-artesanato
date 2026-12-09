@@ -126,7 +126,7 @@ export function Nav() {
           {/* pílula: aparece ao rolar e se estende para baixo quando um menu abre */}
           <span aria-hidden="true" className="header-surface" style={{ "--panel-h": `${panelH}px` } as React.CSSProperties} />
 
-          <div className="relative z-1 flex h-[60px] items-center justify-between gap-5 max-[560px]:gap-2">
+          <div className="relative z-1 flex h-[64px] items-center justify-between gap-5 max-[560px]:gap-2">
             <a
               href="#top"
               aria-label={nav.brandLabel}
@@ -205,7 +205,7 @@ export function Nav() {
           </div>
 
           {/* painéis do mega menu: sobrepostos sob a barra, um visível por vez */}
-          <div className="absolute inset-x-0 top-[60px] z-1 max-[1180px]:hidden">
+          <div className="absolute inset-x-0 top-[64px] z-1 max-[1180px]:hidden">
             {nav.mega.map((m) => {
               const on = mega === m.key;
               return (
@@ -311,7 +311,7 @@ export function Nav() {
         inert={!menu}
         onClick={(e) => e.target === e.currentTarget && close()}
       >
-        <div className="mobile-menu-panel wrap glass-menu mt-[80px] max-h-[calc(100dvh-96px)] overflow-y-auto rounded-[28px] p-3" data-lenis-prevent>
+        <div className="mobile-menu-panel wrap glass-menu mt-[84px] max-h-[calc(100dvh-100px)] overflow-y-auto rounded-[28px] p-3" data-lenis-prevent>
           <nav aria-label={nav.menu.label}>
             <ul className="m-0 grid list-none gap-0.5 p-0 min-[700px]:grid-cols-2">
               {nav.links.map((l, i) => (

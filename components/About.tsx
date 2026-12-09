@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { about } from "@/content/site";
-import { LogoMark } from "./Logo";
 import { Reveal } from "./Reveal";
 import { Rich } from "./Rich";
 
@@ -7,13 +7,12 @@ export function About() {
   return (
     <section id="sobre" className="sec border-y border-line bg-card">
       <div className="wrap grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-center gap-16 max-[900px]:grid-cols-1 max-[900px]:gap-9">
-        <Reveal className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[28px] bg-blue text-on-blue">
-          <span className="text-center text-[12px] leading-[1.8] font-semibold tracking-[0.1em] text-graphite uppercase opacity-70">
-            {about.portraitSoon[0]}
-            <br />
-            {about.portraitSoon[1]}
-          </span>
-          <LogoMark className="absolute -right-[30px] -bottom-[50px] size-60 opacity-[.18]" />
+        <Reveal className="overflow-hidden rounded-[28px] bg-blue max-[900px]:mx-auto max-[900px]:w-full max-[900px]:max-w-[460px]">
+          <Image
+            {...about.portrait}
+            sizes="(max-width: 900px) min(100vw, 460px), 40vw"
+            className="block aspect-[3/4] h-auto w-full object-cover"
+          />
         </Reveal>
         <Reveal i={1}>
           <span className="eyebrow">{about.eyebrow}</span>

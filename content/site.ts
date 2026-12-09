@@ -125,9 +125,6 @@ export const nav = {
   themeLabel: { dark: "Ativar tema escuro", light: "Ativar tema claro", toggle: "Alternar tema claro/escuro" },
 } as const;
 
-export type SeasonKey = "natal" | "pascoa" | "junina" | "maes" | "voce";
-export type WreathShape = "dot" | "ring" | "needle" | "flake" | "egg" | "flag" | "petal" | "cone" | "bow";
-
 export const hero = {
   eyebrow: "Artesanato feito à mão · São Paulo",
   /** cada item é uma linha do h1; a palavra entre * fica em itálico */
@@ -140,49 +137,6 @@ export const hero = {
     { strong: "Flores", text: "por assinatura" },
     { strong: "São Paulo", text: "frete grátis nas flores" },
   ],
-  figureLabel: "Guirlanda interativa que muda conforme a época do ano",
-  seasonsLabel: "Escolha a época",
-  tagPrefix: "Coleção de",
-  hint: "Mova o mouse",
-  /** ordem do ciclo automático e dos botões */
-  order: ["natal", "pascoa", "junina", "maes", "voce"] as SeasonKey[],
-  seasons: {
-    natal: {
-      button: "Natal",
-      name: "Natal",
-      bg: "#CBDCEC",
-      cols: ["#C23B3B", "#D94C4C", "#2F5B3F", "#4E7A5A", "#F6F3EE", "#E9C46A"],
-      shapes: ["dot", "dot", "needle", "needle", "flake", "dot"],
-    },
-    pascoa: {
-      button: "Páscoa",
-      name: "Páscoa",
-      bg: "#F2C4BA",
-      cols: ["#F8E1A8", "#BFD8C8", "#F6B8C6", "#CBDCEC", "#FFF6EC", "#E7D3F0"],
-      shapes: ["egg", "egg", "egg", "dot", "dot", "egg"],
-    },
-    junina: {
-      button: "Festa Junina",
-      name: "Festa Junina",
-      bg: "#F3D9A4",
-      cols: ["#D9534F", "#2A7F62", "#F2A541", "#3B6BB5", "#F6F3EE", "#8E3B3B"],
-      shapes: ["flag", "flag", "flag", "dot", "flag", "flag"],
-    },
-    maes: {
-      button: "Dia das Mães",
-      name: "Dia das Mães",
-      bg: "#C9D3C1",
-      cols: ["#E8A0B4", "#F2C4BA", "#FFF1F3", "#9E4E55", "#F6F3EE", "#D97B91"],
-      shapes: ["petal", "petal", "dot", "petal", "petal", "dot"],
-    },
-    voce: {
-      button: "Do seu jeito",
-      name: "personalizados",
-      bg: "#CBDCEC",
-      cols: ["#2B2626", "#9FB8D0", "#FFFFFF", "#3C5368", "#EFB8AC", "#2B2626"],
-      shapes: ["dot", "ring", "dot", "ring", "dot", "ring"],
-    },
-  } satisfies Record<SeasonKey, { button: string; name: string; bg: string; cols: string[]; shapes: WreathShape[] }>,
 } as const;
 
 export const ticker = [
@@ -610,7 +564,12 @@ export const care = {
 export const about = {
   eyebrow: "Sobre a Nette",
   title: "Quem faz, *assina*.",
-  portraitSoon: ["Foto da Nette", "em breve"],
+  portrait: {
+    src: "/img/sobre-nette.jpg",
+    alt: "Josinete De Oliveira Rossi, a Nette, sorrindo com um pequeno arranjo de flores coloridas nas mãos",
+    width: 960,
+    height: 1280,
+  },
   byline: "Josinete De Oliveira Rossi, designer e artista floral.",
   paragraphs: [
     "A Nette começou fazendo enfeites para a própria casa e para a família. Os pedidos de amigas viraram encomendas, e as encomendas viraram a Nette Artesanato: peças pensadas para cada época do ano, feitas à mão, uma a uma, em São Paulo.",

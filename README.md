@@ -32,7 +32,7 @@ e as datas do calendário. O site não mostra preços (orçamento sob consulta) 
   PNGs com transparência (arranjos) são servidos como estão.
 - **Motion:** entrada do hero em CSS (visível no primeiro frame, sem esperar JS); revelações no scroll com um único
   IntersectionObserver + transição CSS (`components/RevealObserver.tsx`); `motion/react` no diálogo de pedido, que só é
-  baixado na primeira interação. A guirlanda (`lib/wreath.ts`) pausa fora da tela e com a aba oculta.
+  baixado na primeira interação.
 - **Pedido:** sem backend; monta a mensagem e abre `wa.me/5511984018083?text=` ou `ig.me/m/nette_artesanato`.
 
 ## Deploy (Vercel)
