@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { payment } from "@/content/site";
 import { Bank, Pix } from "./icons";
+import { PaymentCard } from "./PaymentCard";
 import { Reveal } from "./Reveal";
 import { Rich } from "./Rich";
 import { Split, Tile } from "./Tile";
@@ -32,11 +32,7 @@ export function Payment() {
           <p className="mt-4 mb-[1em] text-[14px] text-ink-3">{payment.note}</p>
         </Reveal>
         <Reveal i={1} className="grid gap-3.5">
-          <div
-            className="glass relative flex h-[260px] items-end justify-center overflow-hidden rounded-[22px]"
-          >
-            <Image {...payment.image} sizes="140px" className="relative z-1 h-[92%] w-auto drop-shadow-[0_18px_22px_rgba(0,0,0,.2)]" />
-          </div>
+          <PaymentCard />
           {payment.tiles.map((t) => (
             <Tile key={t.title} className="[&_h3]:text-[20px]!">
               <h3>{t.title}</h3>

@@ -329,7 +329,6 @@ export const payment = {
     { value: "50%", label: "na primeira entrega" },
   ],
   note: "A mesma condição vale para as peças sob encomenda: 50% na confirmação, 50% na entrega.",
-  image: { src: "/img/arranjo-gloriosa.png", alt: "Arranjo de gloriosas vermelhas em vaso de vidro alto", width: 450, height: 800 },
   tiles: [
     {
       title: "Para quem é",
