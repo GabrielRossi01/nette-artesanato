@@ -21,7 +21,7 @@ export function Hero() {
           <span className="truncate">{hero.badge.text}</span>
         </p>
 
-        <h1 className="mt-7 text-[clamp(46px,8.6vw,128px)] leading-[0.96] tracking-[-0.035em]">
+        <h1 className="mt-7 text-[clamp(40px,6.2vw,88px)] leading-[0.98] tracking-[-0.035em]">
           {hero.lines.map((line, i) => (
             <span key={i} className="block [clip-path:inset(0_0_-0.2em_0)]">
               <span className={`inline-block animate-rise ${lineDelays[i]}`}>
@@ -34,8 +34,8 @@ export function Hero() {
           ))}
         </h1>
 
-        <div className="mt-[clamp(36px,6vh,64px)] grid animate-rise-soft grid-cols-[minmax(0,1fr)_auto] items-end gap-x-12 gap-y-8 border-t border-line pt-8 [animation-delay:260ms] max-[860px]:grid-cols-1">
-          <p className="m-0 max-w-[50ch] text-[18px] leading-[1.6] text-ink-2 max-[560px]:text-[16.5px]">{hero.lead}</p>
+        <div className="mt-[clamp(32px,5vh,52px)] grid animate-rise-soft grid-cols-[minmax(0,1fr)_auto] items-end gap-x-12 gap-y-8 border-t border-line pt-8 [animation-delay:260ms] max-[860px]:grid-cols-1">
+          <p className="m-0 max-w-[50ch] text-[17px] leading-[1.6] text-ink-2 max-[560px]:text-[16px]">{hero.lead}</p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
             <OrderButton>{hero.ctaPrimary}</OrderButton>
             <a

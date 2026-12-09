@@ -78,23 +78,23 @@ function Strip({
  */
 export function Ticker() {
   return (
-    <div aria-hidden="true" className="overflow-hidden py-[max(24px,2.4vw)] select-none">
-      <div className="-mx-[6%] -rotate-[1.8deg] shadow-[0_22px_44px_-24px_rgba(20,18,18,.45)]">
+    <div aria-hidden="true" className="overflow-hidden py-[max(18px,1.8vw)] select-none">
+      <div className="-mx-[6%] -rotate-[1.4deg] shadow-[0_22px_44px_-24px_rgba(20,18,18,.45)]">
         <Strip
           items={ticker.seasons}
           repeat={3}
-          className="bg-blue py-[clamp(12px,1.3vw,18px)] text-on-blue [--strip-bg:var(--blue)]"
+          className="bg-blue py-[clamp(9px,0.9vw,12px)] text-on-blue [--strip-bg:var(--blue)]"
           trackClass="animate-[ticker_70s_linear_infinite]"
-          itemClass="gap-7 pl-7 font-display text-[clamp(22px,2.5vw,34px)] font-medium tracking-[-0.02em]"
+          itemClass="gap-5 pl-5 font-display text-[clamp(17px,1.6vw,22px)] font-medium tracking-[-0.02em]"
           bloomClass="size-[0.62em] text-steel"
         />
         <Strip
           items={ticker.promises}
           repeat={3}
-          className="bg-ink py-[clamp(10px,1vw,14px)] text-bg [--strip-bg:var(--ink)]"
+          className="bg-ink py-[clamp(7px,0.7vw,9px)] text-bg [--strip-bg:var(--ink)]"
           trackClass="animate-[ticker_80s_linear_infinite_reverse]"
-          itemClass="gap-6 pl-6 font-display text-[clamp(14px,1.3vw,18px)] font-medium tracking-[0.01em]"
-          bloomClass="size-3.5 text-blue-deep"
+          itemClass="gap-5 pl-5 font-display text-[clamp(13px,1vw,15px)] font-medium tracking-[0.01em]"
+          bloomClass="size-3 text-blue-deep"
         />
       </div>
     </div>
