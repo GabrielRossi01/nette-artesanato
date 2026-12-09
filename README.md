@@ -104,12 +104,6 @@ O script tenta primeiro `graph.instagram.com` (login do Instagram). Se o token f
 `graph.facebook.com` (login do Facebook), procurando a conta do Instagram ligada a uma Página do Facebook.
 O log diz qual rota funcionou ou, se nenhuma funcionar, mostra um diagnóstico (sem o token).
 
-**Se o botão “Gerar token” do painel entregar um token que não funciona** (erro “Cannot parse access token”;
-foi o nosso caso: o painel devolveu tokens do login do Facebook), gere pelo fluxo oficial de autorização:
-`node scripts/instagram-token.mjs`. Antes, cadastre a URL do site em *Configurar login empresarial do Instagram →
-URLs de redirecionamento OAuth válidos*. O script abre o login do Instagram, troca a autorização por um token de
-60 dias, testa e salva no secret `IG_ACCESS_TOKEN` com o `gh` (ou copia para a área de transferência).
-
 Quando algo falha, o Action fica vermelho e o GitHub avisa por e-mail; o site continua no ar com os últimos posts.
 Erro com "código 190" = token inválido ou vencido: gere outro no passo 4 e troque o secret `IG_ACCESS_TOKEN`.
 
