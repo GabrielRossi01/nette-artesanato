@@ -139,16 +139,22 @@ export const hero = {
   ],
 } as const;
 
-export const ticker = [
-  "Natal",
-  "Páscoa",
-  "Festa Junina",
-  "Dia das Mães",
-  "Arranjos",
-  "Flores secas",
-  "Flores realistas",
-  "Personalizados",
-] as const;
+/**
+ * Marquee duplo logo abaixo do hero (duas faixas cruzadas, em sentidos opostos).
+ * A palavra entre * fica em itálico (Instrument Serif).
+ */
+export const ticker = {
+  /** faixa azul: o que a Nette faz, por época */
+  seasons: ["Natal", "*Páscoa*", "Festa Junina", "*Dia das Mães*", "Flores realistas", "*Flores secas*", "Personalizados"],
+  /** faixa grafite: como ela trabalha */
+  promises: [
+    "Feito à mão, *uma a uma*",
+    "Flores frescas *por assinatura*",
+    "Orçamento *sob consulta*",
+    "Entregas em *São Paulo*",
+    "*Personalizando* os seus sonhos",
+  ],
+} as const;
 
 export type Tone = "blue" | "rose" | "sage" | "sand";
 
