@@ -86,7 +86,7 @@ export function Gallery() {
                     className="glass group relative block w-full overflow-hidden rounded-[24px] p-2 text-left transition-transform duration-160 ease-out active:scale-[0.98] max-[760px]:rounded-[20px] max-[760px]:p-1.5"
                   >
                     <span className={`relative grid place-items-center overflow-hidden rounded-[17px] max-[760px]:rounded-[15px] ${it.fit === "cover" ? "z-3" : ""}`} style={{ aspectRatio: frameAspect(it) }}>
-                      <span className="absolute inset-0 grid place-items-center transition-transform duration-700 ease-[var(--ease-out)] group-hover-fine:scale-[1.04]">
+                      <span className="absolute inset-0 flex items-center justify-center transition-transform duration-700 ease-[var(--ease-out)] group-hover-fine:scale-[1.04]">
                         <Picture it={it} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 310px" />
                       </span>
                     </span>
