@@ -1,45 +1,52 @@
 import { hero } from "@/content/site";
+import { ArrowRight } from "./icons";
 import { OrderButton } from "./OrderContext";
 import { Rich } from "./Rich";
 
 /** Entrada orquestrada em CSS (roda antes da hidratação, conteúdo visível no primeiro frame). */
 const lineDelays = ["", "[animation-delay:90ms]", "[animation-delay:160ms]"];
 
-/** Hero centralizado, só tipografia: título, texto, botões e três números de apoio. */
+/**
+ * Hero editorial alinhado à esquerda: selo, título grande em três linhas, um fio,
+ * e embaixo o texto de apoio à esquerda com os botões à direita.
+ */
 export function Hero() {
   return (
-    <section id="top" className="pt-[clamp(56px,9vh,104px)] pb-[clamp(56px,8vh,88px)]">
-      <div className="wrap flex flex-col items-center text-center">
-        <span className="eyebrow animate-fade text-[15px] tracking-normal normal-case">{hero.eyebrow}</span>
-        <h1 className="mt-6 text-[clamp(44px,7vw,100px)] leading-[0.98]">
+    <section id="top" className="pt-[clamp(40px,7vh,88px)] pb-[clamp(40px,6vh,72px)]">
+      <div className="wrap">
+        <p className="m-0 inline-flex max-w-full animate-fade items-center gap-2.5 rounded-full border border-line bg-card/60 p-1 pr-3.5 text-[13.5px] text-ink-2">
+          <span className="shrink-0 rounded-full bg-blue px-2.5 py-1 font-display text-[13px] font-medium text-on-blue">
+            {hero.badge.tag}
+          </span>
+          <span className="truncate">{hero.badge.text}</span>
+        </p>
+
+        <h1 className="mt-7 text-[clamp(46px,8.6vw,128px)] leading-[0.96] tracking-[-0.035em]">
           {hero.lines.map((line, i) => (
             <span key={i} className="block [clip-path:inset(0_0_-0.2em_0)]">
               <span className={`inline-block animate-rise ${lineDelays[i]}`}>
                 <Rich text={line} />
                 {i === hero.lines.length - 1 && (
-                  <i aria-hidden="true" className="ml-[0.06em] inline-block size-[0.17em] rounded-full bg-blue-deep align-[0.02em]" />
+                  <i aria-hidden="true" className="ml-[0.05em] inline-block size-[0.15em] rounded-full bg-blue-deep align-[0.02em]" />
                 )}
               </span>
             </span>
           ))}
         </h1>
-        <p className="mt-7 mb-0 max-w-[58ch] animate-rise-soft text-[19px] text-ink-2 [animation-delay:260ms] max-[560px]:text-[17px]">
-          {hero.lead}
-        </p>
-        <div className="mt-9 flex animate-rise-soft flex-wrap justify-center gap-3 [animation-delay:340ms]">
-          <OrderButton>{hero.ctaPrimary}</OrderButton>
-          <a className="btn btn-ghost" href={hero.ctaSecondary.href}>
-            {hero.ctaSecondary.label}
-          </a>
+
+        <div className="mt-[clamp(36px,6vh,64px)] grid animate-rise-soft grid-cols-[minmax(0,1fr)_auto] items-end gap-x-12 gap-y-8 border-t border-line pt-8 [animation-delay:260ms] max-[860px]:grid-cols-1">
+          <p className="m-0 max-w-[50ch] text-[18px] leading-[1.6] text-ink-2 max-[560px]:text-[16.5px]">{hero.lead}</p>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <OrderButton>{hero.ctaPrimary}</OrderButton>
+            <a
+              href={hero.ctaSecondary.href}
+              className="group inline-flex items-center gap-2 font-display text-[16px] font-medium text-ink no-underline"
+            >
+              {hero.ctaSecondary.label}
+              <ArrowRight size={16} className="transition-transform duration-200 ease-[var(--ease-out)] group-hover-fine:translate-x-1" />
+            </a>
+          </div>
         </div>
-        <dl className="mt-14 mb-0 grid w-full max-w-[720px] animate-[fade_700ms_var(--ease-out)_460ms_both] grid-cols-3 border-t border-line pt-7 text-[14px] text-ink-2 max-[560px]:mt-11 max-[560px]:gap-y-5 max-[560px]:pt-6">
-          {hero.meta.map((m, i) => (
-            <div key={m.strong} className={`px-3 max-[560px]:px-1 ${i ? "border-l border-line" : ""}`}>
-              <dt className="font-display text-[clamp(18px,2.4vw,24px)] font-medium tracking-[-0.02em] text-ink">{m.strong}</dt>
-              <dd className="m-0 mt-1 leading-[1.35]">{m.text}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

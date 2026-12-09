@@ -126,17 +126,13 @@ export const nav = {
 } as const;
 
 export const hero = {
-  eyebrow: "Artesanato feito à mão · São Paulo",
+  /** selo acima do título: destaque + complemento */
+  badge: { tag: "Feito à mão", text: "Artesanato e flores em São Paulo" },
   /** cada item é uma linha do h1; a palavra entre * fica em itálico */
   lines: ["Uma peça feita", "à mão para *cada*", "época do ano"],
   lead: "Guirlandas, decoração e peças personalizadas para cada data do ano, arranjos de flores realistas e secas, e assinaturas de flores frescas para a sua casa ou empresa. Tudo criado à mão pela Nette, em São Paulo.",
   ctaPrimary: "Encomendar pelo direct",
   ctaSecondary: { label: "Ver coleções", href: "#colecoes" },
-  meta: [
-    { strong: "100%", text: "feito à mão" },
-    { strong: "Flores", text: "por assinatura" },
-    { strong: "São Paulo", text: "frete grátis nas flores" },
-  ],
 } as const;
 
 /**
