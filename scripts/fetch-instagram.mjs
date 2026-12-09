@@ -7,7 +7,9 @@
  *   IG_ACCESS_TOKEN=... node scripts/fetch-instagram.mjs
  *
  * Variáveis: IG_ACCESS_TOKEN (obrigatória), IG_POSTS (padrão 6), IG_API_VERSION (padrão v27.0),
- * IG_API_BASE (padrão https://graph.instagram.com; só para testes).
+ * IG_USERNAME (padrão nette_artesanato; usado no caminho via Facebook), IG_API_BASE / IG_FB_API_BASE (só para testes).
+ * Tenta primeiro graph.instagram.com (login do Instagram); se o token for recusado lá, tenta graph.facebook.com
+ * (login do Facebook: conta do Instagram ligada a uma Página).
  * Se algo falhar, nada é alterado e o script sai com erro: o site continua com os posts anteriores.
  * O token nunca é impresso.
  */
@@ -31,41 +33,104 @@ if (!TOKEN) {
 
 /**
  * Diagnóstico do formato do token sem revelar nada dele (só tamanho e tipo).
- * Tokens da Instagram API with Instagram Login começam com "IG"; os do Facebook, com "EAA".
+ * Obs.: a Meta não define prefixo; os exemplos dela usam tokens "IG…" e "EAA…" para o login do Instagram.
  */
 function tokenHint(t) {
   const size = `o token salvo tem ${t.length} caracteres`;
-  if (/^EAA/.test(t)) return `${size} e é um token do Facebook (começa com EAA). Gere o token em Instagram → Configuração da API com login do Instagram → Gerar token: ele começa com IG.`;
   if (/^\d+$/.test(t)) return `${size} e só tem números: parece o ID do app ou da conta, não o token. Copie o token gerado em Instagram → Configuração da API com login do Instagram → Gerar token.`;
   if (/^[0-9a-f]{32}$/i.test(t)) return `${size} e parece a chave secreta do app (App Secret) ou o Client token, não o token de acesso.`;
   if (/[^A-Za-z0-9_\-|.]/.test(t)) return `${size} e contém caracteres que um token não tem: provavelmente foi copiado com texto a mais.`;
-  if (!/^IG/.test(t)) return `${size} e não começa com IG, como os tokens do Instagram: confira se copiou o valor certo.`;
-  if (t.length < 100) return `${size}, o que é curto demais para um token do Instagram: provavelmente foi copiado pela metade.`;
-  return `${size} e começa com IG (formato esperado): se o erro persistir, gere um token novo e troque o secret.`;
+  if (t.length < 100) return `${size}, o que é curto demais para um token: provavelmente foi copiado pela metade.`;
+  return `${size} e começa com ${/^EAA/.test(t) ? "EAA" : /^IG/.test(t) ? "IG" : "outro prefixo"}.`;
 }
 
-/** GET na API; erros mostram só a mensagem da Meta, nunca a URL (que contém o token) */
-async function api(pathname, params) {
-  const url = new URL(`${BASE}/${VERSION}${pathname}`);
+const FB_BASE = (process.env.IG_FB_API_BASE || "https://graph.facebook.com").replace(/\/$/, "");
+
+/** GET na API; devolve { body } ou { error }. Nunca mostra a URL (que contém o token). */
+async function call(base, pathname, params = {}) {
+  const url = new URL(`${base}/${VERSION}${pathname}`);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
   url.searchParams.set("access_token", TOKEN);
-  const res = await fetch(url);
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok || body.error) {
-    const e = body.error || {};
-    const hint = e.code === 190 ? `\nDiagnóstico: ${tokenHint(TOKEN)}` : "";
-    console.error(`fetch-instagram: a API do Instagram respondeu ${res.status}${e.code ? ` (código ${e.code})` : ""}: ${e.message || "sem detalhes"}${hint}`);
-    process.exit(1);
+  try {
+    const res = await fetch(url);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok || body.error) return { error: { status: res.status, code: body.error?.code, message: body.error?.message || "sem detalhes" } };
+    return { body };
+  } catch (err) {
+    return { error: { status: 0, message: `falha de rede (${err.message})` } };
   }
-  return body;
+}
+const describe = (e) => (e.status ? `${e.status}${e.code ? ` (código ${e.code})` : ""}: ${e.message}` : e.message);
+const MEDIA_FIELDS = "id,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text";
+
+/** Caminho 1: Instagram API with Instagram Login (graph.instagram.com) */
+async function viaInstagram() {
+  const me = await call(BASE, "/me", { fields: "user_id,username" });
+  if (me.error) return { error: me.error };
+  const id = me.body.user_id || me.body.id;
+  const media = await call(BASE, `/${id}/media`, { fields: MEDIA_FIELDS, limit: String(COUNT * 2) });
+  if (media.error) return { error: media.error, fatal: true };
+  return { username: me.body.username, data: media.body.data || [], route: "Instagram API (login do Instagram)" };
 }
 
-const me = await api("/me", { fields: "user_id,username" });
-const userId = me.user_id || me.id;
-const media = await api(`/${userId}/media`, {
-  fields: "id,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text",
-  limit: String(COUNT * 2),
-});
+/** Caminho 2: Instagram API with Facebook Login (graph.facebook.com): acha a conta do Instagram ligada ao token */
+async function viaFacebook() {
+  const notes = [];
+  const IGF = "instagram_business_account{id,username}";
+  let ig = null;
+  // token de Página: a própria Página aponta para a conta do Instagram
+  const self = await call(FB_BASE, "/me", { fields: `id,${IGF}` });
+  if (self.error) return { error: self.error, notes };
+  if (self.body.instagram_business_account) ig = self.body.instagram_business_account;
+  // token de usuário: procura nas Páginas que ele administra
+  if (!ig) {
+    const pages = await call(FB_BASE, "/me/accounts", { fields: `name,${IGF}`, limit: "100" });
+    if (pages.error) notes.push(`não consegui listar as Páginas do Facebook (${describe(pages.error)})`);
+    else {
+      const list = pages.body.data || [];
+      const linked = list.filter((p) => p.instagram_business_account);
+      notes.push(`o token enxerga ${list.length} Página(s) do Facebook, ${linked.length} com conta do Instagram ligada`);
+      const want = (process.env.IG_USERNAME || "nette_artesanato").toLowerCase();
+      ig = (linked.find((p) => p.instagram_business_account.username?.toLowerCase() === want) || linked[0])?.instagram_business_account || null;
+    }
+    const perms = await call(FB_BASE, "/me/permissions");
+    if (!perms.error) {
+      const granted = (perms.body.data || []).filter((p) => p.status === "granted").map((p) => p.permission);
+      notes.push(`permissões concedidas: ${granted.join(", ") || "nenhuma"}`);
+    }
+  }
+  if (!ig) return { error: { status: 0, message: "o token é aceito pelo Facebook, mas nenhuma conta do Instagram ligada a ele foi encontrada" }, notes };
+  let media = await call(FB_BASE, `/${ig.id}/media`, { fields: MEDIA_FIELDS, limit: String(COUNT * 2) });
+  // alt_text pode não existir em versões/rotas antigas: tenta de novo sem ele
+  if (media.error?.code === 100) media = await call(FB_BASE, `/${ig.id}/media`, { fields: MEDIA_FIELDS.replace(",alt_text", ""), limit: String(COUNT * 2) });
+  if (media.error) return { error: media.error, notes, fatal: true };
+  return { username: ig.username, data: media.body.data || [], route: "Instagram API via Facebook (graph.facebook.com)" };
+}
+
+function fail(lines) {
+  console.error(["fetch-instagram: não consegui buscar os posts; nada foi alterado.", ...lines.map((l) => `  - ${l}`)].join("\n"));
+  process.exit(1);
+}
+
+let feed = await viaInstagram();
+if (feed.error && !feed.fatal) {
+  const first = feed.error;
+  const fb = await viaFacebook();
+  if (fb.error) {
+    fail([
+      `graph.instagram.com: ${describe(first)}`,
+      `graph.facebook.com: ${describe(fb.error)}`,
+      ...(fb.notes || []),
+      `Diagnóstico: ${tokenHint(TOKEN)}`,
+    ]);
+  }
+  feed = fb;
+} else if (feed.error) {
+  fail([`graph.instagram.com respondeu ${describe(feed.error)} ao listar os posts`]);
+}
+console.log(`fetch-instagram: rota usada: ${feed.route}.`);
+const me = { username: feed.username || "nette_artesanato" };
+const media = { data: feed.data };
 
 // vídeos usam a capa (thumbnail_url); posts sem imagem disponível são pulados
 const chosen = (media.data || [])
@@ -73,7 +138,7 @@ const chosen = (media.data || [])
   .filter((m) => m.image && m.permalink)
   .slice(0, COUNT);
 
-if (chosen.length === 0) throw new Error("nenhum post com imagem encontrado; nada foi alterado.");
+if (chosen.length === 0) fail(["nenhum post com imagem encontrado"]);
 
 // mesmos posts de antes e fotos no lugar: não baixa nada (evita commits sem mudança no Action)
 const previous = JSON.parse(await readFile(JSON_FILE, "utf8").catch(() => "{}"));

@@ -100,6 +100,10 @@ Configuração (uma vez), conforme a documentação da Meta for Developers
 6. **Primeira execução.** Em Actions → *Instagram* → **Run workflow**. Em ~1 minuto ele faz o commit
    "Atualiza posts do Instagram" e a Vercel publica. Depois disso, roda todo dia sozinho.
 
+O script tenta primeiro `graph.instagram.com` (login do Instagram). Se o token for recusado lá, tenta
+`graph.facebook.com` (login do Facebook), procurando a conta do Instagram ligada a uma Página do Facebook.
+O log diz qual rota funcionou ou, se nenhuma funcionar, mostra um diagnóstico (sem o token).
+
 Quando algo falha, o Action fica vermelho e o GitHub avisa por e-mail; o site continua no ar com os últimos posts.
 Erro com "código 190" = token inválido ou vencido: gere outro no passo 4 e troque o secret `IG_ACCESS_TOKEN`.
 
