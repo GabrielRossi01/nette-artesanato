@@ -45,7 +45,7 @@ export function JsonLd() {
       name: "Peças e serviços",
       itemListElement: [
         ...collections.items.map((c) => service(c.title, c.text, "image" in c ? c.image.src : undefined)),
-        ...arrangements.kinds.map((k) => service(k.title, k.text, k.images[0].src)),
+        ...arrangements.kinds.map((k) => service(k.title, k.text, k.image.src)),
         service("Assinatura floral", plans.lead, subscription.image.src),
       ],
     },

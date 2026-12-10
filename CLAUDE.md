@@ -39,7 +39,7 @@ public/img/           # copiar de prototipo/img
 ```
 
 ## Ordem das seções (igual ao protótipo)
-Nav → Hero (só texto, centralizado) → Faixa de épocas → Coleções → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e combinados → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Cuidados → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
+Nav → Hero (só texto, centralizado) → Faixa de épocas → Coleções → Comercial em vídeo (`BrandVideo`, arquivos em `public/video/`) → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e combinados → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Cuidados → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
 
 ## Regras de motion (Emil Kowalski)
 - Só `transform` e `opacity`; ease-out forte `cubic-bezier(0.23,1,0.32,1)` para entradas; nunca `ease-in`.

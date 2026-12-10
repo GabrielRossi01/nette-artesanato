@@ -226,27 +226,21 @@ export const arrangements = {
     {
       key: "realistas",
       title: "Flores realistas",
-      tag: "artificiais",
       text: "Flores artificiais com aparência e toque naturais, escolhidas uma a uma e montadas à mão. Mantêm a forma e a cor o ano inteiro.",
       points: ["Não precisam de água nem de luz", "Cores firmes o ano inteiro", "Ótimas para ambientes com ar-condicionado"],
       care: "Para limpar, pano seco ou secador de cabelo no ar frio.",
-      images: [
-        { src: "/img/flor-artificial-buque.png", alt: "Buquê de rosas realistas cor de pêssego com eucalipto, embrulhado em papel rosé", width: 444, height: 394 },
-        { src: "/img/flor-artificial-rosas.png", alt: "Arranjo de rosas realistas cor de pêssego em vaso branco", width: 357, height: 360 },
-      ],
+      /** foto usada no SEO (JSON-LD); na seção, o card é ilustrado (PermanentCard) */
+      image: { src: "/img/flor-artificial-buque.png", alt: "Buquê de rosas realistas cor de pêssego com eucalipto, embrulhado em papel rosé", width: 444, height: 394 },
       cta: { label: "Quero flores realistas", preset: "Arranjo de flores|Arranjo de flores realistas" },
     },
     {
       key: "secas",
       title: "Flores secas",
-      tag: "desidratadas",
       text: "Flores e folhagens desidratadas, com textura e tons naturais. Um arranjo de verdade, com cara de natureza, que dura muito mais que as flores frescas.",
       points: ["Natural, com textura única", "Duram meses sem água", "Tons terrosos e delicados"],
       care: "Longe do sol direto e da umidade; evite apertar as pétalas.",
-      images: [
-        { src: "/img/flor-seca-galhos.png", alt: "Galhos secos com folhagem em vaso de vidro âmbar", width: 328, height: 285 },
-        { src: "/img/flor-seca-sempre-viva.png", alt: "Flores secas brancas em hastes longas num vaso de vidro alto", width: 225, height: 467 },
-      ],
+      /** foto usada no SEO (JSON-LD); na seção, o card é ilustrado (PermanentCard) */
+      image: { src: "/img/flor-seca-galhos.png", alt: "Galhos secos com folhagem em vaso de vidro âmbar", width: 328, height: 285 },
       cta: { label: "Quero flores secas", preset: "Arranjo de flores|Arranjo de flores secas" },
     },
   ],

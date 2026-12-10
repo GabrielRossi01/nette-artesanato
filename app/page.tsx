@@ -1,5 +1,6 @@
 import { About } from "@/components/About";
 import { BackstageGallery } from "@/components/BackstageGallery";
+import { BrandVideo } from "@/components/BrandVideo";
 import { Care } from "@/components/Care";
 import { Arrangements } from "@/components/Arrangements";
 import { Collections } from "@/components/Collections";
@@ -34,6 +35,7 @@ export default function Home() {
         <Hero />
         <Ticker />
         <Collections />
+        <BrandVideo />
         <Featured />
         <Arrangements />
         <Subscription />
