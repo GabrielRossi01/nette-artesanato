@@ -1,0 +1,73 @@
+/* Card "Assinatura floral" · proposta 2 "Hora marcada" — Nette Artesanato
+   Escala com a largura do container (proporção 608 × 760, 4:5).
+   Claro/escuro: mesmo esquema do site ([data-theme] no <html> e,
+   sem ele, prefers-color-scheme). */
+
+.card {
+  --sc-bg: #F2C4BA;
+  --sc-ink: #2B2626;
+  --sc-sub: #7A3E44;
+  --sc-face: #FAF8F6;
+  --sc-ring: #2B2626;
+  --sc-star-1: #FAF8F6;
+  --sc-star-2: #FAF8F6;
+  --sc-grain-blend: multiply;
+  --sc-grain-opacity: 0.22;
+
+  display: block;
+  width: 100%;
+  aspect-ratio: 608 / 760;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--sc-bg);
+}
+:global([data-theme="dark"]) .card {
+  --sc-bg: #2A1D1E;
+  --sc-ink: #F3EEEB;
+  --sc-sub: #D9B7B0;
+  --sc-face: #EADFD3;
+  --sc-ring: #EADFD3;
+  --sc-star-1: #E3CFA6;
+  --sc-star-2: #F2C4BA;
+  --sc-grain-blend: screen;
+  --sc-grain-opacity: 0.07;
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .card {
+    --sc-bg: #2A1D1E;
+    --sc-ink: #F3EEEB;
+    --sc-sub: #D9B7B0;
+    --sc-face: #EADFD3;
+    --sc-ring: #EADFD3;
+    --sc-star-1: #E3CFA6;
+    --sc-star-2: #F2C4BA;
+    --sc-grain-blend: screen;
+    --sc-grain-opacity: 0.07;
+  }
+}
+
+.svg { display: block; width: 100%; height: 100%; }
+.bg { fill: var(--sc-bg); }
+.face { fill: var(--sc-face); stroke: var(--sc-ring); stroke-opacity: 0.15; }
+.eyebrow { fill: var(--sc-sub); font-family: var(--font-manrope, Manrope), sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1.76px; }
+.title { fill: var(--sc-ink); font-family: var(--font-outfit, Outfit), sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1.76px; }
+.titleSerif { font-family: var(--font-instrument-serif, 'Instrument Serif'), serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+.star1 { fill: var(--sc-star-1); }
+.star2 { fill: var(--sc-star-2); }
+.grain { mix-blend-mode: var(--sc-grain-blend); opacity: var(--sc-grain-opacity); }
+
+/* Movimento: o ponteiro dá uma volta a cada 12 s e cada flor-hora pulsa
+   quando ele passa (o atraso de cada flor = a hora dela, em segundos).
+   Só transform e opacity. */
+.hand { transform-box: view-box; transform-origin: 304px 296px; animation: sc-tick 12s linear infinite; }
+.mark { transform-box: fill-box; transform-origin: 50% 50%; animation: sc-mark 12s ease-out infinite; }
+.twinkle { transform-box: fill-box; transform-origin: 50% 50%; animation: sc-tw 2.8s ease-in-out infinite; }
+.twinkleLate { animation-delay: -1.4s; }
+
+@keyframes sc-tick { to { transform: rotate(360deg); } }
+@keyframes sc-mark { 0%, 9% { transform: scale(1.45); } 14%, 100% { transform: scale(1); } }
+@keyframes sc-tw { 0%, 100% { opacity: 0.2; transform: scale(0.55); } 50% { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hand, .mark, .twinkle { animation: none; }
+}

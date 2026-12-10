@@ -94,7 +94,7 @@ export const nav = {
       eyebrow: "Assinatura floral",
       items: [
         { icon: "processo", title: "Como funciona", text: "Do pedido à primeira entrega", href: "#processo" },
-        { icon: "vasos", title: "Vasos e comodato", text: "Vidro, tamanhos M e G", href: "#vasos" },
+        { icon: "vasos", title: "Vasos e combinados", text: "Vidro, tamanhos M e G", href: "#vasos" },
         { icon: "orcamento", title: "Como contratar", text: "Orçamento sob consulta", href: "#planos" },
         { icon: "pagamento", title: "Pagamento", text: "Pix ou transferência, 50% + 50%", href: "#pagamento" },
         { icon: "prazos", title: "Prazos", text: "Calendário de encomendas", href: "#calendario" },
@@ -256,22 +256,12 @@ export const arrangements = {
 export const subscription = {
   eyebrow: "Assinatura floral",
   title: "Flores frescas, com *hora marcada*.",
-  lead: "Arranjos exclusivos com flores e folhas da época, entregues em casa, na empresa ou na recepção, na frequência que você escolher. Vasos de vidro em comodato e frete grátis em São Paulo.",
-  tag: "Flores frescas da época",
-  /** composição do card: os arranjos de flores frescas (ordem = fundo → frente) */
-  images: [
-    { src: "/img/arranjo-eucalipto.png", alt: "Eucalipto e estrelícias em vaso de vidro verde", width: 540, height: 960 },
-    { src: "/img/arranjo-gloriosa.png", alt: "Gloriosas vermelhas em vaso de vidro alto", width: 450, height: 800 },
-    { src: "/img/arranjo-orquidea.png", alt: "Orquídea roxa em vaso azul", width: 328, height: 585 },
-    { src: "/img/arranjo-lirios.png", alt: "Lírios amarelos e rosas brancas em vaso de vidro", width: 277, height: 430 },
-    { src: "/img/arranjo-crisantemos.png", alt: "Crisântemos amarelos e roxos em vaso de vidro", width: 384, height: 431 },
-    { src: "/img/arranjo-fresias.png", alt: "Arranjo baixo com frésias coloridas", width: 388, height: 368 },
-    { src: "/img/arranjo-rosas.png", alt: "Rosas laranja e salmão em vaso de vidro", width: 200, height: 258 },
-    { src: "/img/arranjo-suculentas.png", alt: "Suculentas em bandeja de madeira", width: 476, height: 210 },
-  ],
+  lead: "Arranjos exclusivos com flores e folhas da época, entregues em casa, na empresa ou na recepção, na frequência que você escolher. Vasos de vidro nos tamanhos M ou G e frete grátis em São Paulo.",
+  /** foto usada no SEO (JSON-LD) para o serviço de assinatura; na seção, o card é ilustrado (SubscriptionCard) */
+  image: { src: "/img/arranjo-eucalipto.png", alt: "Eucalipto e estrelícias em vaso de vidro verde", width: 540, height: 960 },
   mini: [
     { label: "Flores da época", text: "escolhidas para cada entrega" },
-    { label: "Vasos de vidro", text: "em comodato, M ou G" },
+    { label: "Vasos de vidro", text: "tamanhos M ou G" },
     { label: "Valor", text: "orçamento sob consulta" },
   ],
   ctaPrimary: { label: "Quero assinar", preset: "Assinatura floral|" },
@@ -287,7 +277,7 @@ export const plans = {
   budgetNote: "orçamento personalizado, sem compromisso",
   included: [
     "Flores e folhas da época, escolhidas para cada entrega",
-    "Vasos de vidro em comodato, tamanho M ou G",
+    "Vasos de vidro, tamanho M ou G",
     "Frequência combinada com você",
     "Frete grátis em São Paulo, com data e horário marcados",
   ],
@@ -299,7 +289,7 @@ export const plans = {
 
 export const vases = {
   eyebrow: "Vasos e combinados",
-  title: "Como funciona o *comodato*.",
+  title: "Como funcionam os *vasos*.",
   lead: "Regras simples para que a assinatura funcione bem para os dois lados.",
   loan: {
     title: "Vasos de vidro, tamanhos M e G",
@@ -307,7 +297,7 @@ export const vases = {
       { size: "M", label: "Vaso M" },
       { size: "G", label: "Vaso G" },
     ],
-    text: "Os vasos são emprestados durante a assinatura (comodato): ficam com você e voltam para a Nette no fim do contrato, em data combinada para a retirada. A conservação dos vasos no período é responsabilidade do assinante.",
+    text: "Os vasos ficam com você durante a assinatura e a Nette faz a retirada no fim do contrato, em data combinada. A conservação dos vasos no período é responsabilidade do assinante.",
   },
   unique: {
     title: "Cada arranjo é único",
@@ -629,7 +619,7 @@ export const faq = {
     },
     {
       q: "Os vasos da assinatura são meus?",
-      a: "Não, ficam em comodato: você usa durante a assinatura e devolve no fim, em data combinada. A conservação dos vasos no período é responsabilidade do assinante.",
+      a: "Não. Eles ficam com você durante a assinatura e a Nette faz a retirada no fim, em data combinada. A conservação dos vasos no período é responsabilidade do assinante.",
     },
     {
       q: "Dá para pedir algo que não está no site?",

@@ -22,7 +22,7 @@ export function JsonLd() {
     description: site.description,
     slogan: site.motto,
     url: `${siteUrl}/`,
-    image: [abs("/og.jpg"), abs("/img/guirlanda-natal.png"), abs(subscription.images[0].src)],
+    image: [abs("/og.jpg"), abs("/img/guirlanda-natal.png"), abs(subscription.image.src)],
     logo: abs("/img/logo-azul-1080.png"),
     telephone: site.phoneE164,
     email: contact.email,
@@ -46,7 +46,7 @@ export function JsonLd() {
       itemListElement: [
         ...collections.items.map((c) => service(c.title, c.text, "image" in c ? c.image.src : undefined)),
         ...arrangements.kinds.map((k) => service(k.title, k.text, k.images[0].src)),
-        service("Assinatura floral", plans.lead, subscription.images[0].src),
+        service("Assinatura floral", plans.lead, subscription.image.src),
       ],
     },
   };

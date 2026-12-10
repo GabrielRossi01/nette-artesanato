@@ -6,7 +6,7 @@ Site institucional de página única da **Nette Artesanato** (Josinete De Olivei
 - `prototipo/index.html` + `prototipo/img/` é o protótipo aprovado (HTML/CSS/JS puro). **Reproduza o layout, os textos, as cores e o motion dele**; não reinvente o design.
 - Textos da assinatura, vasos, pagamento e conservação vêm do portfólio em PDF da cliente e já estão no protótipo. **Sem preços no site** (decisão da cliente, dez/2026): planos e peças são "orçamento sob consulta"; sem taxa de reposição. Mantém-se a condição de pagamento 50% + 50%.
 - A Nette ainda não é empresa formal nem tem ateliê: sem planos fixos de assinatura (tudo sob consulta) e sem menções a "ateliê".
-- Entregas apenas em São Paulo, sem Correios. Termos removidos a pedido da cliente: lembrancinhas, presentes, aniversário, casamento, chá de bebê.
+- Entregas apenas em São Paulo, sem Correios. Termos removidos a pedido da cliente: lembrancinhas, presentes, aniversário, casamento, chá de bebê, comodato e "emprestados"/"empréstimo" (dez/2026: sobre os vasos da assinatura, só a informação direta: ficam com o assinante e a Nette retira no fim do contrato; o protótipo ainda usa "comodato", não copiar).
 - A foto da Nette em "Sobre" é `public/img/sobre-nette.jpg` (enviada pela cliente).
 - Placeholders a manter até a cliente enviar conteúdo: fotos de Páscoa/Junina/personalizados, bastidores, datas do calendário ("datas de exemplo").
 
@@ -39,7 +39,7 @@ public/img/           # copiar de prototipo/img
 ```
 
 ## Ordem das seções (igual ao protótipo)
-Nav → Hero (só texto, centralizado) → Faixa de épocas → Coleções → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e comodato → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Cuidados → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
+Nav → Hero (só texto, centralizado) → Faixa de épocas → Coleções → Em destaque (guirlanda de Natal 43×50 cm) → Assinatura floral (intro) → Planos → Vasos e combinados → Pagamento → Prazos (calendário) → Como funciona → Bastidores → Galeria → Cuidados → Sobre → Perguntas → Chamada final → Instagram → Rodapé.
 
 ## Regras de motion (Emil Kowalski)
 - Só `transform` e `opacity`; ease-out forte `cubic-bezier(0.23,1,0.32,1)` para entradas; nunca `ease-in`.
