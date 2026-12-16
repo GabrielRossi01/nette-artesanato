@@ -13,13 +13,13 @@ Site institucional de página única da **Nette Artesanato** (Josinete De Olivei
 ## Stack
 - **Next.js 15 (App Router) + TypeScript**, export estático (`output: 'export'`) — não há backend obrigatório.
 - **Tailwind CSS v4** com os tokens do protótipo em `@theme` (cores, fontes, easings). Nada de cores soltas no JSX.
-- **Fontes**: `next/font/google` → Outfit (display), Instrument Serif (itálico de destaque), Manrope (corpo).
-- **Imagens**: `next/image` com os arquivos de `public/img/` (converter JPG para WebP/AVIF no build; manter PNG com transparência para os arranjos).
+- **Fontes**: `next/font/local` (arquivos em `app/fonts`, OFL) → Outfit (display), Instrument Serif (itálico de destaque), Manrope (corpo).
+- **Imagens**: `next/image` com os arquivos de `public/img/`. O export estático não tem otimizador: `scripts/optimize-images.mjs` gera WebP em `public/img/opt/` (ignorada pelo git) e `lib/image-loader.ts` aponta para eles. PNG com transparência (arranjos) é servido como está.
 - **Motion**: `motion/react` só onde o protótipo tem JS: entrada do hero, revelações no scroll (`whileInView` once), diálogo de pedido. O hero é só tipografia, centralizado (a guirlanda interativa em canvas foi removida a pedido da cliente, dez/2026). Respeitar `prefers-reduced-motion`.
 - **Formulário de pedido**: sem backend; gera a mensagem e abre `wa.me/5511984018083?text=` e `ig.me/m/nette_artesanato`.
-- **Instagram**: GitHub Action diário (`.github/workflows/instagram.yml`, hoje desativado até haver token válido) roda `scripts/fetch-instagram.mjs`, que aceita token do login do Instagram (`graph.instagram.com`), do login unificado (`graph.facebook.com/me/assigned_instagram_accounts`, token "EAA…" de usuário do sistema) ou do login do Facebook com Página, e salva os posts em `content/instagram.json` + `public/img/ig-*.jpg`; sem posts, a grade fixa de `content/site.ts`. Passo a passo no README. Token só em secret do GitHub, nunca no chat ou em arquivos.
+- **Instagram**: GitHub Action diário (`.github/workflows/instagram.yml`, 06:00 de Brasília, ativo desde 16/12/2026) roda `scripts/fetch-instagram.mjs` e faz commit na `main` quando há post novo. O script aceita token do login do Instagram (`graph.instagram.com`, "IG…", renovado pelo Action), do login unificado (`graph.facebook.com/me/assigned_instagram_accounts`, "EA…", o que está em uso) ou do login do Facebook com Página. Ele salva 5 posts em `content/instagram.json` + `public/instagram/feed/*.webp`: o mais recente vai para o iPhone da seção (`components/instagram/`, com os slides e a legenda) e os 4 seguintes para a fileira de recentes. Sem posts, valem as imagens fixas de `components/instagram/data.ts`. Os destaques em círculo também ficam no `data.ts`. Token só no secret `IG_ACCESS_TOKEN` (o `GH_SECRETS_TOKEN` guarda o token renovado), nunca no chat ou em arquivos.
 - **Deploy**: Vercel, projeto ligado ao repositório GitHub. Domínio sugerido: `netteartesanato.com.br` (verificar disponibilidade no Registro.br).
-- **SEO**: tudo gerado de `content/site.ts` (título, descrição, palavras-chave, FAQ, coleções). URL pública em `lib/site-url.ts` (`NEXT_PUBLIC_SITE_URL` ou o domínio de produção da Vercel), usada por canonical, Open Graph, `sitemap.xml` (com imagens e data do deploy), `robots.txt` e JSON-LD (`WebSite`, `WebPage`, `Florist`, `FAQPage`; sem preços). Verificação do Search Console/Bing por variáveis de ambiente (ver README).
+- **SEO**: tudo gerado de `content/site.ts` (título, descrição, palavras-chave, FAQ, coleções, vídeo `brandVideo`). URL pública em `lib/site-url.ts` (`NEXT_PUBLIC_SITE_URL` ou o domínio de produção da Vercel), usada por canonical, Open Graph, `sitemap.xml` (fotos da página, vídeo e data do deploy), `robots.txt` e JSON-LD (`WebSite`, `WebPage`, `Florist`, `VideoObject`, `FAQPage`; sem preços). Verificação do Search Console/Bing pelas variáveis da Vercel `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` e `NEXT_PUBLIC_BING_SITE_VERIFICATION` (só o código do `content="..."`).
 - **Qualidade**: Lighthouse ≥ 95 em Performance/Acessibilidade; sem CLS (reservar tamanho das imagens); `aria-*` como no protótipo.
 
 ## Estrutura sugerida
@@ -32,7 +32,8 @@ components/
   Nav.tsx Hero.tsx Ticker.tsx Collections.tsx Featured.tsx
   Subscription.tsx Plans.tsx Vases.tsx Payment.tsx DeadlinesCalendar.tsx
   Process.tsx BackstageGallery.tsx Gallery.tsx Care.tsx About.tsx Faq.tsx
-  FinalCta.tsx InstagramGrid.tsx Footer.tsx OrderDialog.tsx
+  FinalCta.tsx Footer.tsx OrderDialog.tsx
+  instagram/          # seção "No Instagram" (iPhone com o último post, destaques, recentes)
 content/
   site.ts             # textos, planos, FAQ, prazos, contatos (único lugar para editar conteúdo)
 public/img/           # copiar de prototipo/img

@@ -1,12 +1,13 @@
 /**
  * Busca os últimos posts de @nette_artesanato (Instagram API with Instagram Login) e grava:
- *   - public/img/ig-<id>.jpg   foto quadrada 1080×1080 (o optimize-images gera os WebP depois)
- *   - content/instagram.json   lista usada por components/InstagramGrid.tsx
+ *   - public/instagram/feed/ig-<id>.webp     capa de cada post (480×600), para a fileira de recentes
+ *   - public/instagram/feed/ig-<id>-<n>.webp slides do último post (720×900), para o iPhone
+ *   - content/instagram.json                 lista usada por components/instagram/data.ts
  *
  * Roda no GitHub Action .github/workflows/instagram.yml (todo dia) ou à mão:
  *   IG_ACCESS_TOKEN=... node scripts/fetch-instagram.mjs
  *
- * Variáveis: IG_ACCESS_TOKEN (obrigatória), IG_POSTS (padrão 6), IG_API_VERSION (padrão v27.0),
+ * Variáveis: IG_ACCESS_TOKEN (obrigatória), IG_POSTS (padrão 5), IG_API_VERSION (padrão v27.0),
  * IG_USERNAME (padrão nette_artesanato; escolhe a conta quando o token enxerga mais de uma),
  * IG_API_BASE / IG_FB_API_BASE (só para testes).
  *
@@ -19,17 +20,21 @@
  * Se algo falhar, nada é alterado e o script sai com erro: o site continua com os posts anteriores.
  * O token nunca é impresso.
  */
-import { access, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 // tira espaços, quebras de linha e aspas que às vezes vêm junto ao colar o token no secret
 const TOKEN = (process.env.IG_ACCESS_TOKEN || "").replace(/\s+/g, "").replace(/^["']+|["']+$/g, "");
-const COUNT = Number(process.env.IG_POSTS || 6);
+// 1 post no iPhone + 4 na fileira de recentes (components/instagram)
+const COUNT = Number(process.env.IG_POSTS || 5);
 const VERSION = process.env.IG_API_VERSION || "v27.0";
 const BASE = (process.env.IG_API_BASE || "https://graph.instagram.com").replace(/\/$/, "");
-const SIZE = 1080;
-const IMG_DIR = path.resolve("public/img");
+const OUT_DIR = path.resolve("public/instagram/feed");
+const LEGACY_DIR = path.resolve("public/img");
+const SLIDE = { width: 720, height: 900 }; // tela do iPhone, 4:5
+const TILE = { width: 480, height: 600 }; // fileira de recentes, 4:5
+const MAX_SLIDES = 10;
 const JSON_FILE = path.resolve("content/instagram.json");
 
 if (!TOKEN) {
@@ -67,7 +72,7 @@ async function call(base, pathname, params = {}) {
   }
 }
 const describe = (e) => (e.status ? `${e.status}${e.code ? ` (código ${e.code})` : ""}: ${e.message}` : e.message);
-const MEDIA_FIELDS = "id,media_type,media_url,thumbnail_url,permalink,timestamp,alt_text";
+const MEDIA_FIELDS = "id,media_type,media_url,thumbnail_url,permalink,timestamp,caption,alt_text";
 
 /** Caminho 1: Instagram API with Instagram Login (graph.instagram.com) */
 async function viaInstagram() {
@@ -76,7 +81,7 @@ async function viaInstagram() {
   const id = me.body.user_id || me.body.id;
   const media = await call(BASE, `/${id}/media`, { fields: MEDIA_FIELDS, limit: String(COUNT * 2) });
   if (media.error) return { error: media.error, fatal: true };
-  return { username: me.body.username, data: media.body.data || [], route: "Instagram API (login do Instagram)" };
+  return { username: me.body.username, data: media.body.data || [], route: "Instagram API (login do Instagram)", base: BASE };
 }
 
 /** Caminho 2: Instagram API with Unified Login (graph.facebook.com): a conta do Instagram vem atribuída ao token */
@@ -90,7 +95,7 @@ async function viaUnified() {
   let media = await call(FB_BASE, `/${ig.id}/media`, { fields: MEDIA_FIELDS, limit: String(COUNT * 2) });
   if (media.error?.code === 100) media = await call(FB_BASE, `/${ig.id}/media`, { fields: MEDIA_FIELDS.replace(",alt_text", ""), limit: String(COUNT * 2) });
   if (media.error) return { error: media.error, fatal: true };
-  return { username: ig.username, data: media.body.data || [], route: "Instagram API com login unificado (graph.facebook.com)" };
+  return { username: ig.username, data: media.body.data || [], route: "Instagram API com login unificado (graph.facebook.com)", base: FB_BASE };
 }
 
 /**
@@ -100,7 +105,7 @@ async function viaUnified() {
 async function tokenInfo() {
   const r = await call(FB_BASE, "/debug_token", { input_token: TOKEN });
   const d = r.body?.data;
-  if (!d) return [];
+  if (!d) return [`validade: a Meta não informou para este token (${r.error ? describe(r.error) : "sem dados"}); confira a validade escolhida no painel`];
   const fmt = (sec) => new Date(sec * 1000).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
   const lines = [`token do tipo ${d.type || "desconhecido"}${d.is_valid === false ? " (inválido)" : ""}`];
   if (d.expires_at === 0) lines.push("validade: não expira");
@@ -152,7 +157,7 @@ async function viaFacebook() {
   // alt_text pode não existir em versões/rotas antigas: tenta de novo sem ele
   if (media.error?.code === 100) media = await call(FB_BASE, `/${ig.id}/media`, { fields: MEDIA_FIELDS.replace(",alt_text", ""), limit: String(COUNT * 2) });
   if (media.error) return { error: media.error, notes, fatal: true };
-  return { username: ig.username, data: media.body.data || [], route: "Instagram API via Facebook (graph.facebook.com)" };
+  return { username: ig.username, data: media.body.data || [], route: "Instagram API via Facebook (graph.facebook.com)", base: FB_BASE };
 }
 
 function fail(lines) {
@@ -189,61 +194,93 @@ const me = { username: feed.username || "nette_artesanato" };
 const media = { data: feed.data };
 
 // vídeos usam a capa (thumbnail_url); posts sem imagem disponível são pulados
-const chosen = (media.data || [])
-  .map((m) => ({ ...m, image: m.media_type === "VIDEO" ? m.thumbnail_url : m.media_url || m.thumbnail_url }))
-  .filter((m) => m.image && m.permalink)
-  .slice(0, COUNT);
-
+const cover = (m) => (m.media_type === "VIDEO" ? m.thumbnail_url : m.media_url || m.thumbnail_url);
+const chosen = (media.data || []).filter((m) => cover(m) && m.permalink).slice(0, COUNT);
 if (chosen.length === 0) fail(["nenhum post com imagem encontrado"]);
 
-// mesmos posts de antes e fotos no lugar: não baixa nada (evita commits sem mudança no Action)
+// slides do último post (carrossel); se a lista falhar, o iPhone mostra só a capa
+const latest = chosen[0];
+let slideUrls = [cover(latest)];
+if (latest.media_type === "CAROUSEL_ALBUM") {
+  const kids = await call(feed.base, `/${latest.id}/children`, { fields: "id,media_type,media_url,thumbnail_url" });
+  const urls = (kids.body?.data || []).map(cover).filter(Boolean).slice(0, MAX_SLIDES);
+  if (urls.length) slideUrls = urls;
+  else if (kids.error) console.log(`::warning::Não consegui ler os slides do último post (${describe(kids.error)}); o iPhone mostra só a capa.`);
+}
+
+/** Legenda sem as hashtags do fim e sem quebras de linha. */
+const cleanCaption = (c = "") =>
+  c
+    .replace(/(\s*#[\p{L}\p{N}_]+)+\s*$/u, "")
+    .replace(/\s+/g, " ")
+    .trim();
+/** Texto alternativo: o do Instagram, senão a primeira frase da legenda, senão a data. */
+const fmtDate = (iso) => new Date(iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" });
+const altFor = (m) => {
+  if (m.alt_text?.trim()) return m.alt_text.trim();
+  const first = cleanCaption(m.caption).split(/(?<=[.!?])\s/)[0].replace(/#\S+/g, "").trim();
+  if (first) return first.length > 140 ? `${first.slice(0, 137).trimEnd()}…` : first;
+  return `Post de @${me.username} no Instagram, ${fmtDate(m.timestamp)}`;
+};
+
+// mesmos posts, mesma legenda e mesmos slides de antes, com os arquivos no lugar: não baixa nada
 const previous = JSON.parse(await readFile(JSON_FILE, "utf8").catch(() => "{}"));
-const sameIds = JSON.stringify(previous.posts?.map((p) => p.id)) === JSON.stringify(chosen.map((m) => m.id));
-const exists = (f) => access(path.join(IMG_DIR, f)).then(() => true, () => false);
-const allThere = (await Promise.all(chosen.map((m) => exists(`ig-${m.id}.jpg`)))).every(Boolean);
-if (sameIds && allThere && previous.username === me.username) {
+const exists = (f) => access(path.join(OUT_DIR, f)).then(() => true, () => false);
+const unchanged =
+  previous.version === 2 &&
+  previous.username === me.username &&
+  JSON.stringify(previous.posts?.map((p) => p.id)) === JSON.stringify(chosen.map((m) => m.id)) &&
+  previous.posts?.[0]?.caption === cleanCaption(latest.caption) &&
+  previous.posts?.[0]?.slides?.length === slideUrls.length &&
+  (await Promise.all(previous.posts.flatMap((p) => [p.image.src, ...(p.slides || [])]).map((src) => exists(path.basename(src))))).every(Boolean);
+if (unchanged) {
   console.log(`fetch-instagram: ${chosen.length} post(s) de @${me.username}, sem novidades.`);
   process.exit(0);
 }
 
 // baixa e recorta tudo antes de gravar qualquer arquivo
-const fmtDate = (iso) => new Date(iso).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" });
-const files = [];
-for (const m of chosen) {
-  const res = await fetch(m.image);
-  if (!res.ok) throw new Error(`não consegui baixar a imagem do post ${m.id} (${res.status}).`);
-  const jpg = await sharp(Buffer.from(await res.arrayBuffer()))
+async function webp(url, size, what) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`não consegui baixar ${what} (${res.status}).`);
+  return sharp(Buffer.from(await res.arrayBuffer()))
     .rotate()
-    .resize(SIZE, SIZE, { fit: "cover", position: "attention" })
-    .jpeg({ quality: 84, mozjpeg: true })
+    .resize(size.width, size.height, { fit: "cover", position: "attention" })
+    .webp({ quality: 80 })
     .toBuffer();
-  files.push({ name: `ig-${m.id}.jpg`, jpg, post: m });
+}
+const files = [];
+const posts = [];
+for (const [i, m] of chosen.entries()) {
+  const name = `ig-${m.id}.webp`;
+  files.push({ name, data: await webp(cover(m), TILE, `a capa do post ${m.id}`) });
+  const post = {
+    id: m.id,
+    permalink: m.permalink,
+    type: m.media_type,
+    timestamp: m.timestamp,
+    alt: altFor(m),
+    image: { src: `/instagram/feed/${name}`, ...TILE },
+  };
+  if (i === 0) {
+    post.caption = cleanCaption(m.caption);
+    post.slides = [];
+    for (const [n, url] of slideUrls.entries()) {
+      const slide = `ig-${m.id}-${n + 1}.webp`;
+      files.push({ name: slide, data: await webp(url, SLIDE, `o slide ${n + 1} do post ${m.id}`) });
+      post.slides.push(`/instagram/feed/${slide}`);
+    }
+  }
+  posts.push(post);
 }
 
-const posts = files.map(({ name, post: m }) => ({
-  id: m.id,
-  permalink: m.permalink,
-  type: m.media_type,
-  timestamp: m.timestamp,
-  image: {
-    src: `/img/${name}`,
-    alt: m.alt_text?.trim() || `Post de @${me.username || "nette_artesanato"} no Instagram, ${fmtDate(m.timestamp)}`,
-    width: SIZE,
-    height: SIZE,
-  },
-}));
+await mkdir(OUT_DIR, { recursive: true });
+for (const f of files) await writeFile(path.join(OUT_DIR, f.name), f.data);
+// apaga as imagens de posts que saíram da seção
+const keep = new Set(files.map((f) => f.name));
+for (const file of await readdir(OUT_DIR)) if (/^ig-.+\.webp$/.test(file) && !keep.has(file)) await rm(path.join(OUT_DIR, file));
+// e as do formato antigo (public/img/ig-*.jpg e os WebP gerados delas)
+for (const file of await readdir(LEGACY_DIR)) if (/^ig-.+\.jpg$/.test(file)) await rm(path.join(LEGACY_DIR, file));
+for (const file of await readdir(path.join(LEGACY_DIR, "opt")).catch(() => [])) if (/^ig-.+\.webp$/.test(file)) await rm(path.join(LEGACY_DIR, "opt", file));
 
-for (const f of files) await writeFile(path.join(IMG_DIR, f.name), f.jpg);
-// apaga fotos de posts que saíram da grade (e os WebP gerados delas)
-const keep = new Set(files.map((f) => f.name.replace(/\.jpg$/, "")));
-for (const file of await readdir(IMG_DIR)) {
-  const m = file.match(/^(ig-[^.]+)\.jpg$/);
-  if (m && !keep.has(m[1])) await rm(path.join(IMG_DIR, file));
-}
-for (const file of await readdir(path.join(IMG_DIR, "opt")).catch(() => [])) {
-  const m = file.match(/^(ig-.+)-\d+\.webp$/);
-  if (m && !keep.has(m[1])) await rm(path.join(IMG_DIR, "opt", file));
-}
-
-await writeFile(JSON_FILE, JSON.stringify({ username: me.username, updatedAt: new Date().toISOString(), posts }, null, 2) + "\n");
-console.log(`fetch-instagram: ${posts.length} post(s) de @${me.username} atualizados.`);
+await writeFile(JSON_FILE, JSON.stringify({ version: 2, username: me.username, updatedAt: new Date().toISOString(), posts }, null, 2) + "\n");
+console.log(`fetch-instagram: ${posts.length} post(s) de @${me.username} atualizados (${slideUrls.length} slide(s) no último).`);

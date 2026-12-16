@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { brandVideo as video } from "@/content/site";
 import s from "./BrandVideo.module.css";
 
 /**
@@ -41,7 +42,7 @@ export function BrandVideo() {
   }, [reduced, paused]);
 
   return (
-    <section className={s.section} aria-label="Conheça a Nette Artesanato">
+    <section className={s.section} aria-label={video.label}>
       <div className={s.frame}>
         <video
           ref={ref}
@@ -50,12 +51,12 @@ export function BrandVideo() {
           loop
           playsInline
           preload="metadata"
-          poster="/video/nette-comercial-capa.webp"
-          aria-label="Comercial da Nette Artesanato: coleções por época, peças feitas à mão, assinatura floral e arranjos permanentes"
+          poster={video.poster.src}
+          aria-label={video.description}
         >
-          <source src="/video/nette-comercial-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-          <source src="/video/nette-comercial-1080.webm" type="video/webm" />
-          <source src="/video/nette-comercial-1080.mp4" type="video/mp4" />
+          <source src={video.mp4Mobile} type="video/mp4" media="(max-width: 767px)" />
+          <source src={video.webm} type="video/webm" />
+          <source src={video.mp4} type="video/mp4" />
         </video>
         {!reduced && (
           <button

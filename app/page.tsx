@@ -12,7 +12,7 @@ import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
-import { InstagramGrid } from "@/components/InstagramGrid";
+import { InstagramSection } from "@/components/instagram/InstagramSection";
 import { JsonLd } from "@/components/JsonLd";
 import { Nav } from "@/components/Nav";
 import { OrderDialogMount } from "@/components/OrderDialogMount";
@@ -51,7 +51,7 @@ export default function Home() {
         <Faq />
       </main>
       <FinalCta />
-      <InstagramGrid />
+      <InstagramSection />
       <Footer />
       <OrderDialogMount />
       <RevealObserver />

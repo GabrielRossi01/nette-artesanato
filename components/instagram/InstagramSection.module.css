@@ -1,0 +1,119 @@
+/* Seção "No Instagram" · proposta 5 (último post no iPhone + destaques) — Nette Artesanato
+   Claro/escuro: mesmo esquema do site ([data-theme] no <html> e, sem ele,
+   prefers-color-scheme). Cores de base vêm dos tokens do site (--bg, --ink, --ink-2). */
+
+.section {
+  --ig-bg: var(--bg, #FAF8F6);
+  --ig-ink: var(--ink, #2B2626);
+  --ig-muted: var(--ink-2, #6E6464);
+  --ig-line: #E6E0DC;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--ig-bg);
+  color: var(--ig-ink);
+  font-family: var(--font-manrope, Manrope), sans-serif;
+  padding: clamp(56px, 8vw, 96px) 0;
+  overflow: hidden;
+}
+:global([data-theme="dark"]) .section { --ig-bg: var(--bg, #161313); --ig-ink: var(--ink, #F3EEEB); --ig-muted: var(--ink-2, #B7ADA9); --ig-line: rgba(255, 255, 255, 0.12); }
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .section { --ig-bg: var(--bg, #161313); --ig-ink: var(--ink, #F3EEEB); --ig-muted: var(--ink-2, #B7ADA9); --ig-line: rgba(255, 255, 255, 0.12); }
+}
+
+.wrap {
+  max-width: 1216px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.phoneCol { display: flex; justify-content: center; }
+.content { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
+
+/* ---------- cabeçalho ---------- */
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; color: var(--ig-muted); }
+.eyebrowDot { width: 7px; height: 7px; border-radius: 50%; background: #9FB8D0; }
+.title { margin: 14px 0 0; font-family: var(--font-outfit, Outfit), sans-serif; font-weight: 600; font-size: clamp(36px, 4vw, 48px); line-height: 1.02; letter-spacing: -0.04em; }
+.title em { font-family: var(--font-instrument-serif, "Instrument Serif"), serif; font-weight: 400; }
+.follow {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--ig-line); color: var(--ig-ink); text-decoration: none;
+  font-family: var(--font-outfit, Outfit), sans-serif; font-weight: 500; font-size: 15px;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.follow:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .follow:hover { box-shadow: inset 0 0 0 1.5px var(--ig-ink); } }
+
+/* ---------- destaques ---------- */
+.highlights { display: flex; justify-content: space-between; gap: 16px; }
+.highlight { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ig-ink); text-decoration: none; font-size: 14px; font-weight: 600; flex: none; }
+.ring { width: 92px; height: 92px; border-radius: 50%; padding: 4px; box-sizing: border-box; display: flex; transition: transform 200ms var(--ease-out); }
+.ringInner { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px var(--ig-bg); }
+.ringPhoto { width: 100%; height: 100%; object-fit: cover; }
+.ringArt { height: 90%; align-self: flex-end; }
+.highlight:active .ring { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) { .highlight:hover .ring { transform: scale(1.04); } }
+
+/* ---------- posts recentes ---------- */
+.recent { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { position: relative; display: block; height: 150px; border-radius: 16px; overflow: hidden; }
+.tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transition: transform 400ms var(--ease-out); }
+.tileBadge { position: absolute; right: 10px; top: 10px; }
+@media (hover: hover) and (pointer: fine) { .tile:hover img { transform: scale(1.04); } }
+
+/* foco visível em tudo que é link */
+.phone:focus-visible, .follow:focus-visible, .highlight:focus-visible, .tile:focus-visible { outline: 2px solid #9FB8D0; outline-offset: 4px; }
+
+/* ---------- iPhone ---------- */
+.phone {
+  position: relative; display: block; width: 330px; height: 676px; flex: none;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 50px 50px rgba(0, 0, 0, 0.38));
+  transition: transform 500ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 1025px) { .phone:hover { transform: rotate(-7deg) translateY(-6px); } }
+.phoneSide { position: absolute; inset: 0; transform: translate(-9px, 5px); border-radius: 58px; background: linear-gradient(90deg, #26272a, #5b5c60 30%, #3a3b3e 70%, #202124); }
+.phoneBtn { position: absolute; left: -3px; width: 4px; border-radius: 2px 0 0 2px; background: linear-gradient(90deg, #5c5d61, #2c2d30); }
+.phoneBody { position: absolute; inset: 0; border-radius: 58px; background: #0B0B0C; box-shadow: inset 0 0 0 2px #6a6b6f, inset 0 0 0 4px #1d1e20; }
+.screen { position: absolute; inset: 11px; border-radius: 46px; overflow: hidden; background: #FFFFFF; color: #111111; display: flex; flex-direction: column; }
+.status { height: 54px; padding: 0 26px 0 32px; display: flex; align-items: center; justify-content: space-between; font-family: var(--font-outfit, Outfit), sans-serif; font-weight: 600; font-size: 15px; }
+.statusIcons { display: flex; align-items: center; gap: 6px; }
+.island { position: absolute; left: 50%; top: 11px; width: 100px; height: 30px; margin-left: -50px; border-radius: 999px; background: #000; }
+.postHead { height: 50px; padding: 0 14px; display: flex; align-items: center; gap: 10px; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; background: #CBDCEC; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #C8323F; flex: none; }
+.postWho { flex: 1; display: flex; flex-direction: column; font-size: 13px; }
+.postWho small { font-size: 11px; color: #6E6464; }
+.postImg { position: relative; width: 100%; aspect-ratio: 4 / 5; background: #CBDCEC; }
+.slide, .slideOn { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 600ms ease-in-out; }
+.slide { opacity: 0; }
+.slideOn { opacity: 1; }
+.postActions { height: 46px; padding: 0 12px; display: flex; align-items: center; gap: 14px; }
+.dots { flex: 1; display: flex; justify-content: center; gap: 4px; margin-right: 34px; }
+.dot, .dotOn { width: 6px; height: 6px; border-radius: 50%; background: #3C5368; transition: opacity 300ms ease; }
+.dot { opacity: 0.25; }
+.dotOn { opacity: 1; }
+.caption { padding: 0 14px; font-size: 12.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.more { color: #6E6464; }
+.homeBar { position: absolute; left: 50%; bottom: 9px; width: 124px; height: 5px; margin-left: -62px; border-radius: 999px; background: #111; }
+
+/* ---------- celular e tablet ---------- */
+@media (max-width: 1024px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .content { order: -1; }
+  .phone { transform: rotate(-6deg) scale(0.86); margin: -40px 0; }
+}
+@media (max-width: 640px) {
+  .highlights { justify-content: flex-start; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .ring { width: 76px; height: 76px; }
+  .recent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { height: auto; aspect-ratio: 1; }
+  .phone { transform: rotate(-6deg) scale(0.78); margin: -70px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone, .follow, .ring, .tile img, .slide, .slideOn, .dot, .dotOn { transition: none; }
+  .phone:hover { transform: rotate(-9deg); }
+}

@@ -7,7 +7,7 @@
 #
 # Secrets do repositório (Settings → Secrets and variables → Actions):
 #   IG_ACCESS_TOKEN      token gerado no painel da Meta (passo a passo no README); serve o do login do
-#                        Instagram ("IG…", renovado aqui) ou o do login unificado ("EAA…", validade escolhida no painel)
+#                        Instagram ("IG…", renovado aqui) ou o do login unificado ("EA…", validade escolhida no painel)
 #   GH_SECRETS_TOKEN     token do GitHub com permissão "Secrets: read and write" neste repositório,
 #                        usado só para salvar o token renovado
 #   VERCEL_DEPLOY_HOOK   (opcional) URL de Deploy Hook da Vercel
@@ -70,7 +70,7 @@ jobs:
           else
             MSG=$(echo "$RESP" | jq -r '.error.message // "sem resposta"' 2>/dev/null || echo "sem resposta")
             case "$IG_ACCESS_TOKEN" in
-              EAA*) echo "Token do login unificado/Facebook: não é renovado por aqui (a validade aparece no passo do script).";;
+              EA*) echo "Token do login unificado/Facebook (começa com EA): não é renovado por aqui; a validade é a escolhida no painel da Meta.";;
               *) echo "::warning::Não renovou o token agora ($MSG). Seguindo com o token atual.";;
             esac
           fi
@@ -79,8 +79,7 @@ jobs:
       - name: Commit e push se houver posts novos
         id: commit
         run: |
-          git add content/instagram.json
-          git add -A public/img/ig-*.jpg 2>/dev/null || true
+          git add -A content/instagram.json public/instagram/feed
           git add -u public/img
           if git diff --cached --quiet; then
             echo "Sem posts novos."

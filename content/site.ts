@@ -34,11 +34,15 @@ export const site = {
     "guirlanda de porta",
     "arranjos de flores São Paulo",
     "arranjo de flores secas",
+    "flores desidratadas",
+    "arranjos permanentes",
     "flores realistas",
     "flores artificiais realistas",
     "assinatura de flores",
     "assinatura floral São Paulo",
     "flores frescas para empresas",
+    "guirlanda de Páscoa",
+    "centro de mesa de Natal",
     "decoração de Páscoa",
     "decoração de Festa Junina",
     "Dia das Mães",
@@ -214,6 +218,22 @@ export const featured = {
   priceNote: "Orçamento sob consulta pelo direct ou WhatsApp. Respondemos no mesmo dia.",
   ctaPrimary: { label: "Quero a minha", preset: "Natal|Guirlanda" },
   ctaSecondary: { label: "Assinatura floral", href: "#assinatura" },
+} as const;
+
+/** Comercial em vídeo (components/BrandVideo.tsx); também vira VideoObject no JSON-LD e entra no sitemap */
+export const brandVideo = {
+  label: "Conheça a Nette Artesanato",
+  name: "Comercial da Nette Artesanato",
+  description:
+    "Comercial da Nette Artesanato: coleções por época, peças feitas à mão, assinatura floral e arranjos permanentes",
+  poster: { src: "/video/nette-comercial-capa.webp", width: 1920, height: 1080 },
+  mp4: "/video/nette-comercial-1080.mp4",
+  webm: "/video/nette-comercial-1080.webm",
+  mp4Mobile: "/video/nette-comercial-720.mp4",
+  /** em segundos */
+  duration: 20,
+  /** data em que o vídeo entrou no site */
+  uploadDate: "2026-12-10T12:26:47-03:00",
 } as const;
 
 /** Arranjos permanentes: flores realistas (artificiais) e flores secas */
@@ -629,24 +649,6 @@ export const finalCta = {
   order: { label: "Montar meu pedido", small: "3 passos · 1 minuto" },
   whatsapp: { label: "WhatsApp", small: contact.whatsappDisplay },
   instagram: { label: "Instagram", small: `${contact.instagramHandle} · direct` },
-} as const;
-
-export const instagram = {
-  label: "Últimos posts no Instagram",
-  eyebrow: "No Instagram",
-  follow: `Seguir ${contact.instagramHandle}`,
-  postLabel: "Ver post no Instagram",
-  videoLabel: "vídeo",
-  albumLabel: "álbum",
-  /** grade de reserva: só aparece enquanto content/instagram.json não tiver posts (ver scripts/fetch-instagram.mjs) */
-  posts: [
-    { image: { src: "/img/natal-card.jpg", alt: "Post: guirlanda de Natal", width: 1000, height: 1000 } },
-    { image: { src: "/img/detalhe-laco.jpg", alt: "Post: detalhe do laço", width: 900, height: 900 } },
-    { tone: "rose", soon: "Post" },
-    { image: { src: "/img/detalhe-frutas.jpg", alt: "Post: frutinhas", width: 900, height: 900 } },
-    { tone: "sage", soon: "Post" },
-    { tone: "sand", soon: "Post" },
-  ],
 } as const;
 
 export const footer = {

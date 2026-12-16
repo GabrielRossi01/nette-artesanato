@@ -1,4 +1,4 @@
-import { arrangements, collections, contact, faq, plans, site, subscription } from "@/content/site";
+import { about, arrangements, brandVideo, collections, contact, faq, featured, plans, site, subscription } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 
 /**
@@ -22,11 +22,11 @@ export function JsonLd() {
     description: site.description,
     slogan: site.motto,
     url: `${siteUrl}/`,
-    image: [abs("/og.jpg"), abs("/img/guirlanda-natal.png"), abs(subscription.image.src)],
+    image: [abs("/og.jpg"), abs(featured.images.big.src), abs("/img/guirlanda-natal.png"), abs(subscription.image.src)],
     logo: abs("/img/logo-azul-1080.png"),
     telephone: site.phoneE164,
     email: contact.email,
-    founder: { "@type": "Person", name: site.owner, jobTitle: "Designer e artista floral" },
+    founder: { "@type": "Person", name: site.owner, jobTitle: "Designer e artista floral", image: abs(about.portrait.src) },
     foundingDate: site.foundingYear,
     address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
     areaServed: { "@type": "City", name: "São Paulo" },
@@ -71,6 +71,21 @@ export function JsonLd() {
       isPartOf: { "@id": id("website") },
       about: { "@id": id("business") },
       primaryImageOfPage: { "@type": "ImageObject", url: abs("/og.jpg"), width: 1200, height: 630 },
+      video: { "@id": id("video") },
+    },
+    {
+      "@type": "VideoObject",
+      "@id": id("video"),
+      name: brandVideo.name,
+      description: brandVideo.description,
+      thumbnailUrl: abs(brandVideo.poster.src),
+      contentUrl: abs(brandVideo.mp4),
+      uploadDate: brandVideo.uploadDate,
+      duration: `PT${brandVideo.duration}S`,
+      inLanguage: "pt-BR",
+      width: brandVideo.poster.width,
+      height: brandVideo.poster.height,
+      publisher: { "@id": id("business") },
     },
     business,
     {
