@@ -6,7 +6,8 @@
 #   3. se mudou algo, faz commit e push; a Vercel publica sozinha (ou via VERCEL_DEPLOY_HOOK, se definido).
 #
 # Secrets do repositório (Settings → Secrets and variables → Actions):
-#   IG_ACCESS_TOKEN      token gerado no painel da Meta (passo a passo no README)
+#   IG_ACCESS_TOKEN      token gerado no painel da Meta (passo a passo no README); serve o do login do
+#                        Instagram ("IG…", renovado aqui) ou o do login unificado ("EAA…", validade escolhida no painel)
 #   GH_SECRETS_TOKEN     token do GitHub com permissão "Secrets: read and write" neste repositório,
 #                        usado só para salvar o token renovado
 #   VERCEL_DEPLOY_HOOK   (opcional) URL de Deploy Hook da Vercel
@@ -68,7 +69,10 @@ jobs:
             export IG_ACCESS_TOKEN="$NEW"
           else
             MSG=$(echo "$RESP" | jq -r '.error.message // "sem resposta"' 2>/dev/null || echo "sem resposta")
-            echo "::warning::Não renovou o token agora ($MSG). Seguindo com o token atual."
+            case "$IG_ACCESS_TOKEN" in
+              EAA*) echo "Token do login unificado/Facebook: não é renovado por aqui (a validade aparece no passo do script).";;
+              *) echo "::warning::Não renovou o token agora ($MSG). Seguindo com o token atual.";;
+            esac
           fi
           node scripts/fetch-instagram.mjs
 

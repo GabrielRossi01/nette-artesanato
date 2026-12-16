@@ -7,9 +7,15 @@
  *   IG_ACCESS_TOKEN=... node scripts/fetch-instagram.mjs
  *
  * Variáveis: IG_ACCESS_TOKEN (obrigatória), IG_POSTS (padrão 6), IG_API_VERSION (padrão v27.0),
- * IG_USERNAME (padrão nette_artesanato; usado no caminho via Facebook), IG_API_BASE / IG_FB_API_BASE (só para testes).
- * Tenta primeiro graph.instagram.com (login do Instagram); se o token for recusado lá, tenta graph.facebook.com
- * (login do Facebook: conta do Instagram ligada a uma Página).
+ * IG_USERNAME (padrão nette_artesanato; escolhe a conta quando o token enxerga mais de uma),
+ * IG_API_BASE / IG_FB_API_BASE (só para testes).
+ *
+ * Aceita os três tipos de token que o painel da Meta gera, nesta ordem:
+ *   1. login do Instagram (graph.instagram.com/me/media);
+ *   2. login unificado, "API setup with Unified login" (token de usuário do sistema, "EAA…"):
+ *      graph.facebook.com/me/assigned_instagram_accounts → /{id-da-conta}/media, sem Página do Facebook;
+ *   3. login do Facebook com a conta do Instagram ligada a uma Página: /me/accounts → /{id-da-conta}/media.
+ * Para tokens do Facebook/unificado, mostra também o tipo, as permissões e a validade (debug_token).
  * Se algo falhar, nada é alterado e o script sai com erro: o site continua com os posts anteriores.
  * O token nunca é impresso.
  */
@@ -73,7 +79,41 @@ async function viaInstagram() {
   return { username: me.body.username, data: media.body.data || [], route: "Instagram API (login do Instagram)" };
 }
 
-/** Caminho 2: Instagram API with Facebook Login (graph.facebook.com): acha a conta do Instagram ligada ao token */
+/** Caminho 2: Instagram API with Unified Login (graph.facebook.com): a conta do Instagram vem atribuída ao token */
+async function viaUnified() {
+  const acc = await call(FB_BASE, "/me/assigned_instagram_accounts", { fields: "id,username", limit: "100" });
+  if (acc.error) return { error: acc.error };
+  const list = acc.body.data || [];
+  if (list.length === 0) return { error: { status: 0, message: "o token é do login unificado, mas nenhuma conta do Instagram está atribuída a ele" } };
+  const want = (process.env.IG_USERNAME || "nette_artesanato").toLowerCase();
+  const ig = list.find((a) => a.username?.toLowerCase() === want) || list[0];
+  let media = await call(FB_BASE, `/${ig.id}/media`, { fields: MEDIA_FIELDS, limit: String(COUNT * 2) });
+  if (media.error?.code === 100) media = await call(FB_BASE, `/${ig.id}/media`, { fields: MEDIA_FIELDS.replace(",alt_text", ""), limit: String(COUNT * 2) });
+  if (media.error) return { error: media.error, fatal: true };
+  return { username: ig.username, data: media.body.data || [], route: "Instagram API com login unificado (graph.facebook.com)" };
+}
+
+/**
+ * Tipo, permissões e validade de um token do Facebook/unificado (o próprio token pode se inspecionar).
+ * Devolve linhas de texto sem o token; avisa no Action se faltar pouco para vencer.
+ */
+async function tokenInfo() {
+  const r = await call(FB_BASE, "/debug_token", { input_token: TOKEN });
+  const d = r.body?.data;
+  if (!d) return [];
+  const fmt = (sec) => new Date(sec * 1000).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" });
+  const lines = [`token do tipo ${d.type || "desconhecido"}${d.is_valid === false ? " (inválido)" : ""}`];
+  if (d.expires_at === 0) lines.push("validade: não expira");
+  else if (d.expires_at) {
+    const days = Math.floor((d.expires_at * 1000 - Date.now()) / 86400000);
+    lines.push(`validade: até ${fmt(d.expires_at)} (${days} dia(s))`);
+    if (days <= 14) console.log(`::warning::O token do Instagram vence em ${days} dia(s) (${fmt(d.expires_at)}). Gere outro no painel da Meta e troque o secret IG_ACCESS_TOKEN.`);
+  }
+  if (d.scopes?.length) lines.push(`permissões: ${d.scopes.join(", ")}`);
+  return lines;
+}
+
+/** Caminho 3: Instagram API with Facebook Login (graph.facebook.com): acha a conta do Instagram ligada ao token */
 async function viaFacebook() {
   const notes = [];
   const IGF = "instagram_business_account{id,username}";
@@ -102,7 +142,7 @@ async function viaFacebook() {
       // as permissões do login do Instagram têm "business" no nome (instagram_business_basic);
       // instagram_basic / instagram_manage_* são do login do Facebook
       if (granted.includes("instagram_basic") && !granted.some((p) => p.startsWith("instagram_business_"))) {
-        notes.push("essas permissões são do login do FACEBOOK; para a rota do Instagram, gere o token em Instagram → Configuração da API com login do Instagram (a janela de login é a do Instagram e pede instagram_business_basic)");
+        notes.push("essas permissões são do login do Facebook/unificado: gere o token em Casos de uso → Gerenciar mensagens e conteúdo no Instagram → Personalizar → Configuração da API com login unificado → Gerar token (a conta @nette_artesanato precisa ter aceitado o convite de Testador do Instagram)");
       }
       if (!granted.includes("pages_show_list")) notes.push("para a rota via Facebook faltaria a permissão pages_show_list e uma Página do Facebook ligada à conta do Instagram");
     }
@@ -121,20 +161,28 @@ function fail(lines) {
 }
 
 let feed = await viaInstagram();
-if (feed.error && !feed.fatal) {
-  const first = feed.error;
-  const fb = await viaFacebook();
-  if (fb.error) {
-    fail([
-      `graph.instagram.com: ${describe(first)}`,
-      `graph.facebook.com: ${describe(fb.error)}`,
-      ...(fb.notes || []),
-      `Diagnóstico: ${tokenHint(TOKEN)}`,
-    ]);
+if (feed.error && feed.fatal) fail([`graph.instagram.com respondeu ${describe(feed.error)} ao listar os posts`]);
+if (feed.error) {
+  const tried = [`login do Instagram (graph.instagram.com): ${describe(feed.error)}`];
+  const info = await tokenInfo();
+  const unified = await viaUnified();
+  if (unified.error && unified.fatal) fail([`login unificado: não consegui listar os posts (${describe(unified.error)})`, ...info]);
+  if (!unified.error) feed = unified;
+  else {
+    tried.push(`login unificado (/me/assigned_instagram_accounts): ${describe(unified.error)}`);
+    const fb = await viaFacebook();
+    if (fb.error) {
+      fail([
+        ...tried,
+        `login do Facebook com Página (graph.facebook.com): ${describe(fb.error)}`,
+        ...(fb.notes || []),
+        ...info,
+        `Diagnóstico: ${tokenHint(TOKEN)}`,
+      ]);
+    }
+    feed = fb;
   }
-  feed = fb;
-} else if (feed.error) {
-  fail([`graph.instagram.com respondeu ${describe(feed.error)} ao listar os posts`]);
+  for (const l of info) console.log(`fetch-instagram: ${l}.`);
 }
 console.log(`fetch-instagram: rota usada: ${feed.route}.`);
 const me = { username: feed.username || "nette_artesanato" };
