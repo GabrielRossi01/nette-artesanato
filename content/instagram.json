@@ -1,6 +1,75 @@
 {
   "version": 2,
   "username": "nette_artesanato",
-  "updatedAt": null,
-  "posts": []
+  "updatedAt": "2026-12-17T15:43:25.599Z",
+  "posts": [
+    {
+      "id": "17892208833486377",
+      "permalink": "https://www.instagram.com/p/DgyBSVFpczG/",
+      "type": "CAROUSEL_ALBUM",
+      "timestamp": "2026-12-10T20:32:34+0000",
+      "alt": "Tem coisa mais bonita que chegar em casa e ser recebido por uma guirlanda feita à mão?",
+      "image": {
+        "src": "/instagram/feed/ig-17892208833486377.webp",
+        "width": 480,
+        "height": 600
+      },
+      "caption": "Tem coisa mais bonita que chegar em casa e ser recebido por uma guirlanda feita à mão? 🎄 Laço xadrez com fio dourado, frutinhas vermelhas e galhos com efeito neve, montados um a um aqui no ateliê. São 43 cm × 50 cm, do tamanho certo para a sua porta. Ela está à venda e é peça única. Se combinou com o seu Natal, chama no direct que a gente conversa ✨",
+      "slides": [
+        "/instagram/feed/ig-17892208833486377-1.webp",
+        "/instagram/feed/ig-17892208833486377-2.webp",
+        "/instagram/feed/ig-17892208833486377-3.webp",
+        "/instagram/feed/ig-17892208833486377-4.webp",
+        "/instagram/feed/ig-17892208833486377-5.webp"
+      ]
+    },
+    {
+      "id": "18362460055170521",
+      "permalink": "https://www.instagram.com/p/Dgp80xkpXxA/",
+      "type": "CAROUSEL_ALBUM",
+      "timestamp": "2026-12-07T17:19:40+0000",
+      "alt": "Quando o Natal é dourado ✨ Essa guirlanda foi feita sob encomenda para um cliente que queria um Natal claro, elegante e cheio de luz.",
+      "image": {
+        "src": "/instagram/feed/ig-18362460055170521.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "id": "17996506602048420",
+      "permalink": "https://www.instagram.com/p/DfoJesQmSdJ/",
+      "type": "CAROUSEL_ALBUM",
+      "timestamp": "2026-11-13T16:00:00+0000",
+      "alt": "🌹 Arranjo seco de flores dedo de anjo tingido na cor terracota.",
+      "image": {
+        "src": "/instagram/feed/ig-17996506602048420.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "id": "18032684864883555",
+      "permalink": "https://www.instagram.com/p/Dflkrf5GeKT/",
+      "type": "CAROUSEL_ALBUM",
+      "timestamp": "2026-11-12T16:00:01+0000",
+      "alt": "🏵 Folhagens e flores realistas: dália e rosa.",
+      "image": {
+        "src": "/instagram/feed/ig-18032684864883555.webp",
+        "width": 480,
+        "height": 600
+      }
+    },
+    {
+      "id": "17952545439055336",
+      "permalink": "https://www.instagram.com/p/Dfi_7MlGXc4/",
+      "type": "CAROUSEL_ALBUM",
+      "timestamp": "2026-11-11T16:00:02+0000",
+      "alt": "💐 Mix de flores realista: rosa champagne, rosa inglesa rose, hortênsia branca e rosa, peônias, copo de leite, mosquitinho e folhagens or…",
+      "image": {
+        "src": "/instagram/feed/ig-17952545439055336.webp",
+        "width": 480,
+        "height": 600
+      }
+    }
+  ]
 }
